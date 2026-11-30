@@ -8,7 +8,13 @@ export type Options = {
 	shard: string | undefined;
 };
 
-export function positiveIntEnv(name: string): number | null {
+/** Each Chromium renders on about two cores; more workers only add contention. */
+const CORES_PER_WORKER = 2;
+
+/** CI shards an audit eight ways; a single run never needs more than this. */
+const MAX_AUTOMATIC_WORKERS = 4;
+
+function positiveIntEnv(name: string): number | null {
 	const value = process.env[name];
 	if (value === undefined || value === "") return null;
 	const parsed = Number(value);
@@ -18,8 +24,8 @@ export function positiveIntEnv(name: string): number | null {
 export function workerCount(jobs: number): number {
 	const requested = positiveIntEnv("CONTRAST_WORKERS") ?? 0;
 	const fallback = Math.min(
-		4,
-		Math.max(1, Math.floor(availableParallelism() / 2)),
+		MAX_AUTOMATIC_WORKERS,
+		Math.max(1, Math.floor(availableParallelism() / CORES_PER_WORKER)),
 	);
 	return Math.max(1, Math.min(jobs, requested || fallback));
 }

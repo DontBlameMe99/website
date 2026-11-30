@@ -4,6 +4,17 @@ import { join } from "node:path";
 const MARKER = "<!-- wcag-contrast-report -->";
 const STYLE_ORDER = ["neobrutalist", "flat", "glassmorphism", "xp"];
 
+/** The comment stays a comment: one row per pair, capped, with ellipsis rows. */
+const MAX_PAIR_ROWS = 50;
+const MAX_ERROR_LINES = 10;
+const MAX_NOTE_LINES = 10;
+/** Table cells are single-line and short, so the comment stays parseable. */
+const MAX_CELL = 80;
+const MAX_ELEMENT_CELL = 40;
+const MAX_TEXT_CELL = 42;
+/** Diagnostics get more room than a table cell. */
+const MAX_DIAGNOSTIC_CELL = 240;
+
 const args = process.argv.slice(2);
 const flags = { out: "comment.md", result: "result.txt", shards: 0 };
 const positional = [];
@@ -24,7 +35,7 @@ const expected = flags.shards;
 
 const number = (value) => value.toLocaleString("en-US");
 const ratio = (value) => `${(Math.floor(value * 100) / 100).toFixed(2)}:1`;
-const clean = (value, limit = 80) =>
+const clean = (value, limit = MAX_CELL) =>
 	String(value)
 		.replace(/\\/gu, "\\\\")
 		.replace(/\|/gu, "\\|")
@@ -191,21 +202,24 @@ if (pairs.length) {
 		"| Scope | Page | State | Element | Text | Foreground | Background | Ratio | Needs |",
 		"| :---- | :--- | :---- | :------ | :--- | :--------- | :--------- | ----: | ----: |",
 	);
-	for (const finding of pairs.slice(0, 50)) {
+	for (const finding of pairs.slice(0, MAX_PAIR_ROWS)) {
 		lines.push(
-			`| ${clean(finding.combo)} | ${clean(finding.page)} | ${finding.state} | ${clean(finding.element, 40)} | ${clean(`"${finding.text}"`, 42)} | \`${finding.fg}\` | \`${finding.bg}\` | ${ratio(finding.ratio)} | ${finding.aaa}:1${finding.large ? " (large)" : ""} |`,
+			`| ${clean(finding.combo)} | ${clean(finding.page)} | ${finding.state} | ${clean(finding.element, MAX_ELEMENT_CELL)} | ${clean(`"${finding.text}"`, MAX_TEXT_CELL)} | \`${finding.fg}\` | \`${finding.bg}\` | ${ratio(finding.ratio)} | ${finding.aaa}:1${finding.large ? " (large)" : ""} |`,
 		);
 	}
-	if (pairs.length > 50)
-		lines.push(`| … | | | | | | | | ${number(pairs.length - 50)} more |`);
+	if (pairs.length > MAX_PAIR_ROWS)
+		lines.push(
+			`| … | | | | | | | | ${number(pairs.length - MAX_PAIR_ROWS)} more |`,
+		);
 	lines.push("");
 }
 
 if (errors.size) {
 	lines.push(`#### Audit errors (${number(errors.size)})`, "");
-	for (const error of [...errors].slice(0, 10))
-		lines.push(`- ${clean(error, 240)}`);
-	if (errors.size > 10) lines.push(`- … and ${number(errors.size - 10)} more`);
+	for (const error of [...errors].slice(0, MAX_ERROR_LINES))
+		lines.push(`- ${clean(error, MAX_DIAGNOSTIC_CELL)}`);
+	if (errors.size > MAX_ERROR_LINES)
+		lines.push(`- … and ${number(errors.size - MAX_ERROR_LINES)} more`);
 	lines.push("");
 }
 
@@ -214,9 +228,10 @@ if (notes.size) {
 		`<details><summary>${number(notes.size)} tile${notes.size === 1 ? "" : "s"} had a few unattributed text pixels (raster edges, not failures)</summary>`,
 		"",
 	);
-	for (const note of [...notes].slice(0, 10))
-		lines.push(`- ${clean(note, 240)}`);
-	if (notes.size > 10) lines.push(`- … and ${number(notes.size - 10)} more`);
+	for (const note of [...notes].slice(0, MAX_NOTE_LINES))
+		lines.push(`- ${clean(note, MAX_DIAGNOSTIC_CELL)}`);
+	if (notes.size > MAX_NOTE_LINES)
+		lines.push(`- … and ${number(notes.size - MAX_NOTE_LINES)} more`);
 	lines.push("", "</details>", "");
 }
 

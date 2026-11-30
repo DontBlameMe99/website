@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { watchFrames } from "./frame_watch";
 
+/** A heading is active once its top passes this close to the viewport top. */
 const EDGE = 120;
 
 /** Tracks the last heading that has passed just below the sticky header. */
@@ -9,13 +11,11 @@ export function useActiveHeading(ids: string[]): string | null {
 	useEffect(() => {
 		if (!ids.length) return;
 
-		let frame = 0;
 		const elements = ids
 			.map((id) => document.getElementById(id))
 			.filter((element): element is HTMLElement => Boolean(element));
 
 		const update = () => {
-			frame = 0;
 			let current = elements[0]?.id ?? null;
 			for (const element of elements) {
 				if (element.getBoundingClientRect().top > EDGE) break;
@@ -23,24 +23,11 @@ export function useActiveHeading(ids: string[]): string | null {
 			}
 			setActive(current);
 		};
-		const schedule = () => {
-			if (!frame) frame = requestAnimationFrame(update);
-		};
 
-		update();
-		window.addEventListener("scroll", schedule, { passive: true });
-		window.addEventListener("resize", schedule);
-		window.addEventListener("hashchange", schedule);
-		const observer = new ResizeObserver(schedule);
-		observer.observe(document.body);
-
-		return () => {
-			cancelAnimationFrame(frame);
-			window.removeEventListener("scroll", schedule);
-			window.removeEventListener("resize", schedule);
-			window.removeEventListener("hashchange", schedule);
-			observer.disconnect();
-		};
+		return watchFrames(update, {
+			observe: document.body,
+			extraEvents: ["hashchange"],
+		});
 	}, [ids]);
 
 	return active;

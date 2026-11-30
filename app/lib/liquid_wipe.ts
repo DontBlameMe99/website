@@ -15,6 +15,8 @@ const WAVES = [
 	{ lobes: 9, size: 0.04, drift: 4.7 },
 ] as const;
 
+type Point = { x: number; y: number };
+
 /** Distance, in px, from (x, y) to the farthest viewport corner, plus margin. */
 function coverRadius(
 	x: number,
@@ -33,10 +35,29 @@ function coverRadius(
 	);
 }
 
+/** One decimal is all a clip-path keeps anyway; shorter strings, same shape. */
 function round(value: number): number {
 	return Math.round(value * 10) / 10;
 }
 
+/** How far the edge bulges at this angle: every wave, summed. */
+function edgeOffset(angle: number, phase: number): number {
+	let edge = 0;
+	for (const wave of WAVES) {
+		edge += wave.size * Math.sin(wave.lobes * angle + wave.drift * phase);
+	}
+	return edge;
+}
+
+/** The blob's point on the ring at this angle. */
+function pointAt(center: Point, angle: number, reach: number): Point {
+	return {
+		x: center.x + Math.cos(angle) * reach,
+		y: center.y + Math.sin(angle) * reach,
+	};
+}
+
+/** A closed polygon of VERTICES points around (x, y). */
 function blob(
 	x: number,
 	y: number,
@@ -44,25 +65,28 @@ function blob(
 	wobble: number,
 	phase: number,
 ): string {
+	const center = { x, y };
 	const points: string[] = [];
 	for (let vertex = 0; vertex < VERTICES; vertex += 1) {
 		const angle = (vertex / VERTICES) * Math.PI * 2;
-		let edge = 0;
-		for (const wave of WAVES) {
-			edge += wave.size * Math.sin(wave.lobes * angle + wave.drift * phase);
-		}
-		const reach = radius * (1 + wobble * edge);
-		points.push(
-			`${round(x + Math.cos(angle) * reach)}px ${round(y + Math.sin(angle) * reach)}px`,
-		);
+		const reach = radius * (1 + wobble * edgeOffset(angle, phase));
+		const point = pointAt(center, angle, reach);
+		points.push(`${round(point.x)}px ${round(point.y)}px`);
 	}
 	return `polygon(${points.join(", ")})`;
 }
 
-/**
- * Clip-path keyframes for the reveal. Spread eases out and the wobble dies as
- * the blob lands, so the last frame is a still cover of every corner.
- */
+/** Eases out, so the blob slows as it lands. */
+function spreadAt(phase: number): number {
+	return 1 - (1 - phase) ** 3;
+}
+
+/** The wobble dies with the spread, so the last frame is a still cover. */
+function wobbleAt(spread: number): number {
+	return (1 - spread) ** 0.9;
+}
+
+/** Clip-path keyframes for the reveal. */
 export function liquidWipeFrames(
 	x: number,
 	y: number,
@@ -73,8 +97,8 @@ export function liquidWipeFrames(
 	const frames: string[] = [];
 	for (let step = 0; step <= STEPS; step += 1) {
 		const phase = step / STEPS;
-		const spread = 1 - (1 - phase) ** 3;
-		frames.push(blob(x, y, reach * spread, (1 - spread) ** 0.9, phase));
+		const spread = spreadAt(phase);
+		frames.push(blob(x, y, reach * spread, wobbleAt(spread), phase));
 	}
 	return frames;
 }

@@ -10,7 +10,7 @@ import { cn } from "~/lib/utils";
 
 const NAV_ITEMS = NAV.filter((item) => item.to !== "/");
 
-const linkClass = ({ isActive }: { isActive: boolean }) =>
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 	cn(
 		"nav-link inline-flex items-center px-1 py-2 text-[11px] uppercase tracking-[0.06em] transition-colors hover:text-accent sm:px-1.5 sm:text-meta sm:tracking-[0.12em]",
 		isActive
@@ -25,6 +25,15 @@ function isActiveNav(pathname: string, to: string) {
 }
 
 type PillBox = { x: number; width: number };
+
+/** The active link's box, in the nav's own coordinates. */
+function pillFor(nav: HTMLElement, href: string): PillBox | null {
+	const link = nav.querySelector<HTMLAnchorElement>(`a[href="${href}"]`);
+	if (!link) return null;
+	const navBox = nav.getBoundingClientRect();
+	const linkBox = link.getBoundingClientRect();
+	return { x: linkBox.left - navBox.left, width: linkBox.width };
+}
 
 export function SiteHeader() {
 	const { style } = useTheme();
@@ -46,21 +55,20 @@ export function SiteHeader() {
 		const measure = () => {
 			const nav = navRef.current;
 			if (!nav) return;
-			const link = activeHref
-				? (nav.querySelector(
-						`a[href="${activeHref}"]`,
-					) as HTMLAnchorElement | null)
-				: null;
-			if (!link) return;
-			const navBox = nav.getBoundingClientRect();
-			const linkBox = link.getBoundingClientRect();
-			setPill({ x: linkBox.left - navBox.left, width: linkBox.width });
+			const box = activeHref ? pillFor(nav, activeHref) : null;
+			if (box) setPill(box);
 		};
 
 		measure();
 		window.addEventListener("resize", measure);
 		return () => window.removeEventListener("resize", measure);
 	}, [activeHref, material]);
+
+	/* The glass marker follows whichever link React Router marked as current. */
+	const trackActiveNav = (node: HTMLAnchorElement | null) => {
+		if (node?.getAttribute("aria-current") === "page") activeNav.current = node;
+		else if (!node || activeNav.current === node) activeNav.current = null;
+	};
 
 	return (
 		<header className="site-header sticky top-0 z-40 nb-page nb-chrome">
@@ -110,13 +118,8 @@ export function SiteHeader() {
 							key={item.to}
 							to={item.to}
 							prefetch="intent"
-							className={linkClass}
-							ref={(node) => {
-								if (node?.getAttribute("aria-current") === "page")
-									activeNav.current = node;
-								else if (!node || activeNav.current === node)
-									activeNav.current = null;
-							}}
+							className={navLinkClass}
+							ref={trackActiveNav}
 						>
 							{item.label}
 						</NavLink>

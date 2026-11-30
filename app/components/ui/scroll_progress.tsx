@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { watchFrames } from "~/hooks/frame_watch";
 import { cn } from "~/lib/utils";
 
 function supportsScrollTimeline() {
@@ -7,6 +8,13 @@ function supportsScrollTimeline() {
 		CSS.supports("animation-timeline: scroll()") &&
 		CSS.supports("animation-range: 0 100%")
 	);
+}
+
+/** How far down the document the viewport sits, from 0 to 1. */
+function readProgress(): number {
+	const root = document.documentElement;
+	const range = root.scrollHeight - root.clientHeight;
+	return range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
 }
 
 /**
@@ -21,32 +29,14 @@ export function ScrollProgress({ className }: { className?: string }) {
 		const element = ref.current;
 		if (!element || supportsScrollTimeline()) return;
 
-		let frame = 0;
-		const update = () => {
-			frame = 0;
-			const root = document.documentElement;
-			const range = root.scrollHeight - root.clientHeight;
-			const progress =
-				range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
-			element.style.setProperty("--progress", String(progress));
-			element.style.transform = `scaleX(${progress})`;
-		};
-		const schedule = () => {
-			if (!frame) frame = requestAnimationFrame(update);
-		};
-
-		update();
-		window.addEventListener("scroll", schedule, { passive: true });
-		window.addEventListener("resize", schedule);
-		const observer = new ResizeObserver(schedule);
-		observer.observe(document.body);
-
-		return () => {
-			cancelAnimationFrame(frame);
-			window.removeEventListener("scroll", schedule);
-			window.removeEventListener("resize", schedule);
-			observer.disconnect();
-		};
+		return watchFrames(
+			() => {
+				const progress = readProgress();
+				element.style.setProperty("--progress", String(progress));
+				element.style.transform = `scaleX(${progress})`;
+			},
+			{ observe: document.body },
+		);
 	}, []);
 
 	return (

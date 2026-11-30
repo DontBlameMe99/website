@@ -1,5 +1,17 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { glassMarkerVars } from "~/lib/glass_marker";
+
+/** Copies the marker's box onto the scope's own custom properties. */
+function writeMarker(scope: HTMLElement, target: HTMLElement) {
+	const vars = glassMarkerVars(
+		scope.getBoundingClientRect(),
+		target.getBoundingClientRect(),
+	);
+	for (const [name, value] of Object.entries(vars)) {
+		scope.style.setProperty(name, value);
+	}
+}
+
 /** Measures the active control and writes the box to the marker's own scope. */
 export function useGlassMarker<T extends HTMLElement>(
 	active: React.RefObject<HTMLElement | null>,
@@ -9,18 +21,13 @@ export function useGlassMarker<T extends HTMLElement>(
 	const scopeRef = useRef<T>(null);
 	const measure = useCallback(() => {
 		const scope = scopeRef.current;
-		const target = active.current;
 		if (!scope) return;
+		const target = active.current;
 		if (!target) {
 			glassMarkerVars.clear(scope);
 			return;
 		}
-		const vars = glassMarkerVars(
-			scope.getBoundingClientRect(),
-			target.getBoundingClientRect(),
-		);
-		for (const [name, value] of Object.entries(vars))
-			scope.style.setProperty(name, value);
+		writeMarker(scope, target);
 	}, [active]);
 
 	useLayoutEffect(() => {

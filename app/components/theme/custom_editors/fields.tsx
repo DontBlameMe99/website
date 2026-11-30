@@ -1,0 +1,164 @@
+import { useEffect, useRef, useState } from "react";
+
+/** The small caps heading above a group of fields. */
+export function GroupLabel({ children }: { children: React.ReactNode }) {
+	return (
+		<p className="text-[10px] font-bold uppercase tracking-[0.1em] text-subtext0">
+			{children}
+		</p>
+	);
+}
+
+type ColorFieldProps = {
+	label: string;
+	value: string;
+	onChange: (hex: string) => void;
+};
+
+/** One color swatch: paints while dragging, commits when the picker closes. */
+export function ColorField({ label, value, onChange }: ColorFieldProps) {
+	const [draft, setDraft] = useState(value);
+	const input = useRef<HTMLInputElement>(null);
+
+	useEffect(() => setDraft(value), [value]);
+
+	useEffect(() => {
+		const field = input.current;
+		if (!field) return;
+		// The picker streams input while a color is dragged. Change lands once it
+		// is done, so dragging repaints this swatch and nothing else.
+		const done = () => onChange(field.value);
+		field.addEventListener("change", done);
+		return () => field.removeEventListener("change", done);
+	}, [onChange]);
+
+	return (
+		<label className="flex cursor-pointer flex-col gap-2">
+			<input
+				ref={input}
+				type="color"
+				aria-label={label}
+				value={draft}
+				onInput={(event) => setDraft(event.currentTarget.value)}
+				onBlur={() => setDraft(value)}
+				className="nb-line h-9 w-full cursor-pointer bg-transparent p-0"
+			/>
+			<span className="text-[10px] leading-tight text-subtext0">{label}</span>
+		</label>
+	);
+}
+
+type ValueFieldProps = {
+	label: string;
+	token: string;
+	value: string;
+	onChange: (value: string) => void;
+};
+
+/** One free-text style token. A blank field follows the default. */
+export function ValueField({ label, token, value, onChange }: ValueFieldProps) {
+	const [draft, setDraft] = useState(value);
+
+	useEffect(() => setDraft(value), [value]);
+
+	const commit = () => {
+		if (draft === value) return;
+		onChange(draft);
+		setDraft(value);
+	};
+	return (
+		<label className="flex flex-col gap-1">
+			<span className="text-[11px] font-semibold text-text">{label}</span>
+			<input
+				value={draft}
+				placeholder="default"
+				onChange={(event) => setDraft(event.currentTarget.value)}
+				onBlur={commit}
+				onKeyDown={(event) => {
+					if (event.key === "Enter") event.currentTarget.blur();
+				}}
+				spellCheck={false}
+				className="nb-input min-w-0 font-mono text-[11px]"
+			/>
+			<span className="truncate font-mono text-[10px] text-overlay0">
+				--{token}
+			</span>
+		</label>
+	);
+}
+
+type SourcePickerProps<T extends string> = {
+	label: string;
+	value: T;
+	options: readonly { id: T; label: string }[];
+	onChange: (value: T) => void;
+};
+
+/** A dropdown naming the palette or style a copy starts from. */
+export function SourcePicker<T extends string>({
+	label,
+	value,
+	options,
+	onChange,
+}: SourcePickerProps<T>) {
+	return (
+		<label className="flex min-w-0 flex-col gap-1">
+			<span className="text-[10px] uppercase tracking-[0.08em] text-subtext0">
+				{label}
+			</span>
+			<select
+				value={value}
+				onChange={(event) => onChange(event.currentTarget.value as T)}
+				className="nb-input min-w-0 py-1 text-[12px]"
+			>
+				{options.map((option) => (
+					<option key={option.id} value={option.id}>
+						{option.label}
+					</option>
+				))}
+			</select>
+		</label>
+	);
+}
+
+type CopyFromSourceProps<T extends string> = {
+	label: string;
+	value: T;
+	options: readonly { id: T; label: string }[];
+	onChange: (value: T) => void;
+	button: string;
+	confirm: string;
+	onCopy: (value: T) => void;
+};
+
+/** Pick a palette or style, then replace the custom one with its copy. */
+export function CopyFromSource<T extends string>({
+	label,
+	value,
+	options,
+	onChange,
+	button,
+	confirm,
+	onCopy,
+}: CopyFromSourceProps<T>) {
+	return (
+		<div className="flex flex-wrap items-end gap-2">
+			<SourcePicker
+				label={label}
+				value={value}
+				options={options}
+				onChange={onChange}
+			/>
+			<button
+				type="button"
+				onClick={() => {
+					if (!window.confirm(confirm)) return;
+					onCopy(value);
+				}}
+				className="nb-button"
+			>
+				{button}
+			</button>
+		</div>
+	);
+}

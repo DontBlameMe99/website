@@ -21,7 +21,7 @@ const BUILD = [
 	"Reviewed, corrected and tested by me",
 ];
 
-function Split({ label, items }: { label: string; items: string[] }) {
+function PointList({ label, items }: { label: string; items: string[] }) {
 	return (
 		<section className="nb-panel p-6">
 			<SectionLabel as="h2">{label}</SectionLabel>
@@ -54,8 +54,8 @@ export default function DisclosurePage() {
 			/>
 
 			<div className="mt-14 grid gap-6 lg:grid-cols-2">
-				<Split label="The words" items={MINE} />
-				<Split label="The build" items={BUILD} />
+				<PointList label="The words" items={MINE} />
+				<PointList label="The build" items={BUILD} />
 			</div>
 
 			<p className="mt-10 max-w-[62ch] text-sm text-subtext0">

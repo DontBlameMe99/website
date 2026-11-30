@@ -1,103 +1,13 @@
-import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { Link } from "react-router";
-import { SectionLabel } from "~/components/layout/page_header";
-import { projectIcon } from "~/components/shared/icons";
-import { formatDate, posts } from "~/lib/posts";
 import { seo } from "~/lib/seo";
-import { CONTACT, PROJECTS, SITE } from "~/lib/site";
+import { CONTACT, SITE } from "~/lib/site";
+import { ProjectsRail } from "./projects_rail";
+import { WritingList } from "./writing_list";
 
 export const meta = () => seo({ title: SITE.name });
 
-function WritingList() {
-	return (
-		<section>
-			<div className="flex items-baseline justify-between">
-				<SectionLabel as="h2">Writing</SectionLabel>
-				<Link
-					to="/blog"
-					prefetch="intent"
-					className="inline-flex min-h-6 items-center gap-1 py-1 text-meta uppercase tracking-[0.12em] hover:text-accent"
-				>
-					All {posts.length}
-					<ArrowRight aria-hidden="true" className="icon-nudge size-3" />
-				</Link>
-			</div>
-
-			<ul>
-				{posts.slice(0, 6).map((post) => (
-					<li key={post.slug} className="nb-line-b">
-						<Link
-							to={`/blog/${post.slug}`}
-							prefetch="intent"
-							className="group grid gap-x-4 gap-y-1 py-5 sm:grid-cols-[minmax(0,1fr)_7rem]"
-						>
-							<span className="min-w-0">
-								<span className="-mx-2 -my-0.5 block px-2 py-0.5 text-[1.0625rem] font-bold leading-snug tracking-[-0.02em] text-text transition-colors group-hover:bg-accent group-hover:text-on-accent">
-									{post.title}
-								</span>
-								<span className="mt-1.5 block text-meta">
-									{post.tags.map((tag) => `#${tag}`).join("  ")}
-								</span>
-							</span>
-							<time dateTime={post.date} className="text-meta sm:text-right">
-								{formatDate(post.date)}
-							</time>
-						</Link>
-					</li>
-				))}
-			</ul>
-
-			<Link to="/blog" prefetch="intent" className="nb-button mt-8">
-				Read all writing
-				<ArrowRight className="icon-nudge size-4" />
-			</Link>
-		</section>
-	);
-}
-
-function ProjectsRail() {
-	return (
-		<section className="nb-panel p-5">
-			<div className="flex items-baseline justify-between">
-				<h2 className="text-label text-subtext0">Projects</h2>
-				<Link
-					to="/projects"
-					prefetch="intent"
-					className="inline-flex min-h-6 items-center gap-1 py-1 text-meta uppercase tracking-[0.12em] hover:text-accent"
-				>
-					All
-					<ArrowRight aria-hidden="true" className="size-3" />
-				</Link>
-			</div>
-			<ul className="mt-3">
-				{PROJECTS.map((project) => {
-					const Icon = projectIcon(project.kind);
-
-					return (
-						<li key={project.name}>
-							<a
-								href={project.href}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="group flex items-center justify-between gap-4 rounded-none border-b border-rule py-2.5 last:border-b-0"
-							>
-								<span className="flex min-w-0 items-center gap-2">
-									<Icon className="icon-tilt size-3.5 shrink-0 text-subtext0" />
-									<span className="truncate text-[13px] font-semibold text-text transition-colors group-hover:text-accent">
-										{project.name}
-									</span>
-								</span>
-								<ArrowUpRight className="icon-nudge-up size-3.5 shrink-0 text-subtext0" />
-							</a>
-						</li>
-					);
-				})}
-			</ul>
-		</section>
-	);
-}
-
-export default function Home() {
+export default function HomePage() {
 	return (
 		<div>
 			<header className="nb-line-t pt-4 page-window">

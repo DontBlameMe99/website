@@ -1,7 +1,6 @@
 import { rss } from "~/lib/feeds";
+import { feedResponse } from "./feed_response";
 
 export function loader() {
-	return new Response(rss(), {
-		headers: { "Content-Type": "application/rss+xml; charset=utf-8" },
-	});
+	return feedResponse(rss(), "application/rss+xml; charset=utf-8");
 }

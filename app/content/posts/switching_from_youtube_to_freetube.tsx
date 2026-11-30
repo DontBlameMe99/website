@@ -1,9 +1,9 @@
-import type { Section } from "~/lib/post_types";
 import { PostHeading, Prose } from "~/components/post/prose";
 import {
 	ThumbnailPreference,
 	WhatFollowsYou,
 } from "~/content/experiences/switching_from_youtube_to_freetube";
+import type { Section } from "~/lib/post_types";
 
 export default function Post() {
 	return (

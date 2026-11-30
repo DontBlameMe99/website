@@ -1,12 +1,12 @@
-import type { Section } from "~/lib/post_types";
-import { Callout } from "~/components/post/kit";
 import { CodeBlock } from "~/components/post/code_block";
+import { Callout } from "~/components/post/kit";
 import { PostHeading, Prose } from "~/components/post/prose";
 import {
 	ConfigDiff,
 	GenerationHero,
 	RiceSpiral,
 } from "~/content/experiences/is_nixos_the_perfect_linux_distribution_for_you";
+import type { Section } from "~/lib/post_types";
 
 export default function Post() {
 	return (

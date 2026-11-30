@@ -1,6 +1,6 @@
-import type { Section } from "~/lib/post_types";
 import { PostHeading, Prose } from "~/components/post/prose";
 import { IdentitySplit } from "~/content/experiences/becoming_private_online";
+import type { Section } from "~/lib/post_types";
 
 export default function Post() {
 	return (

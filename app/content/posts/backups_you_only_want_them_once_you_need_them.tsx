@@ -1,10 +1,10 @@
-import type { Section } from "~/lib/post_types";
 import { CodeBlock } from "~/components/post/code_block";
 import { PostHeading, Prose } from "~/components/post/prose";
 import {
 	RecoveryChain,
 	RetentionBoard,
 } from "~/content/experiences/backups_you_only_want_them_once_you_need_them";
+import type { Section } from "~/lib/post_types";
 
 export default function Post() {
 	return (

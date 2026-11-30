@@ -1,6 +1,6 @@
 import { DEFAULT_PREFS, STORAGE_KEYS } from "../../app/lib/themes";
 import type { Chrome } from "./chrome";
-import { callInPage, FRAME_WAIT, runInPage } from "./inject";
+import { callInPage, FRAME_WAIT, runInPage, scriptLiteral } from "./inject";
 import type { Combo } from "./jobs";
 import { finishAnimations, unpinSticky } from "./scan";
 
@@ -92,7 +92,7 @@ export async function prepareJob(
 	]
 		.map(
 			([key, value]) =>
-				`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(value)});`,
+				`localStorage.setItem(${scriptLiteral(key)}, ${scriptLiteral(value)});`,
 		)
 		.join(" ");
 	await chrome.evaluate(`(() => { ${store} })()`);
@@ -101,10 +101,10 @@ export async function prepareJob(
 	await chrome.evaluate(`(async () => {
 		const root = document.documentElement;
 		const want = {
-			style: ${JSON.stringify(prefs.style)},
-			scheme: ${JSON.stringify(combo.mode === "dark" ? prefs.darkScheme : prefs.lightScheme)},
-			mode: ${JSON.stringify(prefs.mode)},
-			accent: ${JSON.stringify(accent)},
+			style: ${scriptLiteral(prefs.style)},
+			scheme: ${scriptLiteral(combo.mode === "dark" ? prefs.darkScheme : prefs.lightScheme)},
+			mode: ${scriptLiteral(prefs.mode)},
+			accent: ${scriptLiteral(accent)},
 		};
 		const applied = () =>
 			root.dataset.style === want.style &&

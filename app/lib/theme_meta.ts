@@ -1,6 +1,7 @@
 /**
  * Ids, labels, and token names that the browser needs before any module
- * loads. The CSS token blocks live in theme_catalog.ts.
+ * loads. The CSS token blocks live in the theme_catalog module, which only the
+ * build and the editor's seed helpers import.
  */
 
 /**

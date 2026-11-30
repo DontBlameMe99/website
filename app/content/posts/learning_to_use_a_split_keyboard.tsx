@@ -1,9 +1,9 @@
-import type { Section } from "~/lib/post_types";
 import { PostHeading, Prose } from "~/components/post/prose";
 import {
 	LayersFigure,
 	Stance,
 } from "~/content/experiences/learning_to_use_a_split_keyboard";
+import type { Section } from "~/lib/post_types";
 
 export default function Post() {
 	return (

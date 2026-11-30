@@ -1,37 +1,7 @@
 import { Check, Copy } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCopy } from "~/hooks/use_copy";
 
-type Status = "idle" | "copied" | "failed";
-
-/** Clipboard state for a copy control, shared by the code block and contact. */
-export function useCopy(reset = 1500) {
-	const [status, setStatus] = useState<Status>("idle");
-	const timer = useRef<number | undefined>(undefined);
-	const attempt = useRef(0);
-
-	useEffect(() => () => window.clearTimeout(timer.current), []);
-
-	const copy = useCallback(
-		async (text: string) => {
-			const current = ++attempt.current;
-			window.clearTimeout(timer.current);
-			timer.current = undefined;
-			let next: Status;
-			try {
-				await navigator.clipboard.writeText(text);
-				next = "copied";
-			} catch {
-				next = "failed";
-			}
-			if (current !== attempt.current) return;
-			setStatus(next);
-			timer.current = window.setTimeout(() => setStatus("idle"), reset);
-		},
-		[reset],
-	);
-
-	return { copied: status === "copied", failed: status === "failed", copy };
-}
+export { useCopy };
 
 /**
  * The icon half of a copy control. Both glyphs share one grid cell, so the
@@ -55,6 +25,35 @@ export function CopyStateIcon({ copied }: { copied: boolean }) {
 	);
 }
 
+type CopyControlProps = {
+	value: string;
+	className: string;
+	copiedMessage: string;
+	failedMessage: string;
+	reset?: number;
+	dataCopied?: boolean;
+};
+
+/** What the visible label says for each state of a copy attempt. */
+function copyLabel(copied: boolean, failed: boolean): string {
+	if (copied) return "Copied";
+	if (failed) return "Copy failed";
+	return "Copy";
+}
+
+/** The sentence a screen reader hears, which only exists after an attempt. */
+function copyAnnouncement(
+	copied: boolean,
+	failed: boolean,
+	copiedMessage: string,
+	failedMessage: string,
+): string {
+	if (copied) return copiedMessage;
+	if (failed) return failedMessage;
+	return "";
+}
+
+/** A button and its live region: one copy action, two ways of reporting it. */
 export function CopyControl({
 	value,
 	className,
@@ -62,14 +61,7 @@ export function CopyControl({
 	failedMessage,
 	reset = 1500,
 	dataCopied = false,
-}: {
-	value: string;
-	className: string;
-	copiedMessage: string;
-	failedMessage: string;
-	reset?: number;
-	dataCopied?: boolean;
-}) {
+}: CopyControlProps) {
 	const { copied, failed, copy } = useCopy(reset);
 
 	return (
@@ -81,10 +73,10 @@ export function CopyControl({
 				onClick={() => copy(value)}
 			>
 				<CopyStateIcon copied={copied} />
-				{copied ? "Copied" : failed ? "Copy failed" : "Copy"}
+				{copyLabel(copied, failed)}
 			</button>
 			<span role="status" className="sr-only">
-				{copied ? copiedMessage : failed ? failedMessage : ""}
+				{copyAnnouncement(copied, failed, copiedMessage, failedMessage)}
 			</span>
 		</>
 	);

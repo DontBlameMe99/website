@@ -1,6 +1,6 @@
 /**
- * Values a custom palette or style starts from. The token maps live in
- * theme_catalog.ts, which only the editor and this module import.
+ * Values a custom palette or style starts from. The token maps live in the
+ * theme_catalog module, which only the build and this module import.
  */
 import {
 	type CustomPalette,

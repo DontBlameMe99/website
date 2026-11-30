@@ -1,5 +1,15 @@
+/* The token layer: variants, font faces, and the theme mapping.
+ *
+ * Nothing here paints anything. This file names things — the two color-scheme
+ * variants, the faces the site may use, and the Tailwind keys for the palette
+ * — so that every other sheet has vocabulary to write against. */
+
+/* --- variants ------------------------------------------------------------- */
+
 @custom-variant dark (&:is(.dark *));
 @custom-variant light (&:is(.light *));
+
+/* --- fonts ---------------------------------------------------------------- */
 
 /* One typeface for the whole site. */
 @font-face {
@@ -62,6 +72,13 @@
 	font-display: swap;
 }
 
+/* --- theme ----------------------------------------------------------------
+ *
+ * `inline` is load-bearing. Nearly every key below is an alias for a palette
+ * custom property, and an inlined key is emitted as that expression at the
+ * point of use rather than resolved once on :root. That is what lets an element
+ * which scopes its own data-scheme — a preview card on /theme — repaint a
+ * utility from its own tokens instead of the page's. */
 @theme inline {
 	--font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "JetBrains Mono NF", ui-monospace, monospace;

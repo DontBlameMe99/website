@@ -32,6 +32,7 @@
 	background: var(--accent-surface);
 }
 
+/* --- masthead ------------------------------------------------------------ */
 /* The masthead is a running head: a numbered eyebrow, one heavy rule, and a
    title that owns the page instead of sitting inside a card. */
 [data-style="flat"] .page-window {
@@ -95,6 +96,7 @@
 	line-height: 1.5;
 }
 
+/* --- navigation ---------------------------------------------------------- */
 /* Navigation reads as a set of tabs cut into the same sheet as the page. */
 [data-style="flat"] header.site-header {
 	background-color: var(--page-surface);
@@ -150,7 +152,21 @@
 	height: 2px;
 }
 
-/* Controls are words with rules, not small boxes. */
+/* Controls are words with rules, not small boxes.
+ *
+ * Controls here use one guard, spelled out in full by every rule below:
+ *
+ *   :where(html[data-style="flat"], [data-style="flat"])  a flat page, or a
+ *                                                         flat preview
+ *   .nb-button:not(:is(body [data-style]:not([data-style="flat"]), … *))
+ *                                                         and not nested in a
+ *                                                         different style
+ *
+ * The :where keeps the first half at zero weight, so a rule weighs exactly one
+ * class plus whatever the :not() carries; the second half is what stops these
+ * rules from repainting another style's preview on /theme. Both halves have to
+ * stay identical across the rules that use the pattern, or two of them will
+ * stop answering to the same element. */
 :where(html[data-style="flat"], [data-style="flat"])
 .nb-button:not(
 	:is(
@@ -323,6 +339,7 @@
 	transform: none;
 }
 
+/* --- home ---------------------------------------------------------------- */
 /* Home: a writing index and a narrow projects column, both ruled instead of
    boxed. */
 [data-style="flat"] main > div > div > div.mt-20.grid {
@@ -363,6 +380,7 @@
 	text-decoration-color: var(--accent-surface);
 }
 
+/* --- blog ---------------------------------------------------------------- */
 /* Blog: filter tools are a single ruled line, and the cards become one index
    with date, tags and reading time as marginalia. */
 [data-style="flat"] .search-field.nb-input {
@@ -452,6 +470,7 @@
 	padding-top: 0;
 }
 
+/* --- projects ------------------------------------------------------------ */
 /* Projects: a catalogue of large, ruled entries. */
 [data-style="flat"] main:has(.nb-spot) > div > div > ul.grid {
 	grid-template-columns: 1fr;
@@ -492,6 +511,7 @@
 	border: 0;
 }
 
+/* --- contact ------------------------------------------------------------- */
 /* Contact and disclosure: the panel is a form with a heavy heading rule. */
 [data-style="flat"] section.nb-panel {
 	padding: 2.5rem;
@@ -509,6 +529,7 @@
 	text-underline-offset: 0.25em;
 }
 
+/* --- reading ------------------------------------------------------------- */
 /* Post reading view: a wider measure, numbered section rules, and a table of
    contents that stays in the margin. */
 [data-style="flat"] article .grid > div:first-child {
@@ -596,6 +617,7 @@
 	margin-top: 2rem;
 }
 
+/* --- theme previews ------------------------------------------------------ */
 /* Theme previews are miniature sheets of this style, not little wells. */
 :where(
 	html[data-style="flat"] .nb-well[aria-hidden="true"],
@@ -636,6 +658,7 @@
 	animation: none;
 }
 
+/* --- footer -------------------------------------------------------------- */
 /* The footer is a colophon: the same heavy rule, with links set as running
    text rather than a row of pills. */
 [data-style="flat"] footer.nb-line-t {
@@ -648,6 +671,7 @@
 	padding: 3rem 1.5rem 4rem;
 }
 
+/* --- motion -------------------------------------------------------------- */
 /* Flat's motion is the tab line and the title underline. Nothing arrives. */
 [data-style="flat"] main > div,
 [data-style="flat"] .hero-step {

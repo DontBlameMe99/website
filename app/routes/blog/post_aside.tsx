@@ -1,0 +1,48 @@
+import { SectionLabel } from "~/components/layout/page_header";
+import type { Section } from "~/lib/post_types";
+import { formatDate, type Post } from "~/lib/posts";
+import { Toc } from "./toc";
+
+/** The wide-screen rail: contents, then the counts the header repeats. */
+export function PostAside({
+	post,
+	sections,
+	active,
+}: {
+	post: Post;
+	sections: Section[];
+	active: string | null;
+}) {
+	return (
+		<aside className="hidden min-w-0 lg:sticky lg:top-24 lg:block lg:self-start">
+			<div className="nb-panel flex max-h-[calc(100dvh-8rem)] flex-col p-5">
+				<SectionLabel>Contents</SectionLabel>
+				<Toc
+					sections={sections}
+					active={active}
+					className="mt-3 min-h-0 overflow-y-auto pl-1 -ml-1 pr-1"
+				/>
+
+				<div className="mt-6">
+					<SectionLabel>Meta</SectionLabel>
+					<dl className="mt-3 text-meta">
+						<div className="flex justify-between border-b border-rule py-1.5">
+							<dt>Date</dt>
+							<dd className="text-subtext1">{formatDate(post.date)}</dd>
+						</div>
+						<div className="flex justify-between border-b border-rule py-1.5">
+							<dt>Words</dt>
+							<dd className="text-subtext1">
+								{post.words.toLocaleString("en-US")}
+							</dd>
+						</div>
+						<div className="flex justify-between py-1.5">
+							<dt>Reading</dt>
+							<dd className="text-subtext1">{post.minutes} min</dd>
+						</div>
+					</dl>
+				</div>
+			</div>
+		</aside>
+	);
+}

@@ -9,7 +9,7 @@ export type Post = PostMeta & {
 
 export const posts: Post[] = postSlugs
 	.map((slug) => {
-		const { meta } = postEntries[slug];
+		const meta = postEntries[slug];
 		return {
 			...meta,
 			slug,
@@ -24,12 +24,19 @@ export function getPost(slug: PostSlug): Post | undefined {
 	return bySlug.get(slug);
 }
 
-export function neighbours(slug: PostSlug): { previous?: Post; next?: Post } {
-	const index = posts.findIndex((post) => post.slug === slug);
-	return {
-		previous: index >= 0 ? posts[index + 1] : undefined,
-		next: index > 0 ? posts[index - 1] : undefined,
-	};
+export type Neighbours = { previous?: Post; next?: Post };
+
+// posts runs newest first, so the neighbour after a post in that list is the
+// older one and the neighbour before it is the newer one.
+const neighboursBySlug = new Map<PostSlug, Neighbours>(
+	posts.map((post, index): [PostSlug, Neighbours] => [
+		post.slug,
+		{ previous: posts[index + 1], next: posts[index - 1] },
+	]),
+);
+
+export function neighbours(slug: PostSlug): Neighbours {
+	return neighboursBySlug.get(slug) ?? {};
 }
 
 export const allTags = Array.from(

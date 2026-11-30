@@ -1,6 +1,8 @@
 /* Neobrutalist: a printed sheet. Heavy rules, hard ink offsets and stamp
    controls carry the style; every color still comes from the active scheme. */
 
+/* --- type and page width ------------------------------------------------- */
+
 html[data-style="neobrutalist"] main {
 	padding-top: clamp(2rem, 4vw, 3.5rem);
 }
@@ -30,6 +32,7 @@ html[data-style="neobrutalist"] .text-lead {
 	font-weight: 600;
 }
 
+/* --- chrome -------------------------------------------------------------- */
 /* The masthead and footer are inverted print blocks. */
 html[data-style="neobrutalist"] header.site-header,
 html[data-style="neobrutalist"] footer.nb-line-t {
@@ -111,6 +114,7 @@ html[data-style="neobrutalist"] header.site-header > .relative {
 	}
 }
 
+/* --- masthead ------------------------------------------------------------ */
 html[data-style="neobrutalist"] .page-window {
 	position: relative;
 	padding-inline: clamp(0.875rem, 2.5vw, 1.5rem);
@@ -135,6 +139,7 @@ html[data-style="neobrutalist"] article .page-window h1 {
 	text-transform: none;
 }
 
+/* --- panels -------------------------------------------------------------- */
 html[data-style="neobrutalist"] main :is(a, button, section).nb-panel {
 	position: relative;
 	box-shadow: var(--shadow-hard-lg);
@@ -167,6 +172,8 @@ html[data-style="neobrutalist"]
 	a[aria-current="true"] {
 	font-weight: 900;
 }
+
+/* --- footer -------------------------------------------------------------- */
 html[data-style="neobrutalist"] footer.nb-line-t {
 	margin-top: 7rem;
 	border-top: var(--bw-heavy) solid var(--accent-surface);
@@ -187,6 +194,7 @@ html[data-style="neobrutalist"] footer .nb-chip:hover {
 	color: var(--on-accent);
 }
 
+/* --- focus --------------------------------------------------------------- */
 html[data-style="neobrutalist"] :focus-visible {
 	outline: 4px solid var(--focus-ring);
 	outline-offset: 3px;
@@ -200,6 +208,7 @@ html[data-style="neobrutalist"] :is(header.site-header, footer) :focus-visible {
 	outline-color: var(--page-surface);
 }
 
+/* --- reading ------------------------------------------------------------- */
 html[data-style="neobrutalist"] .prose-dbm h2 {
 	border-top-width: var(--bw-heavy);
 }
@@ -243,6 +252,7 @@ html[data-style="neobrutalist"] nav[aria-label="On this page"] .bg-accent {
 	box-shadow: 2px 0 0 var(--ink);
 }
 
+/* --- motion -------------------------------------------------------------- */
 @keyframes nb-print-in {
 	from {
 		opacity: 0;

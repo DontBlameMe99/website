@@ -4,6 +4,7 @@
  * registers the seeded transitions so its public actions stay synchronous.
  */
 import type { ThemeState } from "~/lib/custom_theme";
+import type { SeedActions } from "~/lib/theme_seed_queue";
 import { seedPalette, seedStyle } from "~/lib/theme_seeds";
 import {
 	seedSource,
@@ -74,7 +75,8 @@ export const copyStyle = (state: ThemeState, from: StyleId): ThemeState => ({
 	custom: { ...state.custom, style: seedStyle(from) },
 });
 
-export const seededActions = {
+/** Typed against the queue's contract, so the chunk carries all four. */
+export const seededActions: SeedActions = {
 	setStyle: (state: ThemeState) => setStyle(state, "custom"),
 	setScheme: (state: ThemeState, slot?: Mode) =>
 		setScheme(state, "custom", slot),

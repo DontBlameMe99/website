@@ -1,5 +1,6 @@
 import { Moon, Sun } from "lucide-react";
 import { useRef } from "react";
+import { paintedMode } from "~/lib/theme_dom";
 import { useTheme } from "~/lib/theme_provider";
 import { startLiquidWipe } from "~/lib/theme_wipe";
 
@@ -17,12 +18,7 @@ export function ThemeToggle() {
 		startLiquidWipe(
 			rect.left + rect.width / 2,
 			rect.top + rect.height / 2,
-			() => {
-				const current = document.documentElement.classList.contains("light")
-					? "light"
-					: "dark";
-				setMode(current === "dark" ? "light" : "dark");
-			},
+			() => setMode(paintedMode() === "dark" ? "light" : "dark"),
 		);
 	};
 	return (

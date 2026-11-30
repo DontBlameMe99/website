@@ -36,7 +36,7 @@ describe("post registry", () => {
 
 	test("the registry carries the same metadata as the files", () => {
 		for (const { slug, meta } of loaded) {
-			expect(postEntries[slug].meta).toEqual(meta.meta);
+			expect(postEntries[slug]).toEqual(meta.meta);
 		}
 	});
 
@@ -65,7 +65,7 @@ describe("post registry", () => {
 		}
 	});
 
-	test("the pretender list and the registry agree", () => {
+	test("the slug list and the registry agree", () => {
 		expect([...postSlugs].sort()).toEqual(Object.keys(postEntries).sort());
 	});
 

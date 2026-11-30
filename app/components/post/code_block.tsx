@@ -1,20 +1,34 @@
 import { CopyControl } from "~/components/ui/copy_state";
 
-type Kind = "plain" | "comment" | "string" | "keyword" | "number" | "command";
+type TokenKind =
+	| "plain"
+	| "comment"
+	| "string"
+	| "keyword"
+	| "number"
+	| "command";
 
-type Spec = {
+/** A run of code and the color class that paints it. */
+type Token = { text: string; kind: TokenKind };
+
+/**
+ * One highlighted language. The capture groups of `pattern` are matched to
+ * `kinds` by position, so both lists are edited together.
+ */
+type LanguageSpec = {
 	label: string;
 	pattern: RegExp;
-	kinds: Kind[];
+	kinds: readonly TokenKind[];
 };
 
+/** The short names posts may write in their `lang` prop. */
 const LANGUAGE_ALIASES: Record<string, string> = {
 	typ: "typst",
 	sh: "shell",
 	bash: "shell",
 };
 
-const LANGUAGES: Record<string, Spec> = {
+const LANGUAGES: Record<string, LanguageSpec> = {
 	nix: {
 		label: "nix",
 		pattern:
@@ -40,19 +54,23 @@ const LANGUAGES: Record<string, Spec> = {
 	},
 };
 
+/** The kind of a match is the kind of its first group that captured. */
+function matchedKind(spec: LanguageSpec, match: RegExpMatchArray): TokenKind {
+	const group = match.slice(1).findIndex((value) => value !== undefined);
+	return spec.kinds[group] ?? "plain";
+}
+
 /** Splits code into colored spans. Unknown languages render as plain text. */
-function tokenize(code: string, spec: Spec): { text: string; kind: Kind }[] {
+function tokenize(code: string, spec: LanguageSpec): Token[] {
 	spec.pattern.lastIndex = 0;
-	const tokens: { text: string; kind: Kind }[] = [];
+	const tokens: Token[] = [];
 	let last = 0;
 	for (const match of code.matchAll(spec.pattern)) {
 		const index = match.index ?? 0;
-		const group = match.slice(1).findIndex((value) => value !== undefined);
 		if (index > last) {
 			tokens.push({ text: code.slice(last, index), kind: "plain" });
 		}
-		// Group order in each pattern must match its `kinds` list.
-		tokens.push({ text: match[0], kind: spec.kinds[group] ?? "plain" });
+		tokens.push({ text: match[0], kind: matchedKind(spec, match) });
 		last = index + match[0].length;
 	}
 	if (last < code.length) {
@@ -61,14 +79,31 @@ function tokenize(code: string, spec: Spec): { text: string; kind: Kind }[] {
 	return tokens;
 }
 
+/** Drops the newline after the opening fence and the indentation before it. */
+function trimFence(code: string): string {
+	return code.replace(/^\n/, "").replace(/\n\s*$/, "");
+}
+
+/** Plain runs stay bare: the surrounding `code` already carries their color. */
+function paintTokens(tokens: Token[]): React.ReactNode[] {
+	return tokens.map((token, index) =>
+		token.kind === "plain" ? (
+			token.text
+		) : (
+			<span key={index} className={`tok-${token.kind}`}>
+				{token.text}
+			</span>
+		),
+	);
+}
+
 /**
  * A code block with a language tab and a copy button. Long lines stay reachable
  * from the keyboard because the `pre` itself scrolls.
  */
 export function CodeBlock({ lang, code }: { lang: string; code: string }) {
-	const key = LANGUAGE_ALIASES[lang] ?? lang;
-	const spec = LANGUAGES[key];
-	const body = code.replace(/^\n/, "").replace(/\n\s*$/, "");
+	const spec = LANGUAGES[LANGUAGE_ALIASES[lang] ?? lang];
+	const body = trimFence(code);
 
 	return (
 		<div className="code-block not-prose">
@@ -84,19 +119,7 @@ export function CodeBlock({ lang, code }: { lang: string; code: string }) {
 			</div>
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: long lines scroll */}
 			<pre tabIndex={0}>
-				<code>
-					{spec
-						? tokenize(body, spec).map((token, index) =>
-								token.kind === "plain" ? (
-									token.text
-								) : (
-									<span key={index} className={`tok-${token.kind}`}>
-										{token.text}
-									</span>
-								),
-							)
-						: body}
-				</code>
+				<code>{spec ? paintTokens(tokenize(body, spec)) : body}</code>
 			</pre>
 		</div>
 	);

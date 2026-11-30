@@ -109,13 +109,13 @@ export const DEFAULT_PREFS = {
 	accent: { kind: "hue", hue: "mauve" },
 } as const satisfies ThemePrefs;
 
-export const isMode = (value: unknown): value is Mode =>
+const isMode = (value: unknown): value is Mode =>
 	value === "dark" || value === "light";
 
-export const isStyleId = (value: unknown): value is StyleId =>
+const isStyleId = (value: unknown): value is StyleId =>
 	STYLES.some((style) => style.id === value);
 
-export const isStyleChoice = (value: unknown): value is StyleChoice =>
+const isStyleChoice = (value: unknown): value is StyleChoice =>
 	value === "custom" || isStyleId(value);
 
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -132,8 +132,7 @@ export const accentToStored = (accent: Accent): string =>
 
 export const resolveAccent = (value: unknown): Accent => {
 	if (isAccentHue(value)) return { kind: "hue", hue: value };
-	if (typeof value === "string" && HEX.test(value))
-		return { kind: "custom", hex: value.toLowerCase() };
+	if (isHex(value)) return { kind: "custom", hex: value.toLowerCase() };
 	return DEFAULT_PREFS.accent;
 };
 
@@ -174,7 +173,7 @@ export const schemeForMode = (
 	lightScheme: SchemeChoice,
 ): SchemeChoice => (mode === "dark" ? darkScheme : lightScheme);
 
-export const getScheme = (id: SchemeId): ColorScheme =>
+const getScheme = (id: SchemeId): ColorScheme =>
 	SCHEMES.find((scheme) => scheme.id === id) ?? SCHEMES[0];
 
 /**

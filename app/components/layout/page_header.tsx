@@ -45,20 +45,21 @@ export function PageHeader({
 	);
 }
 
+type SectionLabelProps = {
+	children: React.ReactNode;
+	className?: string;
+	as?: "p" | "h2";
+};
+
 /** A left-rail or section label: small, bold, ruled. */
 export function SectionLabel({
 	children,
 	className,
 	as: Tag = "p",
-}: {
-	children: React.ReactNode;
-	className?: string;
-	as?: "p" | "h2";
-}) {
-	const Heading = Tag;
+}: SectionLabelProps) {
 	return (
-		<Heading className={cn("nb-line-b pb-2 text-label text-text", className)}>
+		<Tag className={cn("nb-line-b pb-2 text-label text-text", className)}>
 			{children}
-		</Heading>
+		</Tag>
 	);
 }

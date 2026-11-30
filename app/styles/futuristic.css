@@ -24,6 +24,7 @@
    unlayered so they win over utility classes, which is why components must
    never paint their own fill on an nb-* surface. */
 
+/* --- substrate ----------------------------------------------------------- */
 [data-style="futuristic"],
 [data-style="futuristic"]
 	:is(
@@ -55,6 +56,7 @@
 	background-repeat: no-repeat, repeat;
 }
 
+/* --- top rail ------------------------------------------------------------ */
 /* The header is the instrument's top rail: dither, a calibrated edge, and a
    row of major and minor ticks. */
 [data-style="futuristic"] header.nb-chrome {
@@ -134,6 +136,7 @@
 	);
 }
 
+/* --- masthead ------------------------------------------------------------ */
 /* The masthead is a framed readout with a calibrated rule under its index. */
 [data-style="futuristic"] .page-window {
 	position: relative;
@@ -203,6 +206,7 @@
 	box-shadow: 0 0 0 1px var(--fut-frame);
 }
 
+/* --- cards --------------------------------------------------------------- */
 /* Data cards are squared panels with corner brackets and one sweep on hover. */
 [data-style="futuristic"]
 :not(
@@ -315,6 +319,7 @@
 	border-color: var(--accent-surface);
 }
 
+/* --- reading ------------------------------------------------------------- */
 /* Prose heads carry a framed index; figures and code blocks are data panels. */
 [data-style="futuristic"] .prose-dbm h2::before {
 	display: inline-flex;

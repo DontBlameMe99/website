@@ -40,6 +40,7 @@
 		color var(--motion-hover) ease;
 }
 
+/* --- tonal surfaces ------------------------------------------------------ */
 /* A chip's fill is a tone, so its label stays on-surface to keep AAA. A Tailwind
    hover fill would swap the label onto the full accent and break that. */
 [data-style="material"]
@@ -86,6 +87,7 @@ html[data-style="material"] .filter-pill {
 		height 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* --- app bar ------------------------------------------------------------- */
 /* The app bar is one tonal plane, with the reading bar as its baseline. */
 html[data-style="material"] header.site-header {
 	background-color: var(--mat-bar);
@@ -133,6 +135,7 @@ html[data-style="material"] header.site-header > .relative .bg-accent {
 	background-color: var(--accent-surface);
 }
 
+/* --- navigation ---------------------------------------------------------- */
 /* Four segments in one track. The current page is the only filled segment,
    so the bar reads as navigation rather than a row of underlined links. */
 [data-style="material"] nav[aria-label="Primary"] {
@@ -199,6 +202,7 @@ html[data-style="material"] .nav-pill {
 	}
 }
 
+/* --- masthead ------------------------------------------------------------ */
 /* Every masthead becomes one elevated container, with a short accent rail in
    place of the shared border. The rail sits outside the text measure. */
 [data-style="material"] .page-window {
@@ -235,6 +239,7 @@ html[data-style="material"] .nav-pill {
 	margin-bottom: 1.5rem;
 }
 
+/* --- type ---------------------------------------------------------------- */
 /* A calmer type scale: fewer extremes, one weight for each role. */
 [data-style="material"] .text-display {
 	font-size: clamp(2.5rem, 6vw, 4.25rem);
@@ -265,6 +270,7 @@ html[data-style="material"] section .nb-line-b.text-label {
 	padding-bottom: 0;
 }
 
+/* --- home ---------------------------------------------------------------- */
 /* Home: a filled primary action, two quiet ones, and list rows that read as
    tappable surfaces instead of underlined blog links. */
 html[data-style="material"] .page-window .hero-step-4 {
@@ -305,6 +311,7 @@ html[data-style="material"] section.nb-panel.p-5 ul li a:hover {
 	background-color: var(--hover-fill);
 }
 
+/* --- blog ---------------------------------------------------------------- */
 /* Blog filter bar: one field, one sort control, one row of tonal chips. */
 html[data-style="material"] .search-field.nb-input {
 	border-radius: 999px;
@@ -342,6 +349,7 @@ html[data-style="material"] ul > li > a.nb-panel h2 {
 	letter-spacing: -0.015em;
 }
 
+/* --- reading ------------------------------------------------------------- */
 /* Reading view: section numbers become pills, and the active contents entry
    becomes a tonal segment so the rail matches the app bar. */
 
@@ -400,6 +408,7 @@ html[data-style="material"] .prose-dbm img {
 	border-radius: 16px;
 }
 
+/* --- projects ------------------------------------------------------------ */
 /* Projects: the pointer sheen is allowed on this one surface, and the icon
    tile is a smaller rounded square inside the elevated card. */
 html[data-style="material"] .nb-spot::after {
@@ -418,6 +427,7 @@ html[data-style="material"] a.nb-panel.nb-spot .nb-line.nb-fill {
 	border-radius: 14px;
 }
 
+/* --- disclosure ---------------------------------------------------------- */
 /* Disclosure bullets become short accented rules rather than square dots. */
 html[data-style="material"] section li > span.bg-accent[aria-hidden="true"] {
 	width: 1.25rem;
@@ -446,6 +456,7 @@ html[data-style="material"] footer.nb-line-t .text-label {
 	letter-spacing: 0.08em;
 }
 
+/* --- accents and focus --------------------------------------------------- */
 /* A tonal field costs the palette's own text more than a point of contrast, so
    the hint leans to the polarity pole, the way accent text below does. */
 [data-style="material"] .nb-input::placeholder,

@@ -16,3 +16,6 @@ result
 
 # Generated WCAG reports
 /report-*.json
+
+# Python bytecode from the PR screenshot checker test
+__pycache__/

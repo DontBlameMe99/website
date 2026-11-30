@@ -7,7 +7,7 @@ import { PALETTE_TOKENS, STYLE_TOKENS } from "./theme_meta";
 
 import type { PaletteToken, StyleToken } from "./themes";
 
-type TokenInfo = {
+type TokenLabel = {
 	label: string;
 	group: string;
 };
@@ -17,7 +17,7 @@ type TokenInfo = {
  * token and every style token has one entry, so a new token fails the type
  * check until it gets a label.
  */
-export const PALETTE_LABELS: Record<PaletteToken, TokenInfo> = {
+export const PALETTE_LABELS: Record<PaletteToken, TokenLabel> = {
 	pink: { label: "Pink", group: "Accents" },
 	mauve: { label: "Mauve", group: "Accents" },
 	red: { label: "Red", group: "Accents" },
@@ -46,7 +46,7 @@ export const PALETTE_LABELS: Record<PaletteToken, TokenInfo> = {
 	"on-accent": { label: "Text on accent", group: "Fills" },
 };
 
-export const STYLE_LABELS: Record<StyleToken, TokenInfo> = {
+export const STYLE_LABELS: Record<StyleToken, TokenLabel> = {
 	"font-sans": { label: "Font stack", group: "Type" },
 	"button-weight": { label: "Button weight", group: "Type" },
 	bw: { label: "Border width", group: "Shape" },

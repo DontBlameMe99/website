@@ -12,18 +12,35 @@ export const WORKSPACES: Workspace[] = NAV.map((item, index) => ({
 	to: item.to,
 }));
 
-/** Which workspace a path belongs to, and what the focused tile is called. */
-export function describePath(pathname: string): {
+/** A workspace number and the name its focused tile shows. */
+type PathDescription = {
 	workspace: number;
 	title: string;
-} {
-	if (pathname === "/") return { workspace: 1, title: "~/whoami" };
-	if (pathname.startsWith("/blog/")) {
-		const slug = pathname.replace("/blog/", "");
-		return { workspace: 2, title: `~/blog/${slug}` };
+};
+
+/** Blog posts and the blog index share one workspace, a tile per slug. */
+const BLOG_WORKSPACE = 2;
+const BLOG_POST_PREFIX = "/blog/";
+
+/**
+ * Exact paths, checked in order. A post under /blog/ is matched after them.
+ */
+const PATH_WORKSPACES = [
+	{ path: "/", workspace: 1, title: "~/whoami" },
+	{ path: "/blog", workspace: BLOG_WORKSPACE, title: "~/blog" },
+	{ path: "/projects", workspace: 3, title: "~/projects" },
+	{ path: "/contact", workspace: 4, title: "~/contact" },
+];
+
+/**
+ * Which workspace a path belongs to, and what the focused tile is called. Every
+ * other path, /theme and /disclosure included, has no workspace of its own.
+ */
+export function describePath(pathname: string): PathDescription {
+	const match = PATH_WORKSPACES.find((entry) => entry.path === pathname);
+	if (match) return { workspace: match.workspace, title: match.title };
+	if (pathname.startsWith(BLOG_POST_PREFIX)) {
+		return { workspace: BLOG_WORKSPACE, title: `~${pathname}` };
 	}
-	if (pathname === "/blog") return { workspace: 2, title: "~/blog" };
-	if (pathname === "/projects") return { workspace: 3, title: "~/projects" };
-	if (pathname === "/contact") return { workspace: 4, title: "~/contact" };
 	return { workspace: 0, title: "~/404" };
 }

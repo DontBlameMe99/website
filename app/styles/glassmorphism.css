@@ -1,3 +1,10 @@
+/* --- Glassmorphism --------------------------------------------------------
+ *
+ * Depth, not tint: every surface here keeps the palette and gains a rim, a
+ * specular line and a pane that the content is read through. The one thing
+ * that does not move is contrast — a wash that lands under text is shallow on
+ * purpose, and labels sit on opaque plates rather than on the blur. */
+
 /* A fixed field under the content, so a pane keeps the same light behind it
    from the first fold to the last. */
 [data-style="glassmorphism"] body::before {
@@ -34,6 +41,7 @@
 	}
 }
 
+/* --- chrome -------------------------------------------------------------- */
 /* Only the sticky chrome filters what passes under it. Its own labels sit on
    opaque plates, so no glyph is measured through the blur. */
 [data-style="glassmorphism"] .site-header {
@@ -64,6 +72,7 @@
 	border-radius: 999px;
 }
 
+/* --- navigation ---------------------------------------------------------- */
 /* One marker plate moves between active items. The plate is decorative; the
    link keeps its own accessible current state and text color. */
 [data-style="glassmorphism"] nav[aria-label="Primary"] {
@@ -103,6 +112,7 @@
 		inset 0 -1px 0 var(--glass-shade);
 }
 
+/* --- marker scope -------------------------------------------------------- */
 /* The blog filter row is a marker scope as well as a flex row. */
 [data-style="glassmorphism"] .glass-marker-scope {
 	position: relative;
@@ -154,6 +164,7 @@
 	}
 }
 
+/* --- masthead ------------------------------------------------------------ */
 /* The masthead is the brightest pane on the page. Its light lives on the
    border and in a travelling specular line, never under the title. */
 [data-style="glassmorphism"] .page-window {
@@ -372,6 +383,7 @@
 		0 0 0 1px var(--glass-rim-soft);
 }
 
+/* --- home ---------------------------------------------------------------- */
 /* The writing index becomes a stack of recessed trays on the home page. */
 [data-style="glassmorphism"] li.nb-line-b {
 	margin-bottom: 0.5rem;
@@ -386,6 +398,7 @@
 	padding-block: 0.75rem;
 }
 
+/* --- projects ------------------------------------------------------------ */
 /* A project tile carries a larger lens for its mark. */
 [data-style="glassmorphism"] .nb-spot .nb-line.nb-fill {
 	width: 3rem;
@@ -395,6 +408,7 @@
 	box-shadow: inset 0 8px 16px -14px var(--glass-shade);
 }
 
+/* --- contact ------------------------------------------------------------- */
 /* The first pane on contact and disclosure is primary; the second recedes. */
 [data-style="glassmorphism"] main > div > div > section.nb-panel:first-child {
 	box-shadow:
@@ -417,6 +431,7 @@
 		color-mix(in srgb, var(--accent-surface) 18%, transparent);
 }
 
+/* --- reading ------------------------------------------------------------- */
 /* Long-form reading keeps one calm pane per section, with a lit counter. */
 [data-style="glassmorphism"] .prose-dbm h2 {
 	border-top-color: var(--glass-rim-soft);
@@ -444,6 +459,7 @@
 		inset 0 -1px 0 var(--glass-shade);
 }
 
+/* --- selection ----------------------------------------------------------- */
 /* Selection states on the theme page read as raised glass, with the outline
    the picker already paints left in place. */
 [data-style="glassmorphism"] button[aria-pressed="true"].nb-panel {

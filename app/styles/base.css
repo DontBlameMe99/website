@@ -1,8 +1,12 @@
-/* The focus ring keeps the page's ink even inside a palette card, where the
-   scoped --ink is that card's text color. Declared on :root only, so it
-   resolves there and is inherited as a concrete color. */
+/* Element defaults, in the base layer.
+ *
+ * Everything here is layered on purpose: preflight and the generated token
+ * blocks live in the same layer, and a utility class must stay able to
+ * override any of it from the markup. */
 
 @layer base {
+	/* --- box model ------------------------------------------------------ */
+
 	* {
 		border-color: var(--color-border);
 		border-radius: var(--radius);
@@ -14,11 +18,15 @@
 		border-radius: 0;
 	}
 
+	/* --- page ----------------------------------------------------------- */
+
 	html {
 		scroll-padding-top: 6.75rem;
 		text-size-adjust: 100%;
 	}
 
+	/* Below this width the masthead wraps onto two rows, so an anchor needs a
+	   deeper offset: the two values only make sense as a pair. */
 	@media (min-width: 40rem) {
 		html {
 			scroll-padding-top: 5.25rem;
@@ -43,7 +51,12 @@
 		color: var(--on-accent);
 	}
 
-	/* Ink, not the accent: it has to stay visible on accent fills too. */
+	/* --- focus ---------------------------------------------------------- */
+
+	/* The focus ring keeps the page's ink even inside a palette card, where the
+	   scoped --ink is that card's text color. Declared on :root only, so it
+	   resolves there and is inherited as a concrete color. Ink, not the accent,
+	   either way: the ring has to stay visible on an accent fill too. */
 	:focus-visible {
 		outline: 2px solid var(--focus-ring);
 		outline-offset: 3px;
@@ -53,6 +66,8 @@
 	#main-content:focus:not(:focus-visible) {
 		outline: none;
 	}
+
+	/* --- type ----------------------------------------------------------- */
 
 	h1,
 	h2,

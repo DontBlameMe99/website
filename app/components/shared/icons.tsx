@@ -65,26 +65,25 @@ export function socialIcon(name: string): Icon {
 	return SOCIAL_ICONS[name] ?? CodeXml;
 }
 
-export function SocialChip({
-	icon,
-	href,
-	label,
-	className,
-}: {
+type SocialChipProps = {
 	icon: string;
 	href: string;
 	label: string;
 	className: string;
-}) {
+};
+
+/** The link attributes an off-site href needs: new tab, no opener handle. */
+function externalLinkAttrs(href: string) {
+	return href.startsWith("http")
+		? { target: "_blank", rel: "noopener noreferrer" }
+		: {};
+}
+
+/** One social link: the brand glyph and the name, styled by the caller. */
+export function SocialChip({ icon, href, label, className }: SocialChipProps) {
 	const Icon = socialIcon(icon);
-	const external = href.startsWith("http");
 	return (
-		<a
-			href={href}
-			target={external ? "_blank" : undefined}
-			rel={external ? "noopener noreferrer" : undefined}
-			className={className}
-		>
+		<a href={href} {...externalLinkAttrs(href)} className={className}>
 			<Icon className="icon-tilt size-3.5 shrink-0" />
 			{label}
 		</a>

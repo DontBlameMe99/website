@@ -1,5 +1,9 @@
+import type { Post } from "./posts";
 import { posts } from "./posts";
 import { PAGES, SITE } from "./site";
+
+const XML_DECLARATION = '<?xml version="1.0" encoding="UTF-8"?>';
+const BLOG_URL = `${SITE.url}/blog`;
 
 const escapeXml = (value: string) =>
 	value
@@ -11,29 +15,54 @@ const escapeXml = (value: string) =>
 
 const postUrl = (slug: string) => `${SITE.url}/blog/${slug}`;
 
-const timestamp = (date: string) => `${date}T12:00:00Z`;
+/** A post's metadata date as an ISO instant, which every format parses. */
+const instant = (date: string) => `${date}T12:00:00Z`;
 
-const updated = timestamp(posts[0]?.date ?? "1970-01-01");
+const feedUpdated = instant(posts[0]?.date ?? "1970-01-01");
 
-export function rss(): string {
-	const items = posts
-		.map((post) => {
-			const url = postUrl(post.slug);
-			return `    <item>
+function rssCategories(tags: string[]): string {
+	return tags
+		.map((tag) => `      <category>${escapeXml(tag)}</category>`)
+		.join("\n");
+}
+
+function atomCategories(tags: string[]): string {
+	return tags
+		.map((tag) => `    <category term="${escapeXml(tag)}" />`)
+		.join("\n");
+}
+
+function rssItem(post: Post): string {
+	const url = postUrl(post.slug);
+	const published = new Date(instant(post.date)).toUTCString();
+	return `    <item>
       <title>${escapeXml(post.title)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
-      <pubDate>${new Date(timestamp(post.date)).toUTCString()}</pubDate>
-${post.tags.map((tag) => `      <category>${escapeXml(tag)}</category>`).join("\n")}
+      <pubDate>${published}</pubDate>
+${rssCategories(post.tags)}
     </item>`;
-		})
-		.join("\n");
+}
 
-	return `<?xml version="1.0" encoding="UTF-8"?>
+function atomEntry(post: Post): string {
+	const url = postUrl(post.slug);
+	return `  <entry>
+    <title>${escapeXml(post.title)}</title>
+    <link href="${url}" />
+    <id>${url}</id>
+    <updated>${instant(post.date)}</updated>
+${atomCategories(post.tags)}
+  </entry>`;
+}
+
+export function rss(): string {
+	const items = posts.map(rssItem).join("\n");
+
+	return `${XML_DECLARATION}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(SITE.name)}</title>
-    <link>${SITE.url}/blog</link>
+    <link>${BLOG_URL}</link>
     <description>${escapeXml(SITE.description)}</description>
     <language>en</language>
     <atom:link href="${SITE.url}/rss.xml" rel="self" type="application/rss+xml" />
@@ -44,27 +73,16 @@ ${items}
 }
 
 export function atom(): string {
-	const entries = posts
-		.map((post) => {
-			const url = postUrl(post.slug);
-			return `  <entry>
-    <title>${escapeXml(post.title)}</title>
-    <link href="${url}" />
-    <id>${url}</id>
-    <updated>${timestamp(post.date)}</updated>
-${post.tags.map((tag) => `    <category term="${escapeXml(tag)}" />`).join("\n")}
-  </entry>`;
-		})
-		.join("\n");
+	const entries = posts.map(atomEntry).join("\n");
 
-	return `<?xml version="1.0" encoding="UTF-8"?>
+	return `${XML_DECLARATION}
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>${escapeXml(SITE.name)}</title>
   <subtitle>${escapeXml(SITE.description)}</subtitle>
   <link href="${SITE.url}/atom.xml" rel="self" type="application/atom+xml" />
-  <link href="${SITE.url}/blog" rel="alternate" type="text/html" />
+  <link href="${BLOG_URL}" rel="alternate" type="text/html" />
   <id>${SITE.url}/</id>
-  <updated>${updated}</updated>
+  <updated>${feedUpdated}</updated>
   <author>
     <name>${escapeXml(SITE.name)}</name>
     <uri>${SITE.url}</uri>
@@ -83,7 +101,7 @@ export function sitemap(): string {
 			`  <url><loc>${postUrl(post.slug)}</loc><lastmod>${post.date}</lastmod></url>`,
 	);
 
-	return `<?xml version="1.0" encoding="UTF-8"?>
+	return `${XML_DECLARATION}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[...pages, ...articles].join("\n")}
 </urlset>

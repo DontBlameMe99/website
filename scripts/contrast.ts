@@ -5,13 +5,17 @@ import { resolveOptions, workerCount } from "./contrast/options";
 import { reportEnvelope, writeReport } from "./contrast/report-schema";
 import { belowAaaPairs, writeSummary } from "./contrast/summary";
 
+/** Nothing to audit is a pass; anything unmeasured or below AAA is not. */
+const EXIT_OK = 0;
+const EXIT_FAIL = 1;
+
 const { plan, only, shard } = await resolveOptions();
 const { combos, jobs } = jobsForPlan({ plan, only, shard });
 
 if (plan.skipped) {
 	await writeReport(process.env.CONTRAST_JSON, reportEnvelope({ shard, plan }));
 	console.log(`WCAG contrast: skipped. ${plan.reason}`);
-	process.exit(0);
+	process.exit(EXIT_OK);
 }
 if (combos.length === 0)
 	throw new Error("The plan has no combinations to audit");
@@ -21,7 +25,7 @@ if (jobs.length === 0) {
 	if (only) throw new Error(`CONTRAST_ONLY="${only}" matched no jobs`);
 	await writeReport(process.env.CONTRAST_JSON, reportEnvelope({ shard, plan }));
 	console.log("WCAG contrast: no jobs in this shard.");
-	process.exit(0);
+	process.exit(EXIT_OK);
 }
 
 const server = await serveStatic(buildRoot());
@@ -63,4 +67,4 @@ await writeSummary({
 	belowAaa,
 });
 
-if (result.errors.length || belowAaa.length) process.exit(1);
+if (result.errors.length || belowAaa.length) process.exit(EXIT_FAIL);

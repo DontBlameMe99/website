@@ -2,6 +2,9 @@ import { writeFile } from "node:fs/promises";
 import type { Coverage, Finding } from "./audit";
 import type { Plan } from "./plan";
 
+/** The report JSON CI reads. Bump it only together with report.mjs. */
+const REPORT_VERSION = 1;
+
 export type Report = {
 	version: number;
 	shard: string | null;
@@ -39,7 +42,7 @@ export function reportEnvelope({
 	pages = 0,
 }: ReportInput): Report {
 	return {
-		version: 1,
+		version: REPORT_VERSION,
 		shard: shard ?? null,
 		plan,
 		durationSeconds,
@@ -52,7 +55,10 @@ export function reportEnvelope({
 	};
 }
 
-export async function writeReport(path: string | undefined, report: Report) {
+export async function writeReport(
+	path: string | undefined,
+	report: Report,
+): Promise<void> {
 	if (!path) return;
 	await writeFile(path, `${JSON.stringify(report, null, "\t")}\n`);
 }

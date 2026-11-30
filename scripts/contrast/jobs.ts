@@ -12,7 +12,7 @@ export type Job = { combo: Combo; page: string; accent: string };
 
 const SHARD = /^([1-9]\d*)\/([1-9]\d*)$/u;
 
-export function combosFor(plan: Plan): Combo[] {
+function combosFor(plan: Plan): Combo[] {
 	return plan.combos.map(({ scheme: schemeId, style }) => {
 		const scheme = SCHEMES.find((item) => item.id === schemeId);
 		if (!scheme)
@@ -28,10 +28,7 @@ export function combosFor(plan: Plan): Combo[] {
 	});
 }
 
-export function shardCombos(
-	combos: Combo[],
-	shard: string | undefined,
-): Combo[] {
+function shardCombos(combos: Combo[], shard: string | undefined): Combo[] {
 	if (!shard) return combos;
 	const match = SHARD.exec(shard);
 	const index = match ? Number(match[1]) : 0;
@@ -53,7 +50,7 @@ export function shardCombos(
 	return combos.filter((combo) => shardOf(combo) === index - 1);
 }
 
-export function jobsFor(plan: Plan, combos: Combo[], only?: string): Job[] {
+function jobsFor(plan: Plan, combos: Combo[], only?: string): Job[] {
 	const defaultAccent =
 		DEFAULT_PREFS.accent.kind === "hue" ? DEFAULT_PREFS.accent.hue : "mauve";
 	const accentJobs = plan.accents.filter((hue) => hue !== defaultAccent);
@@ -62,7 +59,8 @@ export function jobsFor(plan: Plan, combos: Combo[], only?: string): Job[] {
 			...plan.routes.map((page) => ({ combo, page, accent: defaultAccent })),
 			// Every other accent hue is a real choice in the picker. /theme is where
 			// the accent appears as text and as an on-accent fill, so one pass there
-			// per hue covers the color the user can actually pick.
+			// per hue covers the color the user can actually pick. The label carries
+			// the hue for the report, which splits scope labels on it.
 			...accentJobs.map((hue) => ({
 				combo: { ...combo, label: `${combo.label}@${hue}` },
 				page: "/theme",

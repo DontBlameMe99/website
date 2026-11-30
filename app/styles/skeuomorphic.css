@@ -13,6 +13,7 @@
 	background-repeat: no-repeat, no-repeat;
 }
 
+/* --- header rail --------------------------------------------------------- */
 /* The header rail. A fine grain lives in the rail's top lip, away from copy,
    and the reading bar sits in a channel cut through the lower edge. */
 [data-style="skeuomorphic"] header.nb-chrome:not([data-style] [data-style] *) {
@@ -144,6 +145,7 @@
 	);
 }
 
+/* --- nameplate ----------------------------------------------------------- */
 /* A bolted nameplate with a recessed label strip. The h1 sits proud of its
    face; the small row above it is the only recessed part of the plate. */
 [data-style="skeuomorphic"] .page-window:not([data-style] [data-style] *) {
@@ -342,6 +344,7 @@
 	}
 }
 
+/* --- cards --------------------------------------------------------------- */
 /* Every card is a milled module with four recessed rivets in its corners. */
 [data-style="skeuomorphic"] .nb-panel:not([data-style] [data-style] *) {
 	position: relative;
@@ -400,6 +403,7 @@
 	);
 }
 
+/* --- controls ------------------------------------------------------------ */
 /* Controls: a bright edge at the top, a deep seat on press, and a quick,
    direct response so a click reads as a mechanism closing. */
 [data-style="skeuomorphic"] .nb-button:not([data-style] [data-style] *) {
@@ -466,6 +470,7 @@
 		0 0 0 1px var(--accent-surface);
 }
 
+/* --- footer -------------------------------------------------------------- */
 /* The footer is the plinth the plates sit on. */
 [data-style="skeuomorphic"] footer.nb-line-t {
 	border-top: 0;
@@ -483,6 +488,7 @@
 		light-dark(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.14));
 }
 
+/* --- reading ------------------------------------------------------------- */
 /* Reading surface: the number badge is a stamped tag and code lives in a
    recessed bay with a machined toolbar. */
 [data-style="skeuomorphic"] .prose-dbm h2:not([data-style] [data-style] *) {
@@ -526,6 +532,7 @@
 	border-left: 3px solid var(--edge);
 }
 
+/* --- preview ------------------------------------------------------------- */
 /* The style option's own preview is nested beneath a second data-style, so it
    gets the same milled details spelled out here. */
 [data-style="skeuomorphic"].nb-well > .nb-panel {

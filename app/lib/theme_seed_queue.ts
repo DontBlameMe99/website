@@ -85,9 +85,18 @@ const flushWithSeeds = (actions: SeedActions) => {
 	for (const job of queue.splice(0)) job.withSeeds(actions);
 };
 
-/** Runs what never needed the chunk; a seeded job waits for the next load. */
+/** Runs what never needed the chunk and drops it. A seeded job keeps waiting. */
 const flushWithoutSeeds = () => {
-	for (const job of queue) if (!job.needsSeeds()) job.withoutSeeds();
+	const waiting = queue.splice(0);
+	for (const job of waiting) {
+		if (job.needsSeeds()) queue.push(job);
+		else job.withoutSeeds();
+	}
+};
+
+/** Drops the queue for a provider that is going away, so its jobs never run. */
+export const discardQueue = () => {
+	queue.length = 0;
 };
 
 /** Drops the queue after a failed load, running what never needed the chunk. */

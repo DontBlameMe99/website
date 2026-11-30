@@ -7,7 +7,12 @@ import {
 	paintedByBootScript,
 	syncChromeColor,
 } from "~/lib/theme_dom";
-import { jobFor, submit, type ThemeUpdate } from "~/lib/theme_seed_queue";
+import {
+	discardQueue,
+	jobFor,
+	submit,
+	type ThemeUpdate,
+} from "~/lib/theme_seed_queue";
 import { storedState, writeState } from "~/lib/theme_storage";
 import { DEFAULT_PREFS, schemeForMode } from "~/lib/themes";
 
@@ -41,6 +46,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		active.current = true;
 		return () => {
 			active.current = false;
+			// The queue is module scope, so a provider that unmounts must take its
+			// own pending changes with it.
+			discardQueue();
 		};
 	}, []);
 

@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { EMPTY_CUSTOM, type ThemeState } from "../lib/custom_theme";
+import { createThemeCommands } from "../lib/theme_commands";
+import type { ThemeCommands } from "../lib/theme_context";
+import type { SeedActions, ThemeUpdate } from "../lib/theme_seed_queue";
 import { seedPalette, seedStyle } from "../lib/theme_seeds";
 import {
 	copyPalette,
@@ -184,5 +187,63 @@ describe("custom edits", () => {
 		expect(next.prefs.style).toBe(DEFAULT_PREFS.style);
 		expect(next.prefs.accent).toEqual(DEFAULT_PREFS.accent);
 		expect(next.custom).toEqual(EMPTY_CUSTOM);
+	});
+});
+
+describe("deferred changes", () => {
+	/* A marker state, so a test can tell which path produced a result. */
+	const seeded: ThemeState = {
+		prefs: { ...DEFAULT_PREFS, mode: "light" },
+		custom: EMPTY_CUSTOM,
+	};
+
+	const seeds: SeedActions = {
+		setStyle: () => seeded,
+		setScheme: () => seeded,
+		copyPalette: () => seeded,
+		copyStyle: () => seeded,
+	};
+
+	const updateFor = (call: (commands: ThemeCommands) => void): ThemeUpdate => {
+		const updates: ThemeUpdate[] = [];
+		call(createThemeCommands((update) => updates.push(update), state));
+		expect(updates).toHaveLength(1);
+		return updates[0];
+	};
+
+	test("a first custom style waits for the seeded transitions", () => {
+		const update = updateFor((commands) => commands.setStyle("custom"));
+		const bare = state();
+		// Handing the state back unchanged is how a change asks for the chunk.
+		expect(update.now(bare)).toBe(bare);
+		expect(update.seeded?.(bare, seeds)).toBe(seeded);
+	});
+
+	test("a saved custom style finishes without them", () => {
+		const update = updateFor((commands) => commands.setStyle("custom"));
+		const own = state({ custom: { ...EMPTY_CUSTOM, style: { bw: "3px" } } });
+		expect(update.now(own)).toEqual({
+			...own,
+			prefs: { ...own.prefs, style: "custom" },
+		});
+	});
+
+	test("a custom scheme waits only for the slot it has no palette for", () => {
+		const update = updateFor((commands) =>
+			commands.setScheme("custom", "light"),
+		);
+		const bare = state();
+		expect(update.now(bare)).toBe(bare);
+		const own = state({ custom: { ...EMPTY_CUSTOM, light: palette() } });
+		expect(update.now(own).prefs.lightScheme).toBe("custom");
+	});
+
+	test("copying a built-in set always needs them", () => {
+		const update = updateFor((commands) =>
+			commands.copyPalette("light", "latte"),
+		);
+		const own = state({ custom: { ...EMPTY_CUSTOM, light: palette() } });
+		expect(update.now(own)).toBe(own);
+		expect(update.seeded?.(own, seeds)).toBe(seeded);
 	});
 });

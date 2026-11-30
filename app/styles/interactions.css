@@ -102,6 +102,7 @@
 	content: none;
 }
 
+/* --- class-based entrances ----------------------------------------------- */
 /* The selected mark pops in on the theme page. */
 @keyframes chip-in {
 	from {
@@ -199,6 +200,7 @@
 	transform-origin: center;
 }
 
+/* --- theme glyphs -------------------------------------------------------- */
 /* The two theme glyphs have no inline state before hydration, so the class the
    boot script already set decides which one shows. */
 .theme-moon {

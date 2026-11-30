@@ -186,6 +186,7 @@
 	backdrop-filter: var(--backdrop);
 }
 
+/* --- accents ------------------------------------------------------------- */
 /* The accent fill for a themed surface: `nb-button nb-accent`. Unlayered and
    therefore ahead of the utilities, so it does not depend on which class
    Tailwind emits first. Doubled on purpose: a style's own `[data-style] .nb-*`

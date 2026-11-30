@@ -1,3 +1,12 @@
+/* Control shapes that more than one style shares.
+ *
+ * Unlayered and scoped to `[data-style]`, so a rule here applies to a page and
+ * to a preview of the same style, and to no other style. These rules tie on
+ * specificity with a style's own `[data-style] .nb-*` rule, which is why
+ * app.css imports this file in the middle of the style sheets: the styles
+ * after it are the ones allowed to keep their own shape.
+ */
+
 /* Controls read their own radius, so a style can make them pills while panels
    keep the card radius, and a nested preview still resolves its own shape. */
 [data-style] .nb-button,

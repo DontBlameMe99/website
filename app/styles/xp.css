@@ -21,6 +21,7 @@
 	background-size: cover;
 }
 
+/* --- desktop ------------------------------------------------------------- */
 /* The content is one maximized window: blue frame, rounded top under the
    sticky title bar, palette body. */
 [data-style="xp"] main {
@@ -34,6 +35,7 @@
 		inset -1px 0 0 color-mix(in srgb, var(--xp-frame-dark) 35%, transparent),
 		0 12px 34px rgb(0 0 0 / 0.38);
 }
+/* --- title bar ----------------------------------------------------------- */
 /* The header is the title bar. It scrolls with the window so body text never
    sits under the chrome, which also keeps the raster contrast pass honest. */
 [data-style="xp"] header.nb-chrome {
@@ -160,6 +162,7 @@
 	background-image: linear-gradient(90deg, var(--xp-frame), var(--xp-select));
 }
 
+/* --- masthead ------------------------------------------------------------ */
 /* A page masthead is a window with its own title bar. */
 [data-style="xp"] .page-window {
 	border: 3px solid var(--xp-frame);
@@ -219,6 +222,7 @@
 	box-shadow: var(--xp-recessed);
 }
 
+/* --- taskbar ------------------------------------------------------------- */
 /* The footer is the taskbar. */
 [data-style="xp"] footer.nb-line-t {
 	margin-top: 0;
@@ -254,6 +258,7 @@
 	color: #fff;
 }
 
+/* --- controls ------------------------------------------------------------ */
 /* The default command button gets the blue glow, not the accent fill. */
 [data-style="xp"] .nb-button.nb-accent {
 	border-color: var(--xp-border);
@@ -317,6 +322,7 @@
 	color: var(--xp-title-ink);
 }
 
+/* --- reading ------------------------------------------------------------- */
 /* Links in prose are the old web blue, not the palette accent. */
 [data-style="xp"] .prose-dbm a {
 	color: var(--xp-link);

@@ -69,6 +69,7 @@
 	margin-top: 0.7em;
 }
 
+/* --- links --------------------------------------------------------------- */
 /* Inline links get a highlighter wipe on hover. */
 .prose-dbm a {
 	color: var(--text);
@@ -133,6 +134,7 @@
 	color: var(--subtext0);
 }
 
+/* --- lists --------------------------------------------------------------- */
 .prose-dbm ul,
 .prose-dbm ol {
 	padding-left: 1.5em;
@@ -200,6 +202,7 @@
 	line-height: 1.65;
 }
 
+/* --- code ---------------------------------------------------------------- */
 /* A code block is a panel with a language bar, not a bare pre. */
 .prose-dbm .code-block {
 	margin: 1.75em 0;
@@ -305,6 +308,7 @@
 	border-radius: 0;
 }
 
+/* --- figures ------------------------------------------------------------- */
 /* Images never exceed the measure or the viewport, and always take a line of
    their own so no text sits beside them, even inside a paragraph. */
 .prose-dbm img {
@@ -335,6 +339,7 @@
 	color: var(--overlay1);
 }
 
+/* --- tables -------------------------------------------------------------- */
 .prose-dbm .table-wrap {
 	margin: 1.75em 0;
 	overflow-x: auto;
@@ -375,6 +380,7 @@
 	background: light-dark(rgb(255 255 255 / 0.25), rgb(0 0 0 / 0.22));
 }
 
+/* --- heading anchors ----------------------------------------------------- */
 /* A heading anchor that only shows up on hover or focus, with the gutter it
    needs so a title that fills its line never runs under it. */
 .heading-anchor {

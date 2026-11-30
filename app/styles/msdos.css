@@ -10,11 +10,11 @@
 	font-variant-numeric: tabular-nums;
 }
 
-/* --- Minecraft ------------------------------------------------------------
-   An inventory screen laid over the scheme palette. Dirt is the desktop, fixed
-   GUI chrome frames the windows and controls, and the window bodies keep
-   reading --base and --mantle from the active scheme. Texture and depth are
-   style concerns here; no palette token is repainted. */
+/* --- cursor motion --------------------------------------------------------
+ *
+ * Three keyframes carry the era: a hard on/off blink with no tween (a hardware
+ * cursor), a wipe that types a title in, and the one that takes the caret away
+ * again afterwards. All three are stepped, never eased. */
 
 @keyframes dos-blink {
 	0%,
@@ -44,6 +44,7 @@
 	}
 }
 
+/* --- action bar ---------------------------------------------------------- */
 /* The action bar: one boxed title cell, then one cell per menu item. */
 [data-style="msdos"] header.nb-chrome {
 	background-color: var(--dos-chrome);
@@ -144,6 +145,7 @@
 	content: none;
 }
 
+/* --- masthead ------------------------------------------------------------ */
 /* Masthead: a titled panel with a status rail on its lower edge. */
 [data-style="msdos"] .page-window {
 	position: relative;
@@ -358,6 +360,7 @@
 	display: none;
 }
 
+/* --- controls ------------------------------------------------------------ */
 /* Controls snap between states. Brackets turn each one into a menu entry. */
 [data-style="msdos"]
 .nb-lift:not(:where([data-style]:not([data-style="msdos"]) *)),
@@ -468,6 +471,7 @@
 	color: var(--on-accent);
 }
 
+/* --- reading ------------------------------------------------------------- */
 /* Prose is a terminal listing: prompts, numbered headings, bracketless code. */
 [data-style="msdos"] .prose-dbm {
 	line-height: 1.6;
@@ -544,6 +548,7 @@
 	color: var(--on-accent);
 }
 
+/* --- footer -------------------------------------------------------------- */
 /* The footer is the status line: a labeled cell, joined key cells, and one
    readout on the right. */
 [data-style="msdos"] footer.nb-line-t {

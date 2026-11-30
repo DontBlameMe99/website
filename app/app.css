@@ -1,21 +1,99 @@
+/* Site stylesheet entry.
+ *
+ * The import order is the precedence model, not a table of contents: the site
+ * ships nine interface styles over sixteen palettes, and reordering these lines
+ * is a behavior change.
+ *
+ * Three tiers decide every declaration, weakest first:
+ *
+ *   1. Tailwind's layers: theme, base, components, utilities.
+ *   2. Anything unlayered, which beats every layered declaration whatever its
+ *      specificity. This is why a style sheet can repaint an nb-* surface
+ *      without `!important`, and why a component hands such a surface its fill
+ *      from the class list instead of painting one itself.
+ *   3. Between two unlayered declarations, specificity decides and source order
+ *      only breaks the tie.
+ */
+
+/* Tailwind first: it declares the four layers, so every later rule that names a
+   layer joins one that already has a position in the cascade. */
 @import "tailwindcss";
 
+/* The token layer: the `dark:`/`light:` variants, the @font-face set, and the
+   @theme mapping from palette custom properties to Tailwind's color and font
+   names. Everything below is written against those names. */
 @import "./styles/foundation.css";
+
+/* --- interface styles ----------------------------------------------------
+ *
+ * One sheet per catalog entry, each gated on its own [data-style="…"] and each
+ * unlayered, so it wins over the utilities layer without an `!important`. A
+ * page carries one of these attributes, so on a page they do not compete.
+ *
+ * They do meet on /theme, where a preview's [data-style] nests inside the
+ * page's: that is what the `:not([data-style] [data-style] *)` guards are for,
+ * and why this order acts as a tie-breaker.
+ */
+
+/* Instrument readout: mono labels, corner brackets, a segmented ruler. */
 @import "./styles/futuristic.css";
+/* Printed sheet: heavy rules, hard ink offsets, stamp controls. */
 @import "./styles/neobrutalist.css";
+/* One reading column, ruled rather than boxed, with no arrival motion. */
 @import "./styles/flat.css";
+/* Light on glass: a fixed field behind the content, panes, a moving marker. */
 @import "./styles/glassmorphism.css";
+/* Windows XP Luna chrome over a palette body. */
 @import "./styles/xp.css";
+/* One assembled instrument: rails, bolted plates, milled modules. */
 @import "./styles/skeuomorphic.css";
+
+/* Shared control shapes, deliberately between the style sheets: these rules
+   answer to `[data-style]` rather than to one style, so they are the default
+   every style inherits, and they tie on specificity with the six sheets above,
+   which they beat on source order. Material, MS-DOS and Minecraft follow
+   because they publish their own control shape; moving this import either way
+   changes which style keeps its radius. */
 @import "./styles/shared_controls.css";
+
+/* Tonal planes: the app bar, pills that slide between destinations. */
 @import "./styles/material.css";
+/* A character-mode program: action bar, titled panels, bracketed controls. */
 @import "./styles/msdos.css";
+/* An inventory screen: fixed GUI chrome, palette window bodies, pixel steps. */
 @import "./styles/minecraft.css";
+
+/* Corrections to a style sheet above. Both are unlayered, so only source order
+   separates them: this import must stay after every style sheet. Keep it short —
+   a rule that belongs to a style should live in that style. */
 @import "./styles/late_overrides.css";
+
+/* --- site layers ---------------------------------------------------------
+ *
+ * The sheets below belong to the site rather than to a style: element defaults,
+ * the utility vocabulary, prose, then motion and the reading bar.
+ */
+
+/* Element defaults and the focus ring. It targets the `base` layer Tailwind has
+   already declared, so its position here does not move it in the cascade, and it
+   stays a layer so a utility can still override any of it. */
 @import "./styles/base.css";
+
+/* The nb-* utilities and the type scale every surface is built from. */
 @import "./styles/utilities.css";
+/* Long-form reading: the same utility vocabulary at a narrower measure. */
 @import "./styles/prose.css";
+/* Icon motion, the reading bar, and the one place form controls are set: a
+   base layer rule, for the same reason as base.css. */
 @import "./styles/interactions.css";
+
+/* The reading bar's scroll timeline, last because it is the only sheet that
+   registers a custom property with @property and animates it. */
 @import "./styles/scroll_progress.css";
 
+/* The catalog plugin: emits the palette and style token blocks into the base
+   layer from app/lib/theme_catalog.ts. It is a directive, not an import, so it
+   adds no rules at this position; its blocks are what every `var(--…)` above
+   resolves against. Keeping it last leaves the import list alone as the thing
+   that decides cascade order. */
 @plugin "./theme_plugin.ts";

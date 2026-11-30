@@ -25,6 +25,7 @@ html[data-style="minecraft"] {
 	}
 }
 
+/* --- hotbar -------------------------------------------------------------- */
 /* A framed hotbar across the top. The brand is the equipped slot; the four
    destinations are quick slots, and the reading bar is the selection track. */
 html[data-style="minecraft"] header.nb-chrome {
@@ -161,6 +162,7 @@ html[data-style="minecraft"] header.nb-chrome > .relative::after {
 	pointer-events: none;
 }
 
+/* --- window -------------------------------------------------------------- */
 /* The outer frame is chrome; the inner surface is a palette window with a
    flat palette field. Texture stays on chrome and item tiles, not under text. */
 html[data-style="minecraft"] main {
@@ -226,6 +228,7 @@ html[data-style="minecraft"] footer a:not(.nb-chip):hover {
 	text-decoration-color: currentColor;
 }
 
+/* --- controls ------------------------------------------------------------ */
 /* These rules reach page controls and a Minecraft preview on /theme, but no
    other style's preview. The nested scope guard keeps nine styles independent. */
 html[data-style="minecraft"]
@@ -390,6 +393,7 @@ html[data-style="minecraft"]
 		inset -2px -2px 0 var(--mc-dark);
 }
 
+/* --- masthead ------------------------------------------------------------ */
 /* A masthead is an opened container: nameplate, item badge, then the page's
    own content on the palette surface. */
 html[data-style="minecraft"] .page-window {
@@ -506,6 +510,7 @@ html[data-style="minecraft"] .nav-link::after {
 	content: none;
 }
 
+/* --- home ---------------------------------------------------------------- */
 /* Home: the intro sits in an info well and the writing list becomes a column
    of flat inventory rows. */
 html[data-style="minecraft"] main:has(.hero-step) .hero-step-3 {
@@ -534,6 +539,7 @@ html[data-style="minecraft"] main ul > li.nb-line-b > a.group:hover {
 	background-color: var(--mantle);
 }
 
+/* --- cards --------------------------------------------------------------- */
 /* Cards are item slots. Blog, post navigation and their kin get a 44px icon
    tile; project cards already carry an icon and keep their own. */
 html[data-style="minecraft"]
@@ -641,6 +647,7 @@ html[data-style="minecraft"] .nb-lift:active {
 	box-shadow: var(--shadow-hard-sm);
 }
 
+/* --- blog tools ---------------------------------------------------------- */
 /* Blog tools: a sunken search field, pressed filter slots and a count readout. */
 html[data-style="minecraft"] main:has(.search-field) [aria-live="polite"] {
 	min-width: 72px;
@@ -680,6 +687,7 @@ html[data-style="minecraft"]
 	font-weight: 700;
 }
 
+/* --- reading ------------------------------------------------------------- */
 /* Prose keeps the scheme's ink and reads like an item description panel. */
 html[data-style="minecraft"] .prose-dbm {
 	max-width: 68ch;

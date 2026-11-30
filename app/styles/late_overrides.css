@@ -1,3 +1,11 @@
+/* Corrections that have to outrank a style sheet.
+ *
+ * Everything here is unlayered, like the style sheets it corrects, so a rule
+ * in this file and a rule in a style sheet differ by nothing but position:
+ * this sheet is imported after all nine of them, which is the whole reason it
+ * exists. Keep it small — a correction that can live in the style it corrects
+ * belongs there, and this file must not grow into a second overrides layer. */
+
 /* A figure's frame throws its ambient shadow onto the page under the caption,
    and that caption then reads against a darker surface than it sits on. The
    frame keeps the bevel and the seam and gives up the outer shadow. */

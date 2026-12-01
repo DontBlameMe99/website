@@ -38,7 +38,7 @@ export default function BlogIndexPage() {
 				lead="Long-form notes on privacy, Linux, and the software I break on purpose. No schedule, no newsletter, no tracking."
 			/>
 
-			<div className="mt-12 flex flex-col gap-6">
+			<search className="mt-12 flex flex-col gap-6">
 				<BlogToolbar
 					query={query}
 					count={filtered.length}
@@ -56,7 +56,7 @@ export default function BlogIndexPage() {
 					onClear={clearTag}
 					onToggle={toggleTag}
 				/>
-			</div>
+			</search>
 
 			<PostResults posts={filtered} onReset={reset} />
 		</div>

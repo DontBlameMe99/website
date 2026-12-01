@@ -40,6 +40,8 @@
 		color: var(--color-foreground);
 		font-family: var(--font-sans);
 		font-size: 1rem;
+		/* Scales the fallback to Montserrat's x-height, so the swap moves nothing. */
+		font-size-adjust: from-font;
 		line-height: 1.7;
 		overflow-wrap: break-word;
 		-webkit-font-smoothing: antialiased;

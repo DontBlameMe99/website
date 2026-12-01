@@ -401,7 +401,6 @@ textarea::-webkit-resizer {
 
 @supports not selector(::-webkit-scrollbar-thumb) {
 	* {
-		scrollbar-width: thin;
 		scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 	}
 }
@@ -447,12 +446,13 @@ html.theme-switching .theme-sun {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	/* Entrances stay instant, but colour and opacity still fade: they carry
+	   state without moving anything. */
 	*,
 	*::before,
 	*::after {
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
 	}
 
@@ -463,6 +463,18 @@ html.theme-switching .theme-sun {
 	.list-in,
 	.toc-marker {
 		animation: none !important;
+	}
+
+	/* Movement is what this setting asks to be spared: the glyphs still fade,
+	   the markers land in place. */
+	.theme-moon,
+	.theme-sun {
+		transition-property: opacity;
+	}
+
+	.glass-marker,
+	.nav-pill {
+		transition: none;
 	}
 
 	::view-transition-old(*),

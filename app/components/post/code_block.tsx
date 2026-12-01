@@ -104,6 +104,7 @@ function paintTokens(tokens: Token[]): React.ReactNode[] {
 export function CodeBlock({ lang, code }: { lang: string; code: string }) {
 	const spec = LANGUAGES[LANGUAGE_ALIASES[lang] ?? lang];
 	const body = trimFence(code);
+	const name = `${spec?.label ?? lang} code`;
 
 	return (
 		<div className="code-block not-prose">
@@ -111,6 +112,7 @@ export function CodeBlock({ lang, code }: { lang: string; code: string }) {
 				<span>{spec?.label ?? lang}</span>
 				<CopyControl
 					value={body}
+					name={name}
 					className="code-block__copy inline-flex items-center gap-1"
 					copiedMessage="Code copied to the clipboard"
 					failedMessage="Could not copy. Select the code instead."
@@ -118,7 +120,8 @@ export function CodeBlock({ lang, code }: { lang: string; code: string }) {
 				/>
 			</div>
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: long lines scroll */}
-			<pre tabIndex={0}>
+			{/* biome-ignore lint/a11y/useSemanticElements: a code block is a pre */}
+			<pre tabIndex={0} role="region" aria-label={name}>
 				<code>{spec ? paintTokens(tokenize(body, spec)) : body}</code>
 			</pre>
 		</div>

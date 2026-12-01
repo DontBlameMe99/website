@@ -51,7 +51,7 @@ export function Tabs({
 			<div
 				role="tablist"
 				aria-label={label}
-				className="flex flex-wrap gap-1 nb-line-b p-1.5"
+				className="flex flex-nowrap gap-1 overflow-x-auto nb-line-b p-1.5"
 			>
 				{tabs.map((tab) => (
 					<button
@@ -60,12 +60,11 @@ export function Tabs({
 						role="tab"
 						id={`${id}-${tab.id}`}
 						aria-selected={tab.id === current?.id}
-						aria-controls={`${id}-panel`}
 						tabIndex={tab.id === current?.id ? 0 : -1}
 						onKeyDown={onKeyDown}
 						onClick={() => setActive(tab.id)}
 						className={cn(
-							"relative isolate px-2.5 py-1.5 text-[11px] transition-colors",
+							"relative isolate shrink-0 px-2.5 py-1.5 text-[11px] transition-colors",
 							tab.id === current?.id
 								? "text-on-accent"
 								: "text-overlay1 hover:bg-surface0/45 hover:text-text",

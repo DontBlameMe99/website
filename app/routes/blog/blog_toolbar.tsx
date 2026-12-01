@@ -1,5 +1,21 @@
 import { ArrowDownWideNarrow, Search, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { cn } from "~/lib/utils";
+
+/**
+ * Holds the count announcement back until typing pauses: a live region that
+ * fires on every keystroke queues a sentence per character.
+ */
+function useSettledAnnouncement(message: string): string {
+	const [settled, setSettled] = useState(message);
+
+	useEffect(() => {
+		const timer = window.setTimeout(() => setSettled(message), 500);
+		return () => window.clearTimeout(timer);
+	}, [message]);
+
+	return settled;
+}
 
 /** The search field, the count of what it kept, and the sort toggle. */
 export function BlogToolbar({
@@ -19,16 +35,23 @@ export function BlogToolbar({
 	onClearQuery: () => void;
 	onToggleSort: () => void;
 }) {
+	const announcement = useSettledAnnouncement(
+		`Showing ${count} of ${total} posts`,
+	);
+
 	return (
 		<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-			<label className="search-field nb-input flex w-full items-center gap-2 sm:max-w-sm">
-				<Search className="size-4 shrink-0 text-subtext0" />
+			<div className="search-field nb-input flex w-full items-center gap-2 sm:max-w-sm">
+				<Search aria-hidden="true" className="size-4 shrink-0 text-subtext0" />
+				<label htmlFor="blog-filter" className="sr-only">
+					Filter posts by title or tag
+				</label>
 				<input
+					id="blog-filter"
 					type="search"
 					value={query}
 					onChange={(event) => onQuery(event.target.value)}
 					placeholder="Filter by title or tag"
-					aria-label="Filter by title or tag"
 					className="min-h-6 w-full bg-transparent"
 				/>
 				<button
@@ -44,13 +67,10 @@ export function BlogToolbar({
 				>
 					<X aria-hidden="true" className="size-3.5" />
 				</button>
-			</label>
+			</div>
 
 			<div className="flex items-center gap-4">
-				<span
-					aria-live="polite"
-					className="min-w-14 text-right text-meta tabular-nums"
-				>
+				<span className="min-w-14 text-right text-meta tabular-nums">
 					<span className="sr-only">Showing </span>
 					<span key={count} className="count-in inline-block">
 						{count}
@@ -58,11 +78,13 @@ export function BlogToolbar({
 					<span aria-hidden="true"> / {total}</span>
 					<span className="sr-only"> of {total} posts</span>
 				</span>
+				<span role="status" className="sr-only">
+					{announcement}
+				</span>
 				<button
 					type="button"
 					onClick={onToggleSort}
 					aria-label={newestFirst ? "Newest first" : "Oldest first"}
-					title={newestFirst ? "Newest first" : "Oldest first"}
 					className="inline-flex items-center gap-1.5 whitespace-nowrap"
 				>
 					<ArrowDownWideNarrow

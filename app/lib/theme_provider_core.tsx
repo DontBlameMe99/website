@@ -43,6 +43,26 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 	}, []);
 
 	useEffect(() => {
+		// Two things change the theme from outside a click: the OS flipping its
+		// preference, and another tab saving a choice. Adopt either, and save
+		// nothing back, so a pinned brightness stays pinned.
+		const adopt = () => {
+			const next = storedState();
+			latest.current = next;
+			applyTheme(next);
+			syncChromeColor();
+			setState(next);
+		};
+		const preference = window.matchMedia("(prefers-color-scheme: light)");
+		preference.addEventListener("change", adopt);
+		window.addEventListener("storage", adopt);
+		return () => {
+			preference.removeEventListener("change", adopt);
+			window.removeEventListener("storage", adopt);
+		};
+	}, []);
+
+	useEffect(() => {
 		active.current = true;
 		return () => {
 			active.current = false;

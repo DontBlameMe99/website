@@ -90,8 +90,9 @@
 [data-style="glassmorphism"] .glass-marker {
 	position: absolute;
 	z-index: 0;
-	top: var(--marker-top, 0);
-	left: var(--marker-left, 0);
+	top: 0;
+	left: 0;
+	translate: var(--marker-left, 0) var(--marker-top, 0);
 	width: var(--marker-width, 0px);
 	height: var(--marker-height, 0px);
 	border-radius: 999px;
@@ -99,8 +100,7 @@
 	opacity: var(--marker-opacity, 0);
 	pointer-events: none;
 	transition:
-		left var(--motion-base) cubic-bezier(0.22, 0.75, 0.2, 1),
-		top var(--motion-base) cubic-bezier(0.22, 0.75, 0.2, 1),
+		translate var(--motion-base) cubic-bezier(0.22, 0.75, 0.2, 1),
 		width var(--motion-base) cubic-bezier(0.22, 0.75, 0.2, 1),
 		opacity var(--motion-quick) ease-out;
 }

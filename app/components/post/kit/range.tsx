@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { DEFAULT_ACCENT } from "./accent";
 
 type RangeProps = {
@@ -28,15 +29,20 @@ export function Range({
 	accent = DEFAULT_ACCENT,
 }: RangeProps) {
 	const percent = fillPercent(value, min, max);
+	const id = useId();
 	return (
-		<label className="not-prose block space-y-2">
+		<div className="not-prose block space-y-2">
 			{label ? (
 				<span className="flex items-baseline justify-between  text-[11px] text-subtext0">
-					{label}
-					<span className="tabular-nums text-overlay1">{value}</span>
+					<label htmlFor={id}>{label}</label>
+					{/* The slider's own value text carries this for assistive tech. */}
+					<span aria-hidden="true" className="tabular-nums text-overlay1">
+						{value}
+					</span>
 				</span>
 			) : null}
 			<input
+				id={id}
 				type="range"
 				min={min}
 				max={max}
@@ -49,6 +55,6 @@ export function Range({
 					background: `linear-gradient(to right, ${accent} ${percent}%, var(--surface0) ${percent}%)`,
 				}}
 			/>
-		</label>
+		</div>
 	);
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { useCallback, useLayoutEffect, useRef } from "react";
 import { glassMarkerVars } from "~/lib/glass_marker";
 
 /** Copies the marker's box onto the scope's own custom properties. */
@@ -37,21 +37,20 @@ export function useGlassMarker<T extends HTMLElement>(
 			return;
 		}
 		measure();
-	}, [enabled, key, measure]);
-
-	useEffect(() => {
-		if (!enabled) return;
-		const scope = scopeRef.current;
 		if (!scope) return;
+		// A webfont swap or a label change moves the active control without
+		// resizing its scope, so the control is watched as well.
 		const observer = new ResizeObserver(measure);
 		observer.observe(scope);
 		observer.observe(scope.parentElement ?? scope);
+		const target = active.current;
+		if (target) observer.observe(target);
 		window.addEventListener("resize", measure);
 		return () => {
 			observer.disconnect();
 			window.removeEventListener("resize", measure);
 		};
-	}, [enabled, measure]);
+	}, [enabled, key, measure, active]);
 
 	return scopeRef;
 }

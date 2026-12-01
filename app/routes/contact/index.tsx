@@ -35,6 +35,7 @@ export default function ContactPage() {
 						</p>
 						<CopyControl
 							value={CONTACT.email}
+							name="email address"
 							reset={1600}
 							className="nb-button min-w-20 justify-center py-1.5 text-[11px] uppercase tracking-[0.08em]"
 							copiedMessage="Email address copied to the clipboard"

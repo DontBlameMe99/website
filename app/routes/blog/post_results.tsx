@@ -31,12 +31,14 @@ export function PostResults({
 		<ul role="list" className="relative mt-10 grid gap-6 sm:grid-cols-2">
 			{posts.map((post) => (
 				<li key={post.slug} className="list-in flex">
-					<Link
-						to={`/blog/${post.slug}`}
-						prefetch="intent"
-						className="nb-panel nb-lift group flex h-full w-full flex-col p-6"
-					>
-						<article className="flex h-full w-full flex-col">
+					{/* The article is the card; every style hangs its chrome on the
+					    link's first row, so the link keeps its own children. */}
+					<article className="flex h-full w-full">
+						<Link
+							to={`/blog/${post.slug}`}
+							prefetch="intent"
+							className="nb-panel nb-lift group flex h-full w-full flex-col p-6"
+						>
 							<div className="flex flex-col items-start gap-2 sm:flex-row sm:items-start sm:gap-4">
 								<h2 className="text-xl font-bold leading-[1.1] tracking-[-0.02em] text-text transition-colors group-hover:text-accent">
 									{post.title}
@@ -57,8 +59,8 @@ export function PostResults({
 									{post.tags.map((value) => `#${value}`).join(" ")}
 								</span>
 							</div>
-						</article>
-					</Link>
+						</Link>
+					</article>
 				</li>
 			))}
 		</ul>

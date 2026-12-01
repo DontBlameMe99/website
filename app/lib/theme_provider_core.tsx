@@ -51,7 +51,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		// nothing back, so a pinned brightness stays pinned.
 		const adopt = () => {
 			const next = storedState();
-			if (next === latest.current) return;
 			latest.current = next;
 			applyTheme(next);
 			setState(next);

@@ -52,16 +52,26 @@ export function SiteHeader() {
 	useLayoutEffect(() => {
 		if (!material) return;
 
+		const nav = navRef.current;
+		if (!nav) return;
 		const measure = () => {
-			const nav = navRef.current;
-			if (!nav) return;
 			const box = activeHref ? pillFor(nav, activeHref) : null;
 			if (box) setPill(box);
 		};
 
 		measure();
-		window.addEventListener("resize", measure);
-		return () => window.removeEventListener("resize", measure);
+		// The pill follows the link's box, which the webfont swap and a label
+		// change can both move without a window resize.
+		const observer = new ResizeObserver(measure);
+		observer.observe(nav);
+		let live = true;
+		void document.fonts.ready.then(() => {
+			if (live) measure();
+		});
+		return () => {
+			live = false;
+			observer.disconnect();
+		};
 	}, [activeHref, material]);
 
 	/* The glass marker follows whichever link React Router marked as current. */

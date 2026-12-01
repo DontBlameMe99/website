@@ -1,4 +1,5 @@
 import { Check, Copy } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useCopy } from "~/hooks/use_copy";
 
 export { useCopy };
@@ -30,6 +31,8 @@ type CopyControlProps = {
 	className: string;
 	copiedMessage: string;
 	failedMessage: string;
+	/** What gets copied, when the page holds more than one copy button. */
+	name?: string;
 	reset?: number;
 	dataCopied?: boolean;
 };
@@ -53,16 +56,40 @@ function copyAnnouncement(
 	return "";
 }
 
+/* One page-wide record: VoiceOver drops a repeat of the last thing it said,
+   even after the region was emptied in between. */
+let lastAnnouncement = "";
+
 /** A button and its live region: one copy action, two ways of reporting it. */
 export function CopyControl({
 	value,
 	className,
 	copiedMessage,
 	failedMessage,
+	name,
 	reset = 1500,
 	dataCopied = false,
 }: CopyControlProps) {
 	const { copied, failed, copy } = useCopy(reset);
+	const message = copyAnnouncement(
+		copied,
+		failed,
+		copiedMessage,
+		failedMessage,
+	);
+	const [announcement, setAnnouncement] = useState(message);
+
+	useEffect(() => {
+		if (!message) {
+			setAnnouncement("");
+			return;
+		}
+		// A no-break space makes a repeated sentence different without being read.
+		setAnnouncement(
+			message === lastAnnouncement ? `${message}\u00a0` : message,
+		);
+		lastAnnouncement = message;
+	}, [message]);
 
 	return (
 		<>
@@ -70,13 +97,16 @@ export function CopyControl({
 				type="button"
 				className={className}
 				data-copied={dataCopied && copied ? "" : undefined}
+				// The label starts with the visible word, and names what it copies
+				// when the page holds more than one copy button.
+				aria-label={name ? `${copyLabel(copied, failed)} ${name}` : undefined}
 				onClick={() => copy(value)}
 			>
 				<CopyStateIcon copied={copied} />
 				{copyLabel(copied, failed)}
 			</button>
 			<span role="status" className="sr-only">
-				{copyAnnouncement(copied, failed, copiedMessage, failedMessage)}
+				{announcement}
 			</span>
 		</>
 	);

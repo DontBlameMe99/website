@@ -13,8 +13,9 @@ import {
 	submit,
 	type ThemeUpdate,
 } from "~/lib/theme_seed_queue";
-import { storedState, writeState } from "~/lib/theme_storage";
-import { DEFAULT_PREFS, schemeForMode } from "~/lib/themes";
+import { storedMode, storedState, writeState } from "~/lib/theme_storage";
+import { setMode } from "~/lib/theme_update_core";
+import { DEFAULT_PREFS, STORAGE_KEYS, schemeForMode } from "~/lib/themes";
 
 /**
  * The defaults, so the first client render matches the prerendered markup. The
@@ -24,6 +25,9 @@ const defaultState = (): ThemeState => ({
 	prefs: DEFAULT_PREFS,
 	custom: EMPTY_CUSTOM,
 });
+
+/** The keys another tab writes; anything else is not this provider's business. */
+const THEME_KEYS = new Set<string>(Object.values(STORAGE_KEYS));
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
 	const [state, setState] = useState<ThemeState>(defaultState);
@@ -40,6 +44,39 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		setState(next);
 		if (paintedByBootScript(next)) syncChromeColor();
 		else applyTheme(next);
+	}, []);
+
+	useEffect(() => {
+		// Two things change the theme from outside a click: the OS flipping its
+		// preference, and another tab saving a choice. Adopt either, and save
+		// nothing back, so a pinned brightness stays pinned.
+		const adoptStored = () => {
+			const next = storedState();
+			latest.current = next;
+			applyTheme(next);
+			setState(next);
+		};
+		const onStorage = (event: StorageEvent) => {
+			if (event.key && !THEME_KEYS.has(event.key)) return;
+			adoptStored();
+		};
+		// The OS only decides brightness, and only while nothing is pinned: a
+		// visitor whose storage is blocked keeps the style and palette they
+		// picked for this page.
+		const onPreference = (event: MediaQueryListEvent) => {
+			if (storedMode()) return;
+			const next = setMode(latest.current, event.matches ? "light" : "dark");
+			latest.current = next;
+			applyTheme(next);
+			setState(next);
+		};
+		const preference = window.matchMedia("(prefers-color-scheme: light)");
+		preference.addEventListener("change", onPreference);
+		window.addEventListener("storage", onStorage);
+		return () => {
+			preference.removeEventListener("change", onPreference);
+			window.removeEventListener("storage", onStorage);
+		};
 	}, []);
 
 	useEffect(() => {

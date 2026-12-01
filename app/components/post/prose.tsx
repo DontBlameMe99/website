@@ -25,14 +25,13 @@ export function PostHeading({
 	children: React.ReactNode;
 }) {
 	const Tag = `h${level}` as "h2" | "h3" | "h4" | "h5";
+	// Each heading points at its own section, so each link needs its own name.
+	const name = `Link to ${id.replaceAll("-", " ")}`;
 	return (
 		<Tag id={id} className="group/heading relative">
-			<a
-				href={`#${id}`}
-				aria-label="Link to this section"
-				className="heading-anchor"
-			>
-				#
+			{/* biome-ignore lint/a11y/useAnchorContent: the label names the section */}
+			<a href={`#${id}`} aria-label={name} className="heading-anchor">
+				<span aria-hidden="true">#</span>
 			</a>
 			{children}
 		</Tag>

@@ -401,7 +401,7 @@ textarea::-webkit-resizer {
 
 @supports not selector(::-webkit-scrollbar-thumb) {
 	* {
-		scrollbar-width: thin;
+		/* Colors only: a thin bar is a target too small to drag. */
 		scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 	}
 }
@@ -452,8 +452,19 @@ html.theme-switching .theme-sun {
 	*::after {
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
+		/* Colour, opacity, and shadow still fade: they carry state without
+		   moving anything. Movement, size, and position jump instead. */
+		transition-property:
+			color, background-color, border-color, outline-color, box-shadow, fill,
+			stroke, opacity !important;
+	}
+
+	/* The wipe re-declares the glyph crossfade with !important, which outranks
+	   the allowlist above, so the rotation is dropped here. */
+	html.theme-switching .theme-moon,
+	html.theme-switching .theme-sun {
+		transition-property: opacity !important;
 	}
 
 	/* The end state is already on screen, so the steps must not wait out

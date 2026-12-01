@@ -38,6 +38,12 @@ const readStored = (): StoredPrefs => {
 	}
 };
 
+/** The brightness a visitor pinned, or null when the OS still decides. */
+export const storedMode = (): Mode | null => {
+	const mode = readStored().mode;
+	return mode === "light" || mode === "dark" ? mode : null;
+};
+
 /** Saved choices, or the OS for brightness when there is no saved choice. */
 export const storedState = (): ThemeState => {
 	if (typeof window === "undefined") {

@@ -9,4 +9,5 @@ export { Chip, Stat } from "./kit/inline_bits";
 export { Panel } from "./kit/panel";
 export { Range } from "./kit/range";
 export { Switch } from "./kit/switch";
+export { TableWrap } from "./kit/table";
 export { Tabs } from "./kit/tabs";

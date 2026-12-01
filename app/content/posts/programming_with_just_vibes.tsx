@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { Callout } from "~/components/post/kit";
+import { Callout, TableWrap } from "~/components/post/kit";
 import { PostHeading, PostImage, Prose } from "~/components/post/prose";
 import {
 	ChatCopyPasteFlow,
@@ -640,12 +640,12 @@ export default function Post() {
 				</a>
 				, edited until they matched what I actually want.
 			</p>
-			<div className="table-wrap">
+			<TableWrap label="What each phrase asks for">
 				<table>
 					<thead>
 						<tr>
-							<th>I say</th>
-							<th>What it does</th>
+							<th scope="col">I say</th>
+							<th scope="col">What it does</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -669,7 +669,7 @@ export default function Post() {
 						</tr>
 					</tbody>
 				</table>
-			</div>
+			</TableWrap>
 			<p>
 				The skill file is a list of permissions. Force-push this branch and no
 				other. Run the tests however they need to run. Merge with squash. Stop

@@ -1,3 +1,4 @@
+import { TableWrap } from "~/components/post/kit";
 import { PostHeading, Prose } from "~/components/post/prose";
 import {
 	MinimalPhone,
@@ -185,12 +186,12 @@ export default function Post() {
 				This is something which bothers me personally. Imagine yourself like
 				this:
 			</p>
-			<div className="table-wrap">
+			<TableWrap label="Where the time goes">
 				<table>
 					<thead>
 						<tr>
-							<th>Where</th>
-							<th>Doing what</th>
+							<th scope="col">Where</th>
+							<th scope="col">Doing what</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -208,7 +209,7 @@ export default function Post() {
 						</tr>
 					</tbody>
 				</table>
-			</div>
+			</TableWrap>
 			<p>
 				And maybe sometimes you even sit with others and instead of talking you
 				use your phone.

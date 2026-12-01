@@ -106,6 +106,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
 			<head>
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
+				{/* Both schemes are painted, dark by default, so the canvas is not
+				    white before the stylesheet lands. The boot script then pins the
+				    one the visitor actually gets. */}
+				<meta name="color-scheme" content="dark light" />
 				{/* Browser chrome before hydration: the OS preference picks the
 				    default for that brightness. Both are rewritten on mount. */}
 				<meta

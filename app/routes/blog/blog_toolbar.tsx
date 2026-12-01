@@ -1,5 +1,5 @@
 import { ArrowDownWideNarrow, Search, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { cn } from "~/lib/utils";
 
 /**
@@ -35,6 +35,7 @@ export function BlogToolbar({
 	onClearQuery: () => void;
 	onToggleSort: () => void;
 }) {
+	const fieldId = useId();
 	const announcement = useSettledAnnouncement(
 		`Showing ${count} of ${total} posts`,
 	);
@@ -43,11 +44,11 @@ export function BlogToolbar({
 		<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 			<div className="search-field nb-input flex w-full items-center gap-2 sm:max-w-sm">
 				<Search aria-hidden="true" className="size-4 shrink-0 text-subtext0" />
-				<label htmlFor="blog-filter" className="sr-only">
+				<label htmlFor={fieldId} className="sr-only">
 					Filter posts by title or tag
 				</label>
 				<input
-					id="blog-filter"
+					id={fieldId}
 					type="search"
 					value={query}
 					onChange={(event) => onQuery(event.target.value)}

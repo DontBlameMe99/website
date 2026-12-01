@@ -14,7 +14,7 @@ import {
 	type ThemeUpdate,
 } from "~/lib/theme_seed_queue";
 import { storedState, writeState } from "~/lib/theme_storage";
-import { DEFAULT_PREFS, schemeForMode } from "~/lib/themes";
+import { DEFAULT_PREFS, STORAGE_KEYS, schemeForMode } from "~/lib/themes";
 
 /**
  * The defaults, so the first client render matches the prerendered markup. The
@@ -24,6 +24,9 @@ const defaultState = (): ThemeState => ({
 	prefs: DEFAULT_PREFS,
 	custom: EMPTY_CUSTOM,
 });
+
+/** The keys another tab writes; anything else is not this provider's business. */
+const THEME_KEYS = new Set<string>(Object.values(STORAGE_KEYS));
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
 	const [state, setState] = useState<ThemeState>(defaultState);
@@ -48,17 +51,21 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		// nothing back, so a pinned brightness stays pinned.
 		const adopt = () => {
 			const next = storedState();
+			if (next === latest.current) return;
 			latest.current = next;
 			applyTheme(next);
-			syncChromeColor();
 			setState(next);
+		};
+		const onStorage = (event: StorageEvent) => {
+			if (event.key && !THEME_KEYS.has(event.key)) return;
+			adopt();
 		};
 		const preference = window.matchMedia("(prefers-color-scheme: light)");
 		preference.addEventListener("change", adopt);
-		window.addEventListener("storage", adopt);
+		window.addEventListener("storage", onStorage);
 		return () => {
 			preference.removeEventListener("change", adopt);
-			window.removeEventListener("storage", adopt);
+			window.removeEventListener("storage", onStorage);
 		};
 	}, []);
 

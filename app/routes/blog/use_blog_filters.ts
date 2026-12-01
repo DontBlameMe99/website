@@ -46,7 +46,7 @@ export function useBlogFilters(): BlogFilters {
 				post.tags.some((value) => value.includes(needle));
 			return matchesTag && matchesQuery;
 		});
-		return newestFirst ? list : [...list].reverse();
+		return newestFirst ? list : list.toReversed();
 	}, [query, tag, newestFirst]);
 
 	// The two toggles read the address bar rather than the params above, so a

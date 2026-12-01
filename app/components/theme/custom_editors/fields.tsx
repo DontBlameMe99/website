@@ -75,7 +75,11 @@ export function ValueField({ label, token, value, onChange }: ValueFieldProps) {
 				onChange={(event) => setDraft(event.currentTarget.value)}
 				onBlur={commit}
 				onKeyDown={(event) => {
-					if (event.key === "Enter") event.currentTarget.blur();
+					// An IME confirms its candidate with Enter, and Safari reports
+					// that confirming keydown as keyCode 229 with isComposing false.
+					if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+					if (event.keyCode === 229) return;
+					event.currentTarget.blur();
 				}}
 				spellCheck={false}
 				className="nb-input min-w-0 font-mono text-[11px]"

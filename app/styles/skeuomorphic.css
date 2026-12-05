@@ -330,6 +330,7 @@
 }
 
 [data-style="skeuomorphic"] main .group.grid {
+	padding-inline: 0.35rem;
 	border-radius: var(--control-radius);
 	transition:
 		background-color var(--motion-quick) ease-out,

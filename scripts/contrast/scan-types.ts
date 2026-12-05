@@ -11,6 +11,8 @@ export type ScanRun = {
 	element: string;
 	background: string | null;
 	pinned: boolean;
+	/** Ink comes from a background clipped to the glyphs, not from `color`. */
+	gradient: boolean;
 	clipped: boolean;
 };
 

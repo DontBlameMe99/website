@@ -160,6 +160,10 @@ export function scanPage(): Scan {
 			text: snippet(text),
 			element: describe(el),
 			background: ownFill(cs, alpha),
+			// A clipped background paints the glyphs, so `color` is transparent and
+			// says nothing about the ink. The run keeps its pixels but cannot be
+			// measured from a foreground color that is not there.
+			gradient: !svg && cs.backgroundClip === "text" && alphaOf(color) === 0,
 			pinned: pinned(el),
 			clipped:
 				Math.abs(raw.x - rect.x) > 0.5 ||

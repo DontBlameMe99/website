@@ -455,6 +455,16 @@
 	color: var(--on-accent);
 }
 
+/* Printing can drop the background image, which would leave the clipped text
+   blank, so the word falls back to the paragraph's ink. */
+@media print {
+	.ade-rainbow {
+		background-image: none;
+		animation: none;
+		color: inherit;
+	}
+}
+
 @keyframes ade-rainbow-slide {
 	to {
 		background-position: -200% 0;

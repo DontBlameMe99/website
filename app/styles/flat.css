@@ -485,7 +485,7 @@
 	border: 0;
 	border-bottom: 1px solid var(--edge);
 	background: transparent;
-	padding: 1.5rem 0;
+	padding: 1.5rem 1rem;
 }
 
 [data-style="flat"] main:has(.nb-spot) li > a.nb-panel > p,

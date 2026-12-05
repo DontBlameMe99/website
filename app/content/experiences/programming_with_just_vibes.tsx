@@ -220,11 +220,5 @@ export function InlineAutocomplete() {
 }
 
 export function RainbowAde() {
-	return (
-		<span className="ade-rainbow font-bold">
-			<span>A</span>
-			<span>D</span>
-			<span>E</span>
-		</span>
-	);
+	return <span className="ade-rainbow font-bold">ADE</span>;
 }

@@ -5,5 +5,5 @@ export const meta = {
 	date: "2026-11-19",
 	tags: ["ai", "programming", "tools"],
 	minutes: 12,
-	words: 2634,
+	words: 2632,
 } satisfies PostMeta;

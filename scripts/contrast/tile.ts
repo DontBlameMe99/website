@@ -197,6 +197,9 @@ export async function auditState(
 					},
 					0,
 				);
+			// The gradient paints the glyphs and there is no foreground color to
+			// measure. The claim above keeps those pixels out of the leftover count.
+			if (run.gradient) continue;
 			const measured = measure({
 				rect: view.rect,
 				color: run.color,

@@ -114,6 +114,10 @@ class ShowcaseMediaTests(unittest.TestCase):
         body = "```\nhttps://example.com/clip.mp4\n```\n"
         self.assertEqual(checker.showcase_media(body), [])
 
+    def test_unparseable_url_is_skipped(self):
+        body = "![before](before.png)\nhttps://example.com：443/docs\n"
+        self.assertEqual(checker.showcase_media(body), ["before.png"])
+
 
 class MainTests(unittest.TestCase):
     def run_check(self, changed, body=""):

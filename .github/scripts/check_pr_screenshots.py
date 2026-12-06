@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Require two embedded images in the description of a code-changing PR."""
+"""Warn when a code-changing PR description shows no before/after media."""
 
 import os
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 CODE_SUFFIXES = {
     ".c", ".cc", ".cpp", ".cs", ".css", ".go", ".h", ".hpp", ".html",
@@ -14,7 +15,12 @@ CODE_SUFFIXES = {
 }
 CODE_NAMES = {"Dockerfile", "Justfile", "Makefile"}
 
-REQUIRED_IMAGES = 2
+# A link to a media file counts even when the description does not embed it,
+# because GitHub renders attachment links as inline players.
+MEDIA_SUFFIXES = {
+    ".avif", ".gif", ".jpeg", ".jpg", ".m4v", ".mov", ".mp4", ".ogv",
+    ".png", ".svg", ".webm", ".webp",
+}
 INDENTED_CODE_WIDTH = 4
 
 HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
@@ -34,6 +40,12 @@ SHORTCUT_IMAGE = re.compile(r"!\[([^\]]+)\](?![ \t]*\()(?![ \t]*\[)")
 LINK_DEFINITION = re.compile(
     r"^\s{0,3}\[([^\]]+)\]:\s*(?:<([^>]+)>|(\S+))",
     re.MULTILINE,
+)
+URL = re.compile(r"https?://[^\s<>()\[\]\"'`]+")
+ATTACHMENT_URL = re.compile(
+    r"https://(?:github\.com/user-attachments/assets/"
+    r"|user-images\.githubusercontent\.com/)",
+    re.IGNORECASE,
 )
 
 EMBEDDED_IMAGE_PATTERNS = (MARKDOWN_IMAGE, HTML_IMAGE)
@@ -150,6 +162,27 @@ def embedded_images(body):
     return sources
 
 
+def media_links(body):
+    """URLs in the description that point at an image, GIF or video."""
+    links = []
+    for match in URL.finditer(visible_lines(body)):
+        url = match.group(0).rstrip(".,;:!?")
+        suffix = Path(urlparse(url).path).suffix.lower()
+        if ATTACHMENT_URL.match(url) or suffix in MEDIA_SUFFIXES:
+            if url not in links:
+                links.append(url)
+    return links
+
+
+def showcase_media(body):
+    """Distinct images, GIFs and videos the description shows or links."""
+    media = embedded_images(body)
+    for url in media_links(body):
+        if url not in media:
+            media.append(url)
+    return media
+
+
 def read_changed_files(path):
     """The non-empty lines of a changed-files list."""
     lines = Path(path).read_text(encoding="utf-8").splitlines()
@@ -165,13 +198,18 @@ def changed_code_files(path):
     return [name for name in read_changed_files(path) if is_code_file(name)]
 
 
-def report_missing(code_files, images):
-    """Explain the failure on the job's log, listing what triggered it."""
-    print("::error::Code-changing PR needs two embedded images in the PR description.")
-    print(f"Found {len(images)}. Embed a Before screenshot and an After screenshot.")
+def report_missing_media(code_files):
+    """Warn on the log and tell the workflow to comment on the pull request."""
+    print("::warning::No before/after showcase found in the PR description.")
+    print("There are no before/after images, GIFs or videos in this PR.")
+    print("If there is any user-facing change, include them in the description.")
     print("Source files changed:")
     for name in code_files:
         print(f"  {name}")
+    output = os.environ.get("GITHUB_OUTPUT")
+    if output:
+        with open(output, "a", encoding="utf-8") as stream:
+            stream.write("missing=true\n")
 
 
 def main():
@@ -184,13 +222,14 @@ def main():
         print("No source files changed; screenshot check skipped.")
         return 0
 
-    images = embedded_images(os.environ.get("PR_BODY", ""))
-    if len(images) >= REQUIRED_IMAGES:
-        print(f"Found {len(images)} embedded images in the PR description.")
+    media = showcase_media(os.environ.get("PR_BODY", ""))
+    if media:
+        noun = "image, GIF or video" if len(media) == 1 else "images, GIFs or videos"
+        print(f"Found {len(media)} {noun} in the PR description.")
         return 0
 
-    report_missing(code_files, images)
-    return 1
+    report_missing_media(code_files)
+    return 0
 
 
 if __name__ == "__main__":

@@ -139,7 +139,7 @@ class MainTests(unittest.TestCase):
             output = output_file.read_text(encoding="utf-8")
         return code, stdout.getvalue(), stderr.getvalue(), output
 
-    def test_two_images_pass(self):
+    def test_multiple_media_pass(self):
         body = "![before](before.png)\n![after](after.png)\n"
         code, stdout, stderr, output = self.run_check(["app/a.ts"], body)
         self.assertEqual(code, 0)

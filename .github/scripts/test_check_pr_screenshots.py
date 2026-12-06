@@ -75,56 +75,124 @@ class EmbeddedImagesTests(unittest.TestCase):
         )
 
 
+class ShowcaseMediaTests(unittest.TestCase):
+    def test_gif_and_video_links(self):
+        body = "https://example.com/before.gif\nhttps://example.com/after.mp4\n"
+        self.assertEqual(
+            checker.showcase_media(body),
+            ["https://example.com/before.gif", "https://example.com/after.mp4"],
+        )
+
+    def test_html_video_source(self):
+        body = '<video src="https://example.com/demo.webm" controls></video>\n'
+        self.assertEqual(
+            checker.showcase_media(body), ["https://example.com/demo.webm"]
+        )
+
+    def test_attachment_link(self):
+        body = "https://github.com/user-attachments/assets/6f1c9d3a-demo\n"
+        self.assertEqual(
+            checker.showcase_media(body),
+            ["https://github.com/user-attachments/assets/6f1c9d3a-demo"],
+        )
+
+    def test_embedded_and_linked_source_counts_once(self):
+        body = "![before](https://example.com/before.png)\n"
+        self.assertEqual(
+            checker.showcase_media(body), ["https://example.com/before.png"]
+        )
+
+    def test_trailing_punctuation_is_trimmed(self):
+        body = "See https://example.com/clip.mp4.\n"
+        self.assertEqual(checker.showcase_media(body), ["https://example.com/clip.mp4"])
+
+    def test_other_links_are_ignored(self):
+        body = "See https://example.com/docs and https://example.com/issue?id=3.\n"
+        self.assertEqual(checker.showcase_media(body), [])
+
+    def test_code_blocks_are_ignored(self):
+        body = "```\nhttps://example.com/clip.mp4\n```\n"
+        self.assertEqual(checker.showcase_media(body), [])
+
+    def test_unparseable_url_is_skipped(self):
+        body = "![before](before.png)\nhttps://example.com：443/docs\n"
+        self.assertEqual(checker.showcase_media(body), ["before.png"])
+
+
 class MainTests(unittest.TestCase):
     def run_check(self, changed, body=""):
         with tempfile.TemporaryDirectory() as tmp:
             changed_file = Path(tmp) / "changed-files.txt"
             changed_file.write_text("\n".join(changed) + "\n", encoding="utf-8")
+            output_file = Path(tmp) / "github-output"
+            output_file.touch()
             stdout, stderr = io.StringIO(), io.StringIO()
             with (
                 patch.object(
                     sys, "argv", ["check_pr_screenshots.py", str(changed_file)]
                 ),
-                patch.dict(os.environ, {"PR_BODY": body}, clear=True),
+                patch.dict(
+                    os.environ,
+                    {"PR_BODY": body, "GITHUB_OUTPUT": str(output_file)},
+                    clear=True,
+                ),
                 contextlib.redirect_stdout(stdout),
                 contextlib.redirect_stderr(stderr),
             ):
                 code = checker.main()
-        return code, stdout.getvalue(), stderr.getvalue()
+            output = output_file.read_text(encoding="utf-8")
+        return code, stdout.getvalue(), stderr.getvalue(), output
 
-    def test_two_images_pass(self):
+    def test_multiple_media_pass(self):
         body = "![before](before.png)\n![after](after.png)\n"
-        code, stdout, stderr = self.run_check(["app/a.ts"], body)
+        code, stdout, stderr, output = self.run_check(["app/a.ts"], body)
         self.assertEqual(code, 0)
-        self.assertEqual(stdout, "Found 2 embedded images in the PR description.\n")
+        self.assertEqual(
+            stdout, "Found 2 images, GIFs or videos in the PR description.\n"
+        )
         self.assertEqual(stderr, "")
+        self.assertEqual(output, "")
 
-    def test_missing_images_fail_with_exact_output(self):
-        code, stdout, stderr = self.run_check(["app/a.ts", "app/b.ts"], "![a](a.png)\n")
-        self.assertEqual(code, 1)
+    def test_one_video_passes(self):
+        body = "https://example.com/demo.mp4\n"
+        code, stdout, stderr, output = self.run_check(["app/a.ts"], body)
+        self.assertEqual(code, 0)
+        self.assertEqual(
+            stdout, "Found 1 image, GIF or video in the PR description.\n"
+        )
+        self.assertEqual(stderr, "")
+        self.assertEqual(output, "")
+
+    def test_missing_media_warns_with_exact_output(self):
+        code, stdout, stderr, output = self.run_check(["app/a.ts", "app/b.ts"])
+        self.assertEqual(code, 0)
         self.assertEqual(
             stdout,
-            "::error::Code-changing PR needs two embedded images in the PR description.\n"
-            "Found 1. Embed a Before screenshot and an After screenshot.\n"
+            "::warning::No before/after showcase found in the PR description.\n"
+            "There are no before/after images, GIFs or videos in this PR.\n"
+            "If there is any user-facing change, include them in the description.\n"
             "Source files changed:\n"
             "  app/a.ts\n"
             "  app/b.ts\n",
         )
         self.assertEqual(stderr, "")
+        self.assertEqual(output, "missing=true\n")
 
-    def test_deleted_code_file_requires_images(self):
-        code, stdout, _ = self.run_check(["deleted/app/old.ts"])
-        self.assertEqual(code, 1)
+    def test_deleted_code_file_warns(self):
+        code, stdout, _, output = self.run_check(["deleted/app/old.ts"])
+        self.assertEqual(code, 0)
         self.assertIn("  deleted/app/old.ts\n", stdout)
+        self.assertEqual(output, "missing=true\n")
 
     def test_docs_only_change_skips(self):
-        code, stdout, stderr = self.run_check(
+        code, stdout, stderr, output = self.run_check(
             ["README.md", "docs/guide.txt"],
-            "![before](before.png)\n![after](after.png)\n",
+            "![before](before.png)\n",
         )
         self.assertEqual(code, 0)
         self.assertEqual(stdout, "No source files changed; screenshot check skipped.\n")
         self.assertEqual(stderr, "")
+        self.assertEqual(output, "")
 
     def test_wrong_arg_count_returns_two(self):
         for argv in (["check_pr_screenshots.py"], ["check_pr_screenshots.py", "a", "b"]):

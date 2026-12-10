@@ -34,6 +34,7 @@ function PaletteOption({
 					option.mode !== mode,
 					() => setScheme(option.id),
 					option.id,
+					option.mode,
 				)
 			}
 			dataScheme={option.id}

@@ -113,6 +113,11 @@ export function Tabs({
 						tabIndex={tab.id === current?.id ? 0 : -1}
 						onKeyDown={onKeyDown}
 						onClick={() => setActive(tab.id)}
+						style={
+							tab.id === current?.id && !pill
+								? { background: accent }
+								: undefined
+						}
 						className={cn(
 							"relative shrink-0 px-2.5 py-1.5 text-[11px] transition-colors",
 							tab.id === current?.id

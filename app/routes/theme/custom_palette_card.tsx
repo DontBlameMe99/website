@@ -22,8 +22,13 @@ export function CustomPaletteCard({
 		<ChoiceCard
 			selected={selected}
 			onClick={(event) =>
-				pickPalette(event, selected, mode !== active, () =>
-					setScheme("custom", mode),
+				pickPalette(
+					event,
+					selected,
+					mode !== active,
+					() => setScheme("custom", mode),
+					undefined,
+					mode,
 				)
 			}
 			preview={

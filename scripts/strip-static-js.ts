@@ -17,7 +17,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { CONTACT } from "../app/lib/site";
-import { STORAGE_KEYS } from "../app/lib/themes";
+import { SCHEMES, STORAGE_KEYS } from "../app/lib/themes";
 
 const PAGES = [
 	"index.html",
@@ -27,13 +27,16 @@ const PAGES = [
 	"404/index.html",
 ];
 
-const toggleScript = `
+const toggleScriptFor = (schemeUrls: Record<string, string>) => `
 <script>
 	(function () {
 		var btn = document.querySelector('button[aria-label^="Switch to"]');
 		if (!btn || !window.__dbmBoot) return;
 		var root = document.documentElement;
 		var themeKeys = ${JSON.stringify(Object.values(STORAGE_KEYS))};
+		var schemeUrls = ${JSON.stringify(schemeUrls)};
+		var darkSchemes = ${JSON.stringify(SCHEMES.filter((s) => s.mode === "dark").map((s) => s.id))};
+		var lightSchemes = ${JSON.stringify(SCHEMES.filter((s) => s.mode === "light").map((s) => s.id))};
 		var paintLabel = function () {
 			var label =
 				"Switch to " + (root.classList.contains("dark") ? "light" : "dark") + " theme";
@@ -61,9 +64,6 @@ const toggleScript = `
 					if (!link.sheet) link.addEventListener("load", syncChrome, { once: true });
 				});
 		};
-		// The material pill and glass marker are React-rendered in the header.
-		// Static pages create and position them here instead; without the pill
-		// the active link's on-accent text sits on the page surface.
 		var nav = document.querySelector('nav[aria-label="Primary"]');
 		var pill = null;
 		var marker = null;
@@ -127,6 +127,40 @@ const toggleScript = `
 			syncChrome();
 			syncMarkers();
 		};
+		var targetSchemeFor = function (next) {
+			var key = next === "dark" ? ${JSON.stringify(STORAGE_KEYS.darkScheme)} : ${JSON.stringify(STORAGE_KEYS.lightScheme)};
+			var list = next === "dark" ? darkSchemes : lightSchemes;
+			var value = null;
+			try { value = localStorage.getItem(key); } catch (e) {}
+			if (list.indexOf(value) > -1) return value;
+			if (value === "custom") return "custom";
+			return next === "dark" ? "mocha" : "latte";
+		};
+		var whenSchemeReady = function (scheme, cb) {
+			if (scheme === "custom" || !schemeUrls[scheme]) return cb(true);
+			var link = document.querySelector('link[data-scheme-css="' + scheme + '"]');
+			if (link && link.sheet) return cb(true);
+			if (link) link.remove();
+			link = document.createElement("link");
+			link.rel = "stylesheet";
+			link.href = schemeUrls[scheme];
+			link.dataset.schemeCss = scheme;
+			link.setAttribute("blocking", "render");
+			var core = document.querySelector(
+				'link[rel="stylesheet"]:not([data-scheme-css]):not([data-style-css])',
+			);
+			if (core && core.parentNode) core.parentNode.insertBefore(link, core);
+			else document.head.appendChild(link);
+			var done = false;
+			var finish = function (ok) {
+				if (done) return;
+				done = true;
+				if (!ok) link.remove();
+				cb(ok);
+			};
+			link.addEventListener("load", function () { finish(true); }, { once: true });
+			link.addEventListener("error", function () { finish(false); }, { once: true });
+		};
 		paintLabel();
 		syncChrome();
 		syncMarkers();
@@ -146,11 +180,14 @@ const toggleScript = `
 		}
 		btn.addEventListener("click", function () {
 			var next = root.classList.contains("dark") ? "light" : "dark";
-			// Keep the choice in memory first: if persistence throws, boot must
-			// still paint the mode the label announces.
-			window.__dbmModeOverride = next;
-			try { localStorage.setItem(${JSON.stringify(STORAGE_KEYS.mode)}, next); } catch (e) {}
-			applyBoot();
+			// Wait for the target scheme sheet before flipping anything: a
+			// failed request leaves mode, label, and storage unchanged.
+			whenSchemeReady(targetSchemeFor(next), function (ok) {
+				if (!ok) return;
+				window.__dbmModeOverride = next;
+				try { localStorage.setItem(${JSON.stringify(STORAGE_KEYS.mode)}, next); } catch (e) {}
+				applyBoot();
+			});
 		});
 		window.addEventListener("storage", function (event) {
 			if (event.key !== null && themeKeys.indexOf(event.key) === -1) return;
@@ -161,10 +198,50 @@ const toggleScript = `
 		preference.addEventListener("change", function (event) {
 			var stored = null;
 			try { stored = localStorage.getItem(${JSON.stringify(STORAGE_KEYS.mode)}); } catch (e) {}
-			if (stored) return;
+			if (stored === "light" || stored === "dark") return;
 			window.__dbmModeOverride = event.matches ? "light" : "dark";
 			applyBoot();
 		});
+		// Reading-progress fallback for browsers without scroll-driven
+		// animations, mirroring ScrollProgress's JS path.
+		var bar = document.querySelector(".scroll-progress");
+		var supported =
+			typeof CSS !== "undefined" &&
+			CSS.supports("animation-timeline: scroll()") &&
+			CSS.supports("animation-range: 0 100%");
+		if (bar && !supported) {
+			var ticking = false;
+			var updateBar = function () {
+				ticking = false;
+				var range = root.scrollHeight - root.clientHeight;
+				var progress =
+					range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+				bar.style.setProperty("--progress", String(progress));
+				bar.style.transform = "scaleX(" + progress + ")";
+			};
+			var onScroll = function () {
+				if (!ticking) {
+					ticking = true;
+					requestAnimationFrame(updateBar);
+				}
+			};
+			window.addEventListener("scroll", onScroll, { passive: true });
+			window.addEventListener("resize", updateBar);
+			updateBar();
+		}
+		// Deferred telemetry, mirroring DeferredTelemetry's 1500ms delay. The
+		// packages guard against duplicate injection themselves.
+		setTimeout(function () {
+			["/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"].forEach(
+				function (src) {
+					if (document.querySelector('script[src*="' + src + '"]')) return;
+					var s = document.createElement("script");
+					s.src = src;
+					s.defer = true;
+					document.head.appendChild(s);
+				},
+			);
+		}, 1500);
 	})();
 </script>`;
 
@@ -182,6 +259,7 @@ const copyScript = `
 			if (btn.childNodes[i].nodeType === 3) labelNode = btn.childNodes[i];
 		}
 		var timer = null;
+		var attempt = 0;
 		var last = "";
 		var setState = function (state) {
 			var label =
@@ -205,22 +283,27 @@ const copyScript = `
 			}
 		};
 		btn.addEventListener("click", function () {
+			var mine = ++attempt;
 			if (timer) clearTimeout(timer);
-			navigator.clipboard
-				.writeText(${JSON.stringify(CONTACT.email)})
+			var settle = function (state) {
+				if (mine !== attempt) return;
+				setState(state);
+				timer = setTimeout(function () {
+					if (mine === attempt) setState("idle");
+				}, 1600);
+			};
+			Promise.resolve()
+				.then(function () {
+					return navigator.clipboard.writeText(${JSON.stringify(CONTACT.email)});
+				})
 				.then(
 					function () {
-						setState("copied");
+						settle("copied");
 					},
 					function () {
-						setState("failed");
+						settle("failed");
 					},
-				)
-				.finally(function () {
-					timer = setTimeout(function () {
-						setState("idle");
-					}, 1600);
-				});
+				);
 		});
 	})();
 </script>`;
@@ -267,8 +350,15 @@ for (const page of PAGES) {
 	if (!html.includes("</body>")) {
 		throw new Error(`strip-static-js: no </body> in ${page}`);
 	}
+	const bootKeeper = keepers.find((k) => k.includes("__dbmBoot")) ?? "";
+	const schemeMatch = bootKeeper.match(/var schemeUrls = (\{[^}]*\});/);
+	const schemeUrls: Record<string, string> = schemeMatch
+		? (JSON.parse(schemeMatch[1]) as Record<string, string>)
+		: {};
 	const extras =
-		page === "contact/index.html" ? toggleScript + copyScript : toggleScript;
+		page === "contact/index.html"
+			? toggleScriptFor(schemeUrls) + copyScript
+			: toggleScriptFor(schemeUrls);
 	html = html.replace("</body>", () => `${extras}</body>`);
 	writeFileSync(path, html);
 	console.log(`strip-static-js: ${page} ${before} -> ${html.length} bytes`);

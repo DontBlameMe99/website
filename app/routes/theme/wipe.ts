@@ -1,8 +1,8 @@
 import { ensureSchemeCss, schemeCssReady } from "~/lib/style_css";
-import type { SchemeChoice } from "~/lib/themes";
+import type { Mode, SchemeChoice } from "~/lib/themes";
 import { wipeFrom } from "~/lib/wipe_lazy";
 
-let palettePickSeq = 0;
+const palettePickSeqs: Record<Mode, number> = { dark: 0, light: 0 };
 let stylePickSeq = 0;
 
 /** Registers a style choice. Every style card click advances this, Custom
@@ -25,8 +25,9 @@ export function pickPalette(
 	otherBrightness: boolean,
 	apply: () => void,
 	scheme?: SchemeChoice,
+	slot: Mode = "dark",
 ) {
-	const seq = ++palettePickSeq;
+	const seq = ++palettePickSeqs[slot];
 	if (selected) return;
 	if (otherBrightness) {
 		apply();
@@ -38,6 +39,6 @@ export function pickPalette(
 	if (!scheme || schemeCssReady(scheme)) go();
 	else
 		void ensureSchemeCss(scheme).then((ok) => {
-			if (ok && seq === palettePickSeq) go();
+			if (ok && seq === palettePickSeqs[slot]) go();
 		});
 }

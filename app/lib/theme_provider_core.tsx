@@ -38,6 +38,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		next: ThemeState;
 		kind: "commit" | "adopt" | "mount";
 		revertTo?: ThemeState;
+		/** OS-preference jobs recheck the stored-mode pin when they execute. */
+		osOnly?: boolean;
+		settle?: (applied: boolean) => void;
 	};
 	const queue = useRef<ThemeJob[]>([]);
 	const draining = useRef(false);
@@ -56,8 +59,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 	const applyWhenReady = useCallback(
 		(
 			next: ThemeState,
-			opts: { kind: ThemeJob["kind"]; revertTo?: ThemeState },
-		) => {
+			opts: { kind: ThemeJob["kind"]; revertTo?: ThemeState; osOnly?: boolean },
+		): Promise<boolean> => {
 			latest.current = next;
 			const applyPainted = (job: ThemeJob) => {
 				applyTheme(job.next);
@@ -71,29 +74,58 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 				themeCssReady(next)
 			) {
 				applyPainted({ next, kind: opts.kind });
-				return;
+				return Promise.resolve(true);
 			}
-			queue.current.push({ next, kind: opts.kind, revertTo: opts.revertTo });
-			if (draining.current) return;
+			let settle!: (applied: boolean) => void;
+			const result = new Promise<boolean>((resolve) => {
+				settle = resolve;
+			});
+			queue.current.push({
+				next,
+				kind: opts.kind,
+				revertTo: opts.revertTo,
+				osOnly: opts.osOnly,
+				settle,
+			});
+			if (draining.current) return result;
 			draining.current = true;
 			void (async () => {
 				while (queue.current.length) {
+					if (!active.current) {
+						for (const job of queue.current.splice(0)) job.settle?.(false);
+						break;
+					}
 					const job = queue.current.shift() as ThemeJob;
+					if (job.osOnly && storedMode()) {
+						job.settle?.(false);
+						if (latest.current === job.next && queue.current.length === 0) {
+							latest.current = painted.current;
+						}
+						continue;
+					}
 					const ok =
 						themeCssReady(job.next) || (await ensureThemeCss(job.next));
+					if (!active.current) {
+						job.settle?.(false);
+						for (const rest of queue.current.splice(0)) rest.settle?.(false);
+						break;
+					}
 					if (ok) {
 						applyPainted(job);
+						job.settle?.(true);
 					} else if (job.kind === "mount") {
 						applyPainted(job);
-					} else if (
-						latest.current === job.next &&
-						queue.current.length === 0
-					) {
-						latest.current = painted.current;
+						job.settle?.(true);
+					} else {
+						job.settle?.(false);
+						if (latest.current === job.next && queue.current.length === 0) {
+							latest.current = painted.current;
+						}
 					}
 				}
 				draining.current = false;
 			})();
+			return result;
 		},
 		[],
 	);
@@ -134,7 +166,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		const onPreference = (event: MediaQueryListEvent) => {
 			if (storedMode()) return;
 			const next = setMode(latest.current, event.matches ? "light" : "dark");
-			applyWhenReady(next, { kind: "adopt" });
+			applyWhenReady(next, { kind: "adopt", osOnly: true });
 		};
 		const preference = window.matchMedia("(prefers-color-scheme: light)");
 		preference.addEventListener("change", onPreference);
@@ -149,6 +181,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		active.current = true;
 		return () => {
 			active.current = false;
+			for (const job of queue.current.splice(0)) job.settle?.(false);
 			// The queue is module scope, so a provider that unmounts must take its
 			// own pending changes with it.
 			discardQueue();
@@ -161,21 +194,20 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 	 * from the view transition's async callback.
 	 */
 	const commit = useCallback(
-		(update: ThemeUpdate) => {
+		(update: ThemeUpdate): Promise<boolean> =>
 			submit(
 				jobFor(
 					update,
 					() => latest.current,
 					(next) => {
 						// A rejected or unchanged update must not repaint or write storage.
-						if (next === latest.current) return;
+						if (next === latest.current) return true;
 						const previous = latest.current;
-						applyWhenReady(next, { kind: "commit", revertTo: previous });
+						return applyWhenReady(next, { kind: "commit", revertTo: previous });
 					},
 				),
 				() => active.current,
-			);
-		},
+			),
 		[applyWhenReady],
 	);
 

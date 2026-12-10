@@ -422,11 +422,17 @@ export const themeBootScript = `
 		   paint. The slot matches app.css: styles before shared_controls.css
 		   insert before the core sheet, the rest append to the head. */
 		var schemeUrls = ${JSON.stringify(SCHEME_CSS_URLS)};
-		var coreSheet = document.querySelector('link[rel="stylesheet"]');
+		var coreSheet = document.querySelector(
+			'link[rel="stylesheet"]:not([data-scheme-css]):not([data-style-css])',
+		);
 		var loadSchemeSheet = function (id, block) {
 			var href = schemeUrls[id];
 			if (!href) return;
-			if (document.querySelector('link[data-scheme-css="' + id + '"]')) return;
+			var existingScheme = document.querySelector('link[data-scheme-css="' + id + '"]');
+			if (existingScheme && existingScheme.sheet) return;
+			// A sheetless reused link already failed (or is stale); replace it
+			// so this run requests the sheet again.
+			if (existingScheme) existingScheme.remove();
 			var link = document.createElement('link');
 			link.rel = 'stylesheet';
 			link.href = href;
@@ -443,7 +449,9 @@ export const themeBootScript = `
 		var loadStyleSheet = function (id, block) {
 			var href = styleUrls[id];
 			if (!href) return;
-			if (document.querySelector('link[data-style-css="' + id + '"]')) return;
+			var existingStyle = document.querySelector('link[data-style-css="' + id + '"]');
+			if (existingStyle && existingStyle.sheet) return;
+			if (existingStyle) existingStyle.remove();
 			var link = document.createElement('link');
 			link.rel = 'stylesheet';
 			link.href = href;

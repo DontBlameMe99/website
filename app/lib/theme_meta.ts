@@ -133,6 +133,11 @@ export const STYLE_META = [
 		blurb: "Hairline rules, square corners, no shadows.",
 	},
 	{
+		id: "paper",
+		label: "Paper",
+		blurb: "Serif type, warm paper, hairline rules.",
+	},
+	{
 		id: "glassmorphism",
 		label: "Glassmorphism",
 		blurb: "Frosted panes, soft light, an aurora behind them.",

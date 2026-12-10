@@ -12,7 +12,7 @@ import type { ThemeTokenBlock } from "./app/lib/theme_catalog/types";
 import { DEFAULT_PREFS, SCHEMES, STYLES } from "./app/lib/themes";
 
 /**
- * The 8 non-default interface styles and 15 non-mocha color schemes ship as
+ * The 9 non-default interface styles and 16 non-mocha color schemes ship as
  * separate hashed sheets instead of one core stylesheet. Each style file is
  * source sheet, unminified. The token blocks stay unlayered: in the single
  * bundle they sat in the base layer after the root token block and won ties

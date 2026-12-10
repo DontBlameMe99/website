@@ -1,7 +1,7 @@
 /* Site stylesheet entry.
  *
  * The import order is the precedence model, not a table of contents: the site
- * ships nine interface styles over sixteen palettes, and reordering these lines
+ * ships ten interface styles over seventeen palettes, and reordering these lines
  * is a behavior change.
  *
  * Three tiers decide every declaration, weakest first:
@@ -37,14 +37,14 @@
 
 /* Printed sheet: heavy rules, hard ink offsets, stamp controls. This is the
    default style, so its sheet and token block ship in the core bundle. The
-   other eight styles ship as separate hashed sheets that vite.config.ts emits
+   other nine styles ship as separate hashed sheets that vite.config.ts emits
    from app/styles/<style>.css plus their token blocks. The boot script in
    app/lib/themes.ts inserts the saved visitor's sheet before first paint, and
    app/lib/style_css.ts mirrors its cascade slot for later switches: the five
    styles that sat above shared_controls.css below (futuristic, flat,
    glassmorphism, xp, skeuomorphic) insert before this core sheet and keep
-   losing ties to it, and the three that sat below it (material, msdos,
-   minecraft) append after the core sheet and keep winning. */
+   losing ties to it, and the four that sat below it (material, msdos,
+   minecraft, paper) append after the core sheet and keep winning. */
 @import "./styles/neobrutalist.css";
 
 /* Shared control shapes, deliberately between the style sheets: these rules

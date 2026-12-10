@@ -21,6 +21,7 @@ export type Mode = "dark" | "light";
 export type StyleId =
 	| "neobrutalist"
 	| "flat"
+	| "paper"
 	| "glassmorphism"
 	| "xp"
 	| "msdos"
@@ -124,7 +125,7 @@ export const SCHEME_CSS_URLS: Partial<Record<SchemeId, string>> =
 
 /**
  * Cascade slots from app.css: these five sheets sit before shared_controls.css
- * and lose ties to it, so their links go before the core sheet. The other three
+ * and lose ties to it, so their links go before the core sheet. The other four
  * sit after it and win ties, so their links append to the head instead.
  */
 export const STYLES_BEFORE_SHARED: StyleId[] = [
@@ -138,6 +139,7 @@ export const STYLES_AFTER_SHARED: StyleId[] = [
 	"material",
 	"msdos",
 	"minecraft",
+	"paper",
 ];
 export const LAZY_STYLES: StyleId[] = [
 	...STYLES_BEFORE_SHARED,
@@ -266,7 +268,7 @@ export function resolvePrefs(
 }
 
 /**
- * Montserrat is the default sans. XP, MS-DOS, and Minecraft start on another
+ * Montserrat is the default sans. XP, MS-DOS, Minecraft, and Paper start on another
  * face, so their first visit can skip this transfer. Custom styles keep it:
  * they may override --font-sans back to Montserrat.
  */
@@ -274,7 +276,7 @@ export const fontPreloadScript = `
 	(function () {
 		var style;
 		try { style = localStorage.getItem(${JSON.stringify(STORAGE_KEYS.style)}); } catch (e) {}
-		if (${JSON.stringify(["xp", "msdos", "minecraft"])}.indexOf(style) !== -1) return;
+		if (${JSON.stringify(["xp", "msdos", "minecraft", "paper"])}.indexOf(style) !== -1) return;
 		var link = document.createElement('link');
 		link.rel = 'preload';
 		link.as = 'font';

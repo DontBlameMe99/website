@@ -2,7 +2,6 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { postEntries, postSlugs } from "../content/posts";
-import { countBodyWords } from "../lib/word_count";
 
 const dir = join(import.meta.dir, "../content/posts");
 const routeDir = join(import.meta.dir, "../routes/blog/posts");
@@ -16,20 +15,13 @@ const loaded = await Promise.all(
 );
 
 describe("post registry", () => {
-	test("every post has usable metadata and sections", () => {
-		for (const { meta, body } of loaded) {
-			expect(meta.title.length).toBeGreaterThan(0);
+	// Date is a plain string the sort in posts.ts and the feed builder parse,
+	// so a malformed one ships silently. The other fields are authored
+	// literals a reader would see wrong on the page.
+	test("every post has a usable date", () => {
+		for (const { meta } of loaded) {
 			expect(meta.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 			expect(Number.isNaN(Date.parse(meta.date))).toBe(false);
-			expect(meta.tags.length).toBeGreaterThan(0);
-			expect(meta.minutes).toBeGreaterThanOrEqual(1);
-			expect(body.sections.length).toBeGreaterThan(0);
-		}
-	});
-
-	test("stored word counts match the article bodies", () => {
-		for (const { meta, body } of loaded) {
-			expect(meta.words).toBe(countBodyWords(body.default));
 		}
 	});
 

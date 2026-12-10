@@ -39,7 +39,6 @@ describe("requirements", () => {
 		expect(requirements(18.66, 400).aa).toBe(4.5);
 	});
 });
-
 describe("measureInk masks", () => {
 	const bitmap = (pixels: [number, number, number][]) => ({
 		width: pixels.length,

@@ -80,22 +80,22 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--glass-shade": "color-mix(in srgb, var(--ink) 28%, transparent)",
 		"--glass-drop": "color-mix(in srgb, var(--ink) 45%, transparent)",
 		"--aurora-mauve":
-			"light-dark( color-mix(in srgb, var(--mauve) 3%, var(--crust)), color-mix(in srgb, var(--mauve) 18%, var(--crust)) )",
+			"light-dark( color-mix(in srgb, var(--mauve) 3%, var(--crust)), color-mix(in srgb, var(--mauve) 12%, var(--crust)) )",
 		"--aurora-blue":
-			"light-dark( color-mix(in srgb, var(--blue) 3%, var(--crust)), color-mix(in srgb, var(--blue) 17%, var(--crust)) )",
+			"light-dark( color-mix(in srgb, var(--blue) 3%, var(--crust)), color-mix(in srgb, var(--blue) 11%, var(--crust)) )",
 		"--aurora-wash":
-			"light-dark( color-mix(in srgb, var(--sapphire) 2.5%, var(--crust)), color-mix(in srgb, var(--sapphire) 16%, var(--crust)) )",
+			"light-dark( color-mix(in srgb, var(--sapphire) 2.5%, var(--crust)), color-mix(in srgb, var(--sapphire) 9%, var(--crust)) )",
 		"--aurora-pink":
-			"light-dark( color-mix(in srgb, var(--pink) 3%, var(--crust)), color-mix(in srgb, var(--pink) 19%, var(--crust)) )",
+			"light-dark( color-mix(in srgb, var(--pink) 3%, var(--crust)), color-mix(in srgb, var(--pink) 10%, var(--crust)) )",
 		"--page-image":
 			"radial-gradient( 56rem 44rem at 12% -6%, var(--aurora-mauve), transparent 72% ), radial-gradient(52rem 40rem at 88% 2%, var(--aurora-blue), transparent 72%), linear-gradient( 160deg, var(--aurora-wash) 0%, var(--aurora-mauve) 45%, var(--aurora-pink) 100% )",
 		"--backdrop": "blur(14px) saturate(1.3)",
 		"--panel-surface":
-			"light-dark( color-mix(in srgb, var(--base) 86%, transparent), color-mix(in srgb, var(--mantle) 86%, transparent) )",
+			"light-dark( color-mix(in srgb, var(--base) 97%, transparent), color-mix(in srgb, var(--mantle) 97%, transparent) )",
 		"--well-surface":
-			"light-dark( color-mix(in srgb, var(--mantle) 82%, transparent), color-mix(in srgb, var(--crust) 82%, transparent) )",
+			"light-dark( color-mix(in srgb, var(--mantle) 94%, transparent), color-mix(in srgb, var(--crust) 94%, transparent) )",
 		"--plain-surface":
-			"light-dark( color-mix(in srgb, var(--base) 88%, transparent), color-mix(in srgb, var(--mantle) 88%, transparent) )",
+			"light-dark( color-mix(in srgb, var(--base) 98%, transparent), color-mix(in srgb, var(--mantle) 98%, transparent) )",
 		"--panel-image":
 			"linear-gradient( 180deg, color-mix(in srgb, var(--text) 6%, transparent), transparent 6px ), linear-gradient( 0deg, color-mix(in srgb, var(--text) 6%, transparent), transparent 3px )",
 		"--button-image": "none",
@@ -251,19 +251,19 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--font-sans":
 			'"Minecraft", "Montserrat", ui-sans-serif, system-ui, sans-serif',
 		"--mc-gui":
-			"light-dark( color-mix(in srgb, var(--surface1) 60%, var(--base)), color-mix(in srgb, var(--text) 52%, var(--surface2)) )",
+			"light-dark( color-mix(in srgb, var(--surface1) 30%, var(--base)), color-mix(in srgb, var(--text) 88%, var(--surface2)) )",
 		"--mc-light":
-			"light-dark( color-mix(in srgb, var(--base) 80%, var(--surface0)), color-mix(in srgb, var(--text) 82%, var(--surface2)) )",
+			"light-dark( color-mix(in srgb, var(--base) 80%, var(--surface0)), color-mix(in srgb, var(--text) 96%, var(--surface2)) )",
 		"--mc-dark":
 			"light-dark( color-mix(in srgb, var(--surface2) 62%, var(--text)), color-mix(in srgb, var(--surface2) 72%, var(--crust)) )",
 		"--mc-deep":
 			"light-dark( color-mix(in srgb, var(--text) 62%, var(--surface2)), color-mix(in srgb, var(--crust) 30%, var(--surface0)) )",
 		"--mc-hover":
-			"light-dark( color-mix(in srgb, var(--base) 42%, var(--surface0)), color-mix(in srgb, var(--text) 68%, var(--surface2)) )",
+			"light-dark( color-mix(in srgb, var(--base) 42%, var(--surface0)), color-mix(in srgb, var(--text) 91%, var(--surface2)) )",
 		"--mc-press":
-			"light-dark( color-mix(in srgb, var(--surface1) 68%, var(--surface2)), color-mix(in srgb, var(--text) 36%, var(--surface2)) )",
+			"light-dark( color-mix(in srgb, var(--surface1) 45%, var(--base)), color-mix(in srgb, var(--text) 82%, var(--surface2)) )",
 		"--mc-ink":
-			"light-dark( color-mix(in srgb, var(--ink) 88%, var(--text)), color-mix(in srgb, var(--crust) 88%, var(--mantle)) )",
+			"light-dark( color-mix(in srgb, #000 20%, var(--ink)), color-mix(in srgb, #000 22%, var(--crust)) )",
 		"--mc-grain":
 			"repeating-linear-gradient( 0deg, transparent 0 3px, color-mix(in srgb, var(--text) 8%, transparent) 3px 4px )",
 		"--mc-dirt": "#1e150f",
@@ -288,7 +288,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--button-surface": "var(--mc-gui)",
 		"--button-image": "var(--mc-grain)",
 		"--plain-image": "var(--mc-grain)",
-		"--panel-image": "var(--mc-grain)",
+		"--panel-image": "none",
 		"--accent-image": "var(--mc-grain)",
 		"--button-ink": "var(--mc-ink)",
 		"--hover-edge": "var(--mc-deep)",
@@ -327,8 +327,10 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--button-hover-shadow":
 			"inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent), 0 1px 2px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.45)), 0 8px 24px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.35))",
 		"--mat-bar": "color-mix(in srgb, var(--accent-surface) 3%, var(--base))",
-		"--mat-track": "color-mix(in srgb, var(--accent-surface) 8%, var(--base))",
-		"--mat-state": "color-mix(in srgb, var(--accent-surface) 14%, var(--base))",
+		"--mat-track":
+			"light-dark( color-mix(in srgb, var(--accent-surface) 8%, var(--base)), color-mix(in srgb, var(--accent-surface) 3%, var(--base)) )",
+		"--mat-state":
+			"light-dark( color-mix(in srgb, var(--accent-surface) 10%, var(--base)), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
 		"--mat-line": "color-mix(in srgb, var(--ink) 12%, transparent)",
 		"--scrollbar-size": "12px",
 		"--scrollbar-radius": "999px",
@@ -340,9 +342,19 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--panel-surface":
 			"color-mix(in srgb, var(--accent-surface) 4%, var(--base))",
 		"--plain-surface":
-			"light-dark( color-mix(in srgb, var(--accent-surface) 5%, var(--base)), color-mix(in srgb, var(--accent-surface) 6%, var(--base)) )",
+			"light-dark( color-mix(in srgb, var(--accent-surface) 5%, var(--base)), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
 		"--well-surface":
-			"color-mix(in srgb, var(--accent-surface) 6%, var(--base))",
+			"light-dark( color-mix(in srgb, var(--accent-surface) 6%, var(--base)), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
+		"--mat-pole": "light-dark(#000, #fff)",
+		"--mat-ink-lift": "color-mix(in srgb, var(--text) 80%, var(--mat-pole))",
+		"--subtext1":
+			"color-mix(in srgb, var(--subtext1-base) 50%, var(--mat-ink-lift))",
+		"--subtext0":
+			"color-mix(in srgb, var(--subtext0-base) 50%, var(--mat-ink-lift))",
+		"--overlay2":
+			"color-mix(in srgb, var(--overlay2-base) 50%, var(--mat-ink-lift))",
+		"--overlay1":
+			"color-mix(in srgb, var(--overlay1-base) 50%, var(--mat-ink-lift))",
 		"--button-surface": "var(--plain-surface)",
 		"--shadow-well": "none",
 		"--edge": "var(--mat-line)",
@@ -353,10 +365,11 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--button-edge": "1px solid transparent",
 		"--hover-edge":
 			"color-mix(in srgb, var(--accent-surface) 45%, transparent)",
-		"--hover-fill": "color-mix(in srgb, var(--accent-surface) 8%, var(--base))",
+		"--hover-fill":
+			"light-dark( color-mix(in srgb, var(--accent-surface) 5%, var(--base)), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
 		"--press-fill": "var(--mat-state)",
 		"--card-hover-fill":
-			"light-dark( color-mix(in srgb, var(--accent-surface) 7%, var(--base)), color-mix(in srgb, var(--accent-surface) 8%, var(--base)) )",
+			"light-dark( color-mix(in srgb, var(--accent-surface) 7%, var(--base)), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
 		"--accent-hover-fill":
 			"color-mix(in srgb, var(--ink) 8%, var(--accent-surface))",
 		"--accent-press-fill":
@@ -447,8 +460,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--button-image":
 			"linear-gradient(180deg, var(--fut-strip), transparent), var(--fut-ticks)",
 		"--accent-image":
-			"repeating-linear-gradient( 90deg, transparent 0 4px, color-mix(in srgb, var(--on-accent) 45%, transparent) 4px 5px, transparent 5px 10px )",
-		"--page-image": "var(--fut-mesh)",
+			"repeating-linear-gradient( 90deg, transparent 0 4px, color-mix(in srgb, var(--on-accent) 25%, transparent) 4px 5px, transparent 5px 10px )",
 		"--edge": "color-mix(in srgb, var(--ink) 58%, var(--accent-surface))",
 		"--control-edge": "var(--fut-frame)",
 		"--panel-edge": "var(--bw) solid var(--fut-frame)",
@@ -473,9 +485,9 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--button-hover-shadow":
 			"2px 2px 0 color-mix(in srgb, var(--accent-surface) 38%, transparent)",
 		"--accent-hover-fill":
-			"color-mix(in srgb, var(--ink) 12%, var(--accent-surface))",
+			"color-mix(in srgb, light-dark(#000, #fff) 12%, var(--accent-surface))",
 		"--accent-press-fill":
-			"color-mix(in srgb, var(--ink) 20%, var(--accent-surface))",
+			"color-mix(in srgb, light-dark(#000, #fff) 20%, var(--accent-surface))",
 		"--button-press-shadow":
 			"inset 0 0 0 1px color-mix(in srgb, var(--ink) 32%, transparent), inset 2px 2px 0 color-mix(in srgb, var(--accent-surface) 25%, transparent)",
 		"--scrollbar-size": "10px",

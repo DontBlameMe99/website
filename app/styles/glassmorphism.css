@@ -14,16 +14,7 @@
 	z-index: -1;
 	background-image: var(--page-image);
 	pointer-events: none;
-	opacity: 0.4;
-}
-
-/* A card that scopes its own scheme previews that palette on its own page. */
-[data-style="glassmorphism"]
-.nb-panel[data-scheme]:not([data-style]:not([data-style="glassmorphism"])):not(
-	[data-style="glassmorphism"] [data-style]:not([data-style="glassmorphism"]) *
-),
-.nb-panel[data-scheme][data-style="glassmorphism"] {
-	background-image: var(--page-image);
+	opacity: 0.25;
 }
 
 [data-style="glassmorphism"]

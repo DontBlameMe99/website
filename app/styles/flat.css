@@ -309,7 +309,7 @@
 }
 
 :where(html[data-style="flat"], [data-style="flat"])
-	.nb-panel:not(
+	.nb-panel:not([data-style]):not(
 		:is(
 			body [data-style]:not([data-style="flat"]),
 			body [data-style]:not([data-style="flat"]) *
@@ -325,7 +325,7 @@
 
 :where(html[data-style="flat"], [data-style="flat"])
 	.prose-dbm
-	.nb-well:not(
+	.nb-well:not([data-style]):not(
 		:is(
 			body [data-style]:not([data-style="flat"]),
 			body [data-style]:not([data-style="flat"]) *

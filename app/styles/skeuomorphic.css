@@ -636,6 +636,7 @@ header.nb-chrome:not(
 	.nb-chip.nb-accent:not(
 		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
 	) {
+	background-image: var(--accent-image);
 	box-shadow:
 		inset 0 1px 0
 		light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.18)),

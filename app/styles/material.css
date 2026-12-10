@@ -590,7 +590,7 @@ html[data-style="material"] footer.nb-line-t .text-label {
 
 /* --- accents and focus --------------------------------------------------- */
 /* A tonal field costs the palette's own text more than a point of contrast, so
-   the hint takes the authored secondary text tone, as accent text below does. */
+   the hint leans to the polarity pole, the way accent text below does. */
 [data-style="material"]
 .nb-input:not(
 	[data-style="material"] [data-style]:not([data-style="material"]) *
@@ -600,30 +600,30 @@ html[data-style="material"] footer.nb-line-t .text-label {
 	:is(input, textarea):not(
 		[data-style="material"] [data-style]:not([data-style="material"]) *
 	)::placeholder {
-	color: var(--subtext1);
+	color: var(--mat-pole);
 }
 
-/* Accent text sits on a tinted surface. Mixing toward the palette text tone
-   only adds contrast, and follows the accent the visitor actually picked. */
+/* Accent text sits on a tinted surface. Mixing toward the polarity pole can
+   only add contrast, and follows the accent the visitor actually picked. */
 [data-style="material"]
 .text-accent:not(
 	[data-style="material"] [data-style]:not([data-style="material"]) *
 ) {
-	color: color-mix(in srgb, var(--accent-surface) 30%, var(--text));
+	color: color-mix(in srgb, var(--accent-surface) 30%, light-dark(#000, #fff));
 }
 
 [data-style="material"]
 	.text-red:not(
 		[data-style="material"] [data-style]:not([data-style="material"]) *
 	) {
-	color: color-mix(in srgb, var(--red) 75%, var(--text));
+	color: color-mix(in srgb, var(--red) 75%, light-dark(#000, #fff));
 }
 
 [data-style="material"]
 	.text-green:not(
 		[data-style="material"] [data-style]:not([data-style="material"]) *
 	) {
-	color: color-mix(in srgb, var(--green) 75%, var(--text));
+	color: color-mix(in srgb, var(--green) 75%, light-dark(#000, #fff));
 }
 
 [data-style="material"]
@@ -638,7 +638,7 @@ html[data-style="material"] footer.nb-line-t .text-label {
 	> li:not(
 		[data-style="material"] [data-style]:not([data-style="material"]) *
 	)::marker {
-	color: color-mix(in srgb, var(--accent-surface) 30%, var(--text));
+	color: color-mix(in srgb, var(--accent-surface) 30%, light-dark(#000, #fff));
 }
 
 [data-style="material"]

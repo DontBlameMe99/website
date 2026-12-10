@@ -80,6 +80,13 @@
 	background-repeat: repeat;
 }
 
+[data-style="futuristic"]
+	.nb-chip.nb-accent:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
+	background-image: none;
+}
+
 /* --- top rail ------------------------------------------------------------ */
 /* The header is the instrument's top rail: dither, a calibrated edge, and a
    row of major and minor ticks. */

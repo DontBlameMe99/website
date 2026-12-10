@@ -61,14 +61,89 @@ const toggleScript = `
 					if (!link.sheet) link.addEventListener("load", syncChrome, { once: true });
 				});
 		};
+		// The material pill and glass marker are React-rendered in the header.
+		// Static pages create and position them here instead; without the pill
+		// the active link's on-accent text sits on the page surface.
+		var nav = document.querySelector('nav[aria-label="Primary"]');
+		var pill = null;
+		var marker = null;
+		var syncMarkers = function () {
+			if (!nav) return;
+			var style = root.dataset.style;
+			var active = nav.querySelector('a[aria-current="page"]');
+			if (style === "material") {
+				if (!pill) {
+					pill = document.createElement("span");
+					pill.className = "nav-pill";
+					pill.setAttribute("aria-hidden", "true");
+					nav.insertBefore(pill, nav.firstChild);
+				}
+				if (active) {
+					var nb = nav.getBoundingClientRect();
+					var lb = active.getBoundingClientRect();
+					pill.style.transform = "translateX(" + (lb.left - nb.left) + "px)";
+					pill.style.width = lb.width + "px";
+					pill.style.opacity = "1";
+				} else {
+					pill.style.opacity = "0";
+				}
+			} else if (pill) {
+				pill.remove();
+				pill = null;
+			}
+			if (style === "glassmorphism") {
+				if (!marker) {
+					marker = document.createElement("span");
+					marker.className = "glass-marker";
+					marker.setAttribute("aria-hidden", "true");
+					nav.insertBefore(marker, nav.firstChild);
+				}
+				if (active) {
+					var nb2 = nav.getBoundingClientRect();
+					var lb2 = active.getBoundingClientRect();
+					nav.style.setProperty("--marker-left", lb2.left - nb2.left + "px");
+					nav.style.setProperty("--marker-top", lb2.top - nb2.top + "px");
+					nav.style.setProperty("--marker-width", lb2.width + "px");
+					nav.style.setProperty("--marker-height", lb2.height + "px");
+					nav.style.setProperty("--marker-opacity", "1");
+				} else {
+					nav.style.setProperty("--marker-opacity", "0");
+				}
+			} else {
+				if (marker) {
+					marker.remove();
+					marker = null;
+				}
+				["--marker-left", "--marker-top", "--marker-width", "--marker-height", "--marker-opacity"].forEach(
+					function (name) {
+						nav.style.removeProperty(name);
+					},
+				);
+			}
+		};
 		var applyBoot = function () {
 			window.__dbmBoot();
 			paintLabel();
 			syncChrome();
+			syncMarkers();
 		};
 		paintLabel();
 		syncChrome();
-		window.addEventListener("load", syncChrome);
+		syncMarkers();
+		window.addEventListener("load", function () {
+			syncChrome();
+			syncMarkers();
+		});
+		if (nav && typeof ResizeObserver !== "undefined") {
+			var observer = new ResizeObserver(syncMarkers);
+			observer.observe(nav);
+			if (nav.parentElement) observer.observe(nav.parentElement);
+			var current = nav.querySelector('a[aria-current="page"]');
+			if (current) observer.observe(current);
+		}
+		if (document.fonts && document.fonts.ready) {
+			void document.fonts.ready.then(syncMarkers);
+		}
 		btn.addEventListener("click", function () {
 			var next = root.classList.contains("dark") ? "light" : "dark";
 			// Keep the choice in memory first: if persistence throws, boot must

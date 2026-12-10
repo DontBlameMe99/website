@@ -348,8 +348,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"color-mix(in srgb, var(--accent-surface) 4%, var(--base))",
 		"--plain-surface":
 			"light-dark( color-mix(in srgb, var(--accent-surface) 5%, var(--base)), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
-		"--well-surface":
-			"light-dark( color-mix(in srgb, var(--accent-surface) 6%, var(--base)), var(--crust) )",
+		"--well-surface": "light-dark( var(--base), var(--crust) )",
 		"--mat-pole": "light-dark(#000, #fff)",
 		"--mat-ink-lift": "color-mix(in srgb, var(--text) 80%, var(--mat-pole))",
 		"--subtext1":

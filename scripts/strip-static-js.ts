@@ -3,10 +3,11 @@
  * contact, disclosure, and the 404 page are fully prerendered HTML whose only
  * interactive control is the header theme toggle. Serving them the React
  * entry means downloading ~138kB gzipped of framework code to hydrate a
- * static page. This script removes the modulepreload links and every inline
- * React Router script from those five HTML files, keeps the font preload and
- * theme boot scripts, and appends a small vanilla toggle that flips the
- * stored mode and re-runs window.__dbmBoot from the boot script.
+ * static page. This script removes the modulepreload links and every script
+ * from those five HTML files, reinserts the font preload and theme boot
+ * scripts from app/lib/themes.ts right after the core stylesheet link, and
+ * appends a small vanilla toggle that flips the stored mode and re-runs
+ * window.__dbmBoot from the boot script.
  *
  * Client-side navigation from a React page to one of these routes still
  * loads the route module through React Router as before. The dev server is
@@ -14,7 +15,11 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { STORAGE_KEYS } from "../app/lib/themes";
+import {
+	fontPreloadScript,
+	STORAGE_KEYS,
+	themeBootScript,
+} from "../app/lib/themes";
 
 const PAGES = [
 	"index.html",
@@ -23,6 +28,8 @@ const PAGES = [
 	"disclosure/index.html",
 	"404/index.html",
 ];
+
+const keepers = `<script>${fontPreloadScript}</script><script>${themeBootScript}</script>`;
 
 const toggleScript = `
 <script>
@@ -57,16 +64,17 @@ for (const page of PAGES) {
 	const path = resolve(process.cwd(), "build/client", page);
 	let html = readFileSync(path, "utf8");
 	const before = html.length;
-	html = html.replace(/<link[^>]*rel="modulepreload"[^>]*>\n?/gi, "");
+	html = html.replace(/<link\b[^>]*\brel="modulepreload"[^>]*\/?>/gi, "");
+	// codeql[js/incomplete-multi-character-sanitization] Input is React Router's own prerender output from this repo's source, with no user-controlled content.
+	html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, "");
 	html = html.replace(
-		/<script[^>]*>([\s\S]*?)<\/script>/gi,
-		(match, body: string) =>
-			body.includes(JSON.stringify(STORAGE_KEYS.style)) ? match : "",
+		/(<link\b[^>]*rel="stylesheet"[^>]*\/?>)/i,
+		(match) => `${match}${keepers}`,
 	);
 	if (!html.includes("</body>")) {
 		throw new Error(`strip-static-js: no </body> in ${page}`);
 	}
-	html = html.replace("</body>", `${toggleScript}</body>`);
+	html = html.replace("</body>", () => `${toggleScript}</body>`);
 	writeFileSync(path, html);
 	console.log(`strip-static-js: ${page} ${before} -> ${html.length} bytes`);
 }

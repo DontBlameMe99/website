@@ -42,6 +42,9 @@ export function setTextHidden(hidden: boolean): boolean {
 			"-webkit-text-fill-color:transparent !important;",
 			"text-shadow:none !important;",
 			"}",
+			// Color-font glyphs ignore text fill. Visibility hides pseudo
+			// text (bullets, markers) regardless of font, keeping boxes.
+			"*::before,*::after,*::marker{visibility:hidden !important}",
 			"svg text{fill:transparent !important}",
 			"input::placeholder,textarea::placeholder,::marker{color:transparent !important}",
 		].join("");

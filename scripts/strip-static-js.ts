@@ -57,9 +57,9 @@ for (const page of PAGES) {
 	const path = resolve(process.cwd(), "build/client", page);
 	let html = readFileSync(path, "utf8");
 	const before = html.length;
-	html = html.replace(/<link[^>]*rel="modulepreload"[^>]*>\n?/g, "");
+	html = html.replace(/<link[^>]*rel="modulepreload"[^>]*>\n?/gi, "");
 	html = html.replace(
-		/<script[^>]*>([\s\S]*?)<\/script>/g,
+		/<script[^>]*>([\s\S]*?)<\/script>/gi,
 		(match, body: string) =>
 			body.includes(JSON.stringify(STORAGE_KEYS.style)) ? match : "",
 	);

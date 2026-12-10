@@ -7,7 +7,7 @@ import { CustomStyleCard } from "./custom_style_card";
 import { accentScope } from "./preview_scope";
 import { StylePreview } from "./style_preview";
 import { wipeFrom } from "~/lib/wipe_lazy";
-import { ensureStyleCss } from "~/lib/style_css";
+import { ensureStyleCss, styleCssReady } from "~/lib/style_css";
 
 function StyleOption({ option }: { option: Style }) {
 	const { style, scheme, accent, setStyle } = useTheme();
@@ -19,7 +19,10 @@ function StyleOption({ option }: { option: Style }) {
 			onIntent={() => void ensureStyleCss(option.id)}
 			onClick={(event) => {
 				if (active) return;
-				wipeFrom(event.currentTarget, () => setStyle(option.id));
+				const go = () =>
+					wipeFrom(event.currentTarget, () => setStyle(option.id));
+				if (styleCssReady(option.id)) go();
+				else void ensureStyleCss(option.id).then(go);
 			}}
 			preview={
 				<StylePreview

@@ -34,6 +34,52 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 	const [state, setState] = useState<ThemeState>(defaultState);
 	const latest = useRef(state);
 	const active = useRef(true);
+	const persistOwed = useRef(false);
+
+	/**
+	 * The one gate every theme change passes: paint only once the style and
+	 * scheme sheets are in. A click owes a storage write; an adoption from
+	 * storage or the OS clears or keeps that debt instead of erasing a
+	 * pending selection, and the newest completion applies the newest state.
+	 * A failed click reverts to the state it started from and stores nothing.
+	 */
+	const applyWhenReady = useCallback(
+		(
+			next: ThemeState,
+			opts: { owed: "set" | "clear" | "keep"; revertTo?: ThemeState },
+		) => {
+			latest.current = next;
+			if (opts.owed === "set") persistOwed.current = true;
+			if (opts.owed === "clear") persistOwed.current = false;
+			const applyLatest = () => {
+				const current = latest.current;
+				applyTheme(current);
+				if (persistOwed.current) {
+					writeState(current);
+					persistOwed.current = false;
+				}
+				setState(current);
+			};
+			if (themeCssReady(next)) {
+				applyLatest();
+				return;
+			}
+			void ensureThemeCss(next).then((ok) => {
+				if (!ok) {
+					if (opts.revertTo) {
+						if (latest.current === next) latest.current = opts.revertTo;
+					} else {
+						applyLatest();
+					}
+					return;
+				}
+				// Superseded completions stay quiet: the newer change's own
+				// completion applies the newest state and persists if owed.
+				if (latest.current === next) applyLatest();
+			});
+		},
+		[],
+	);
 
 	useEffect(() => {
 		// The boot script has already painted the saved theme, so adopting it here
@@ -48,11 +94,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 			// The boot script already inserted the saved style's sheet.
 			void ensureThemeCss(next);
 		} else {
-			void ensureThemeCss(next).then(() => {
-				if (latest.current === next) applyTheme(next);
-			});
+			applyWhenReady(next, { owed: "clear" });
 		}
-	}, []);
+	}, [applyWhenReady]);
 
 	useEffect(() => {
 		// Two things change the theme from outside a click: the OS flipping its
@@ -60,13 +104,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		// nothing back, so a pinned brightness stays pinned.
 		const adoptStored = () => {
 			const next = storedState();
-			latest.current = next;
-			void ensureThemeCss(next).then(() => {
-				// A newer change may have landed while the sheet loaded.
-				if (latest.current !== next) return;
-				applyTheme(next);
-				setState(next);
-			});
+			applyWhenReady(next, { owed: "clear" });
 		};
 		const onStorage = (event: StorageEvent) => {
 			if (event.key && !THEME_KEYS.has(event.key)) return;
@@ -78,9 +116,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		const onPreference = (event: MediaQueryListEvent) => {
 			if (storedMode()) return;
 			const next = setMode(latest.current, event.matches ? "light" : "dark");
-			latest.current = next;
-			applyTheme(next);
-			setState(next);
+			applyWhenReady(next, { owed: "keep" });
 		};
 		const preference = window.matchMedia("(prefers-color-scheme: light)");
 		preference.addEventListener("change", onPreference);
@@ -89,7 +125,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 			preference.removeEventListener("change", onPreference);
 			window.removeEventListener("storage", onStorage);
 		};
-	}, []);
+	}, [applyWhenReady]);
 
 	useEffect(() => {
 		active.current = true;
@@ -106,34 +142,24 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 	 * The update reads the newest state, not this render's: the header calls it
 	 * from the view transition's async callback.
 	 */
-	const commit = useCallback((update: ThemeUpdate) => {
-		submit(
-			jobFor(
-				update,
-				() => latest.current,
-				(next) => {
-					// A rejected or unchanged update must not repaint or write storage.
-					if (next === latest.current) return;
-					latest.current = next;
-					const apply = () => {
-						applyTheme(next);
-						writeState(next);
-						setState(next);
-					};
-					// A style whose sheet is still loading waits for it, so the
-					// flip never paints without its rules. Loaded styles stay
-					// synchronous inside the view transition.
-					if (themeCssReady(next)) apply();
-					else
-						void ensureThemeCss(next).then(() => {
-							// A newer click may have landed while the sheet loaded.
-							if (latest.current === next) apply();
-						});
-				},
-			),
-			() => active.current,
-		);
-	}, []);
+	const commit = useCallback(
+		(update: ThemeUpdate) => {
+			submit(
+				jobFor(
+					update,
+					() => latest.current,
+					(next) => {
+						// A rejected or unchanged update must not repaint or write storage.
+						if (next === latest.current) return;
+						const previous = latest.current;
+						applyWhenReady(next, { owed: "set", revertTo: previous });
+					},
+				),
+				() => active.current,
+			);
+		},
+		[applyWhenReady],
+	);
 
 	const value = useMemo<ThemeContextValue>(() => {
 		const { prefs, custom } = state;

@@ -413,7 +413,7 @@ export const themeBootScript = `
 		   insert before the core sheet, the rest append to the head. */
 		var schemeUrls = ${JSON.stringify(SCHEME_CSS_URLS)};
 		var coreSheet = document.querySelector('link[rel="stylesheet"]');
-		var loadSchemeSheet = function (id) {
+		var loadSchemeSheet = function (id, block) {
 			var href = schemeUrls[id];
 			if (!href) return;
 			if (document.querySelector('link[data-scheme-css="' + id + '"]')) return;
@@ -421,6 +421,7 @@ export const themeBootScript = `
 			link.rel = 'stylesheet';
 			link.href = href;
 			link.dataset.schemeCss = id;
+			if (block) link.setAttribute('blocking', 'render');
 			if (coreSheet && coreSheet.parentNode) {
 				coreSheet.parentNode.insertBefore(link, coreSheet);
 			} else {
@@ -429,7 +430,7 @@ export const themeBootScript = `
 		};
 		var styleUrls = ${JSON.stringify(STYLE_CSS_URLS)};
 		var beforeShared = ${JSON.stringify(STYLES_BEFORE_SHARED)};
-		var loadStyleSheet = function (id) {
+		var loadStyleSheet = function (id, block) {
 			var href = styleUrls[id];
 			if (!href) return;
 			if (document.querySelector('link[data-style-css="' + id + '"]')) return;
@@ -437,6 +438,7 @@ export const themeBootScript = `
 			link.rel = 'stylesheet';
 			link.href = href;
 			link.dataset.styleCss = id;
+			if (block) link.setAttribute('blocking', 'render');
 			if (beforeShared.indexOf(id) !== -1 && coreSheet && coreSheet.parentNode) {
 				coreSheet.parentNode.insertBefore(link, coreSheet);
 			} else {
@@ -449,8 +451,8 @@ export const themeBootScript = `
 			var allStyles = ${JSON.stringify(LAZY_STYLES)};
 			for (var i = 0; i < allStyles.length; i++) loadStyleSheet(allStyles[i]);
 		} else {
-			loadSchemeSheet(scheme);
-			loadStyleSheet(style);
+			loadSchemeSheet(scheme, true);
+			loadStyleSheet(style, true);
 		}
 		};
 		window.__dbmBoot = boot;

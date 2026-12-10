@@ -17,6 +17,7 @@ export function preloadWipe() {
 export function wipeFrom(element: HTMLElement, apply: () => void) {
 	void load().then(
 		(module) => module.wipeFrom(element, apply),
-		() => undefined,
+		// A failed chunk load must not swallow the click: apply without the wipe.
+		() => apply(),
 	);
 }

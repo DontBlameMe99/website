@@ -19,7 +19,7 @@ import {
  * sheet for the page's life.
  */
 const loaded = new Set<string>();
-const pending = new Map<string, Promise<void>>();
+const pending = new Map<string, Promise<boolean>>();
 
 const styleHref = (style: StyleChoice): string | undefined =>
 	style === "custom" ? undefined : STYLE_CSS_URLS[style];
@@ -73,8 +73,8 @@ const ensureSheet = (
 	href: string | undefined,
 	selector: string,
 	insert: () => HTMLLinkElement,
-): Promise<void> => {
-	if (!href || loaded.has(key)) return Promise.resolve();
+): Promise<boolean> => {
+	if (!href || loaded.has(key)) return Promise.resolve(true);
 	const running = pending.get(key);
 	if (running) return running;
 	const existing = document.querySelector<HTMLLinkElement>(selector);
@@ -88,12 +88,12 @@ const ensureSheet = (
 		link.remove();
 		link = insert();
 	}
-	const done = new Promise<void>((resolve) => {
+	const done = new Promise<boolean>((resolve) => {
 		const finish = (ok: boolean) => {
 			pending.delete(key);
 			if (ok) loaded.add(key);
 			else link.remove();
-			resolve();
+			resolve(ok);
 		};
 		if (link.sheet) {
 			finish(true);
@@ -117,7 +117,7 @@ export function schemeCssReady(scheme: SchemeChoice): boolean {
 }
 
 /** Resolves once the style's sheet is in, or when there is nothing to load. */
-export function ensureStyleCss(style: StyleChoice): Promise<void> {
+export function ensureStyleCss(style: StyleChoice): Promise<boolean> {
 	return ensureSheet(
 		`style:${style}`,
 		styleHref(style),
@@ -127,7 +127,7 @@ export function ensureStyleCss(style: StyleChoice): Promise<void> {
 }
 
 /** Resolves once the scheme's sheet is in, or when there is nothing to load. */
-export function ensureSchemeCss(scheme: SchemeChoice): Promise<void> {
+export function ensureSchemeCss(scheme: SchemeChoice): Promise<boolean> {
 	return ensureSheet(
 		`scheme:${scheme}`,
 		schemeHref(scheme),
@@ -149,25 +149,25 @@ export function themeCssReady(state: ThemeState): boolean {
 }
 
 /** Resolves once the style and scheme sheets for the state are in. */
-export function ensureThemeCss(state: ThemeState): Promise<void> {
+export function ensureThemeCss(state: ThemeState): Promise<boolean> {
 	return Promise.all([
 		ensureStyleCss(state.prefs.style),
 		ensureSchemeCss(schemeOf(state)),
-	]).then(() => undefined);
+	]).then((results) => results.every(Boolean));
 }
 
 /** Every lazy style sheet, for the theme page previews. Insertion keeps order. */
-export function ensureAllStyleCss(): Promise<void> {
+export function ensureAllStyleCss(): Promise<boolean> {
 	return Promise.all(LAZY_STYLES.map((style) => ensureStyleCss(style))).then(
-		() => undefined,
+		(results) => results.every(Boolean),
 	);
 }
 
 /** Every lazy scheme sheet, for the theme page palette previews. */
-export function ensureAllSchemeCss(): Promise<void> {
+export function ensureAllSchemeCss(): Promise<boolean> {
 	return Promise.all(
 		(Object.keys(SCHEME_CSS_URLS) as SchemeChoice[]).map((scheme) =>
 			ensureSchemeCss(scheme),
 		),
-	).then(() => undefined);
+	).then((results) => results.every(Boolean));
 }

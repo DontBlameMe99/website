@@ -4,6 +4,7 @@ import { useTheme } from "~/lib/theme_context";
 import type { ColorScheme, Mode, SchemeChoice } from "~/lib/themes";
 import { ChoiceCard } from "./choice_card";
 import { CustomPaletteCard } from "./custom_palette_card";
+import { ensureSchemeCss } from "~/lib/style_css";
 import { accentScope, tokenStyle } from "./preview_scope";
 import { pickPalette } from "./wipe";
 
@@ -25,9 +26,14 @@ function PaletteOption({
 				...tokenStyle(style === "custom" ? custom.style : null),
 				...scope.style,
 			}}
+			onIntent={() => void ensureSchemeCss(option.id)}
 			onClick={(event) =>
-				pickPalette(event, selected, option.mode !== mode, () =>
-					setScheme(option.id),
+				pickPalette(
+					event,
+					selected,
+					option.mode !== mode,
+					() => setScheme(option.id),
+					option.id,
 				)
 			}
 			dataScheme={option.id}

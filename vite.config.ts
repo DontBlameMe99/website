@@ -73,6 +73,21 @@ const styleCss = (): Plugin => ({
 		}
 	},
 	configureServer(server) {
+		// Lazy sheets are served by the middleware below, outside Vite's CSS
+		// pipeline, so no HMR update reaches them. Reload the page instead
+		// when a lazy sheet or its token source changes.
+		server.watcher.on("change", (file) => {
+			const normalized = file.split("\\").join("/");
+			const lazySheet =
+				/\/app\/styles\/(futuristic|flat|glassmorphism|xp|skeuomorphic|material|msdos|minecraft)\.css$/.test(
+					normalized,
+				);
+			const lazyTokens =
+				/\/app\/lib\/theme_catalog\/(style_tokens|schemes_dark|schemes_light|token_blocks|palette)\.ts$/.test(
+					normalized,
+				);
+			if (lazySheet || lazyTokens) server.ws.send({ type: "full-reload" });
+		});
 		server.middlewares.use((req, res, next) => {
 			const path = req.url?.split("?")[0];
 			const styleHit = Object.entries(styleCssUrls).find(

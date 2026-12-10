@@ -1,3 +1,5 @@
+import { ensureSchemeCss, schemeCssReady } from "~/lib/style_css";
+import type { SchemeChoice } from "~/lib/themes";
 import { wipeFrom } from "~/lib/wipe_lazy";
 
 /**
@@ -9,11 +11,14 @@ export function pickPalette(
 	selected: boolean,
 	otherBrightness: boolean,
 	apply: () => void,
+	scheme?: SchemeChoice,
 ) {
 	if (selected) return;
 	if (otherBrightness) {
 		apply();
 		return;
 	}
-	wipeFrom(event.currentTarget, apply);
+	const go = () => wipeFrom(event.currentTarget, apply);
+	if (!scheme || schemeCssReady(scheme)) go();
+	else void ensureSchemeCss(scheme).then(go);
 }

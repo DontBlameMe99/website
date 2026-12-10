@@ -36,8 +36,14 @@ export function Switch({
 					style={state ? { background: accent } : undefined}
 				>
 					<span
-						className="absolute left-0.5 top-0.5 size-4 nb-line nb-fill transition-transform duration-200 ease-out"
-						style={{ transform: state ? "translateX(24px)" : "translateX(0)" }}
+						className="absolute right-0.5 top-0.5 size-4 nb-line nb-fill transition-transform duration-200 ease-out"
+						style={{
+							// Anchored to the right inset. Off travels to the left
+							// inset: track inner width minus knob and both insets.
+							transform: state
+								? "translateX(0)"
+								: "translateX(calc(-1.5rem + 2 * var(--bw)))",
+						}}
 					/>
 				</button>
 			</div>

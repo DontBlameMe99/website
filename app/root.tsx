@@ -22,11 +22,8 @@ import { SiteFooter } from "~/components/layout/site_footer";
 import { SiteHeader } from "~/components/layout/site_header";
 import { seo } from "~/lib/seo";
 import { SITE } from "~/lib/site";
-import {
-	fontPreloadScript,
-	ThemeProvider,
-	themeBootScript,
-} from "~/lib/theme_provider";
+import { ThemeProvider } from "~/lib/theme_provider_core";
+import { fontPreloadScript, themeBootScript } from "~/lib/themes";
 import { NotFound } from "~/routes/__404/not_found";
 
 export const meta = () => seo({ title: SITE.name });

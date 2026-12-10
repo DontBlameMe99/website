@@ -174,16 +174,11 @@
 		body [data-style]:not([data-style="flat"]) *
 	)
 ) {
-	border-radius: var(--radius);
-	border: 1px solid var(--ink);
 	background-color: transparent;
-	background-image: none;
-	box-shadow: none;
 	padding: 0.7rem 1rem;
 	font-size: 0.6875rem;
 	font-weight: 800;
 	letter-spacing: 0.14em;
-	line-height: 1.2;
 	text-transform: uppercase;
 }
 
@@ -194,9 +189,6 @@
 			body [data-style]:not([data-style="flat"]) *
 		)
 	) {
-	border-color: var(--ink);
-	background-color: var(--hover-fill);
-	box-shadow: none;
 	transform: none;
 }
 
@@ -207,8 +199,6 @@
 			body [data-style]:not([data-style="flat"]) *
 		)
 	) {
-	background-color: var(--press-fill);
-	box-shadow: none;
 	transform: none;
 }
 
@@ -291,35 +281,6 @@
 }
 
 :where(html[data-style="flat"], [data-style="flat"])
-	.nb-panel:not(
-		:is(
-			body [data-style]:not([data-style="flat"]),
-			body [data-style]:not([data-style="flat"]) *
-		)
-	),
-:where(html[data-style="flat"], [data-style="flat"])
-	.nb-well:not(
-		:is(
-			body [data-style]:not([data-style="flat"]),
-			body [data-style]:not([data-style="flat"]) *
-		)
-	) {
-	border-radius: var(--radius);
-	box-shadow: none;
-	backdrop-filter: none;
-}
-
-:where(html[data-style="flat"], [data-style="flat"])
-	.nb-panel:not(
-		:is(
-			body [data-style]:not([data-style="flat"]),
-			body [data-style]:not([data-style="flat"]) *
-		)
-	) {
-	background-image: none;
-}
-
-:where(html[data-style="flat"], [data-style="flat"])
 	.nb-panel:hover:not(
 		:is(
 			body [data-style]:not([data-style="flat"]),
@@ -394,29 +355,6 @@
 
 [data-style="flat"] .search-field.nb-input:hover {
 	border-bottom-color: var(--accent-surface);
-}
-
-[data-style="flat"] button[title="Newest first"],
-[data-style="flat"] button[title="Oldest first"] {
-	border: 0;
-	border-radius: 0;
-	display: inline-flex;
-	align-items: center;
-	gap: 0.4rem;
-	white-space: nowrap;
-	border-bottom: 1px solid var(--edge);
-	background: transparent;
-	padding: 0.25rem 0;
-	font-size: 0.6875rem;
-	font-weight: 700;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-}
-
-[data-style="flat"] button[title="Newest first"]:hover,
-[data-style="flat"] button[title="Oldest first"]:hover {
-	border-bottom-color: var(--accent-surface);
-	color: var(--accent-surface);
 }
 
 [data-style="flat"] main:has(.search-field) div.flex.flex-wrap.gap-2 {

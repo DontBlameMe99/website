@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { postSlugs } from "../../app/content/posts/slugs";
+import { postSlugs } from "../../app/content/posts";
 
 const ROUTE_FILES: Record<string, string[]> = {
 	"app/routes/home/index.tsx": ["/"],

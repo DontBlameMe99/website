@@ -3,7 +3,7 @@
  * provider loads this module when a custom set is first created; importing it
  * registers the seeded transitions so its public actions stay synchronous.
  */
-import type { ThemeState } from "~/lib/custom_theme";
+import type { ThemeState } from "~/lib/custom_theme_state";
 import type { SeedActions } from "~/lib/theme_seed_queue";
 import { seedPalette, seedStyle } from "~/lib/theme_seeds";
 import {
@@ -19,18 +19,6 @@ import {
 	type StyleId,
 	withScheme,
 } from "~/lib/themes";
-
-export {
-	resetCustom,
-	seedSource,
-	setAccent,
-	setBuiltinScheme,
-	setBuiltinStyle,
-	setMode,
-	setPaletteToken,
-	setStyleToken,
-	styleSource,
-} from "~/lib/theme_update_core";
 
 export const setStyle = (state: ThemeState, style: StyleChoice): ThemeState => {
 	if (style !== "custom") return setBuiltinStyle(state, style);

@@ -1,9 +1,8 @@
 import { ArrowLeft } from "lucide-react";
 import { type ReactElement, useMemo, useRef } from "react";
 import { Link } from "react-router";
-import type { PostSlug } from "~/content/posts/slugs";
+import type { PostSlug, Section } from "~/content/posts";
 import { useActiveHeading } from "~/hooks/use_active_heading";
-import type { Section } from "~/lib/post_types";
 import { getPost, neighbours } from "~/lib/posts";
 import { seo } from "~/lib/seo";
 import { NotFound } from "~/routes/__404/not_found";

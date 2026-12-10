@@ -3,7 +3,7 @@ import { CodeBlock } from "~/components/post/code_block";
 import { Callout } from "~/components/post/kit";
 import { PostHeading, PostImage, Prose } from "~/components/post/prose";
 import { NoteSyntaxSwitcher } from "~/content/experiences/replacing_obsidian_with_neovim_and_typst";
-import type { Section } from "~/lib/post_types";
+import type { Section } from "~/content/posts";
 
 export default function Post() {
 	return (

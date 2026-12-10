@@ -1,7 +1,7 @@
 import { PageHeader } from "~/components/layout/page_header";
-import { ThemeShare } from "~/components/theme/custom_editors";
+import { ThemeShare } from "~/components/theme/custom_editors/theme_share";
 import { seo } from "~/lib/seo";
-import { useTheme } from "~/lib/theme_provider";
+import { useTheme } from "~/lib/theme_context";
 import { DARK_SCHEMES, LIGHT_SCHEMES } from "~/lib/themes";
 import { AccentSection } from "./accent_section";
 import { PaletteGroup } from "./palette_section";

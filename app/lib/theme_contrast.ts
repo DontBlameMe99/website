@@ -5,21 +5,7 @@
  */
 import type { CustomPalette } from "~/lib/custom_theme_state";
 import { PALETTE_LABELS } from "~/lib/theme_labels";
-import { ACCENT_HUES, isHex, type PaletteToken } from "~/lib/themes";
-
-const toLinear = (channel: number) => {
-	const value = channel / 255;
-	return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-};
-
-export const luminance = (hex: string): number => {
-	const value = Number.parseInt(hex.slice(1), 16);
-	return (
-		0.2126 * toLinear((value >> 16) & 255) +
-		0.7152 * toLinear((value >> 8) & 255) +
-		0.0722 * toLinear(value & 255)
-	);
-};
+import { ACCENT_HUES, isHex, luminance, type PaletteToken } from "~/lib/themes";
 
 export const contrastRatio = (a: string, b: string): number => {
 	const first = luminance(a);

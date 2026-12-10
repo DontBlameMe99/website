@@ -1,6 +1,6 @@
 import { SectionLabel } from "~/components/layout/page_header";
-import { CustomPaletteEditor } from "~/components/theme/custom_editors";
-import { useTheme } from "~/lib/theme_provider";
+import { CustomPaletteEditor } from "~/components/theme/custom_editors/palette_editor";
+import { useTheme } from "~/lib/theme_context";
 import type { ColorScheme, Mode, SchemeChoice } from "~/lib/themes";
 import { ChoiceCard } from "./choice_card";
 import { CustomPaletteCard } from "./custom_palette_card";

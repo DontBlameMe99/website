@@ -478,7 +478,6 @@
 }
 
 [data-style="msdos"] .prose-dbm a {
-	color: var(--text);
 	text-decoration-style: dotted;
 	text-decoration-color: currentColor;
 	text-decoration-thickness: 1px;
@@ -513,10 +512,6 @@
 [data-style="msdos"] .prose-dbm figcaption::before {
 	content: "> " / "";
 	color: var(--accent-surface);
-}
-
-[data-style="msdos"] .prose-dbm blockquote {
-	border-left-width: var(--bw-heavy);
 }
 
 [data-style="msdos"] .prose-dbm code {

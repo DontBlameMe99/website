@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { postSlugs } from "../content/posts/slugs";
+import { postEntries, postSlugs } from "../content/posts";
 import { countBodyWords } from "../lib/word_count";
 
 const dir = join(import.meta.dir, "../content/posts");
@@ -10,27 +10,26 @@ const bodyFiles = readdirSync(dir).filter((file) => file.endsWith(".tsx"));
 
 const loaded = await Promise.all(
 	postSlugs.map(async (slug) => {
-		const meta = await import(`../content/posts/${slug}.meta`);
 		const body = await import(`../content/posts/${slug}.tsx`);
-		return { slug, meta, body };
+		return { slug, meta: postEntries[slug], body };
 	}),
 );
 
 describe("post registry", () => {
 	test("every post has usable metadata and sections", () => {
 		for (const { meta, body } of loaded) {
-			expect(meta.meta.title.length).toBeGreaterThan(0);
-			expect(meta.meta.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-			expect(Number.isNaN(Date.parse(meta.meta.date))).toBe(false);
-			expect(meta.meta.tags.length).toBeGreaterThan(0);
-			expect(meta.meta.minutes).toBeGreaterThanOrEqual(1);
+			expect(meta.title.length).toBeGreaterThan(0);
+			expect(meta.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+			expect(Number.isNaN(Date.parse(meta.date))).toBe(false);
+			expect(meta.tags.length).toBeGreaterThan(0);
+			expect(meta.minutes).toBeGreaterThanOrEqual(1);
 			expect(body.sections.length).toBeGreaterThan(0);
 		}
 	});
 
 	test("stored word counts match the article bodies", () => {
 		for (const { meta, body } of loaded) {
-			expect(meta.meta.words).toBe(countBodyWords(body.default));
+			expect(meta.words).toBe(countBodyWords(body.default));
 		}
 	});
 

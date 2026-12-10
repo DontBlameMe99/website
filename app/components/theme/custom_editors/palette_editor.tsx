@@ -1,21 +1,15 @@
 import { useState } from "react";
-import {
-	AAA,
-	type CustomPalette,
-	contrastFailures,
-	PALETTE_GROUPS,
-} from "~/lib/custom_theme";
-import { useTheme } from "~/lib/theme_provider";
+import type { CustomPalette } from "~/lib/custom_theme_state";
+import { AAA, contrastFailures } from "~/lib/theme_contrast";
+import { PALETTE_FIELDS } from "~/lib/theme_labels";
+import { useTheme } from "~/lib/theme_context";
 import {
 	DARK_SCHEMES,
 	LIGHT_SCHEMES,
 	type Mode,
 	type SchemeId,
 } from "~/lib/themes";
-import { groupFields } from "./field_groups";
-import { ColorField, CopyFromSource, GroupLabel } from "./fields";
-
-const PALETTE_FIELDS = groupFields(PALETTE_GROUPS);
+import { ColorField, CopyFromSource, EditorPanel, FieldGroups } from "./fields";
 
 /**
  * The audit's own pairs, reported while the visitor paints. A custom palette is
@@ -74,17 +68,11 @@ export function CustomPaletteEditor({ mode }: { mode: Mode }) {
 	if (!palette) return null;
 
 	return (
-		<section className="nb-panel p-6">
-			<div className="flex flex-wrap items-end justify-between gap-4">
-				<div>
-					<h2 className="text-lg font-extrabold tracking-[-0.02em] text-text">
-						Custom {mode} palette
-					</h2>
-					<p className="mt-1 max-w-[46ch] text-[13px] leading-relaxed text-subtext0">
-						Every color in the {mode} color scheme.
-					</p>
-				</div>
-
+		<EditorPanel
+			title={`Custom ${mode} palette`}
+			blurb={`Every color in the ${mode} color scheme.`}
+			blurbClass="max-w-[46ch]"
+			action={
 				<CopyFromSource
 					label="Start from"
 					value={from}
@@ -94,25 +82,21 @@ export function CustomPaletteEditor({ mode }: { mode: Mode }) {
 					confirm="Replace this palette with a copy?"
 					onCopy={(source) => copyPalette(mode, source)}
 				/>
-			</div>
-
-			{PALETTE_FIELDS.map((group) => (
-				<div key={group.name} className="mt-6">
-					<GroupLabel>{group.name}</GroupLabel>
-					<div className="mt-3 grid grid-cols-3 gap-x-3 gap-y-4 sm:grid-cols-6 lg:grid-cols-8">
-						{group.fields.map((field) => (
-							<ColorField
-								key={field.token}
-								label={field.label}
-								value={palette[field.token] ?? "#000000"}
-								onChange={(hex) => setPaletteToken(mode, field.token, hex)}
-							/>
-						))}
-					</div>
-				</div>
-			))}
-
+			}
+		>
+			<FieldGroups
+				groups={PALETTE_FIELDS}
+				gridClass="grid grid-cols-3 gap-x-3 gap-y-4 sm:grid-cols-6 lg:grid-cols-8"
+				renderField={(field) => (
+					<ColorField
+						key={field.token}
+						label={field.label}
+						value={palette[field.token] ?? "#000000"}
+						onChange={(hex) => setPaletteToken(mode, field.token, hex)}
+					/>
+				)}
+			/>
 			<ContrastNote palette={palette} />
-		</section>
+		</EditorPanel>
 	);
 }

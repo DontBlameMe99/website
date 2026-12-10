@@ -15,12 +15,9 @@ import { callInPage, FRAME_WAIT, runInPage } from "./inject";
 import { findUnattributed, UNATTRIBUTED_MIN_PIXELS } from "./ink";
 import type { Combo } from "./jobs";
 import { createSampler, MASK_A, MASK_B, type Measured } from "./sampler";
-import {
-	finishAnimations,
-	type Scan,
-	setTextHidden,
-	setTextMask,
-} from "./scan";
+import { finishAnimations } from "./animations";
+import type { Scan } from "./scan-types";
+import { setTextHidden, setTextMask } from "./text-mask";
 
 /** A run visible by less than half a CSS pixel paints nothing worth sampling. */
 const MIN_VISIBLE_OVERLAP = 0.5;

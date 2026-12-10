@@ -3,7 +3,11 @@
  * route; seeding a custom set happens in theme_update.ts, loaded on demand.
  * Returning the current state means a change was rejected.
  */
-import { EMPTY_CUSTOM, isCssValue, type ThemeState } from "~/lib/custom_theme";
+import {
+	EMPTY_CUSTOM,
+	isCssValue,
+	type ThemeState,
+} from "~/lib/custom_theme_state";
 import {
 	type Accent,
 	DEFAULT_PREFS,

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useTheme } from "~/lib/theme_provider";
+import { useTheme } from "~/lib/theme_context";
 import { cn } from "~/lib/utils";
 
 type Notice = { text: string; error?: boolean };
@@ -58,7 +58,6 @@ export function ThemeShare() {
 			<p className="mt-1 max-w-[56ch] text-[13px] leading-relaxed text-subtext0">
 				One JSON with style, accent and brightness.
 			</p>
-
 			<textarea
 				value={text}
 				onChange={(event) => {

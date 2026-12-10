@@ -1,11 +1,5 @@
 /** The defaults every page starts from before a scheme or style is picked. */
-import { SCHEME_TOKENS } from "./scheme_tokens";
 import type { TokenDeclarations } from "./types";
-
-/** Root defaults from Mocha; its block already carries the extra tokens. */
-export const ROOT_SCHEME_TOKENS: TokenDeclarations = {
-	...SCHEME_TOKENS.mocha,
-};
 
 /** Root shape defaults that a built-in style can override. */
 export const ROOT_STYLE_TOKENS: TokenDeclarations = {

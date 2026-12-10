@@ -2,7 +2,7 @@ import { appendFile } from "node:fs/promises";
 import { SITE } from "../../app/lib/site";
 import type { Finding } from "./audit";
 import { findingPairKey } from "./finding";
-import { formatRatio } from "./measure";
+import { formatRatio } from "./color";
 import type { Plan } from "./plan";
 
 /** stdout and the step summary stay readable; the JSON keeps everything. */

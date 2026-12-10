@@ -142,19 +142,34 @@ export const resolveAccent = (value: unknown): Accent => {
  */
 const INK_THRESHOLD = 0.192;
 
-/** Ink for a custom fill: dark or white, whichever the color can carry. */
-export const inkOn = (hex: string): string => {
-	const toLinear = (channel: number) => {
-		const c = channel / 255;
-		return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-	};
+const toLinear = (channel: number) => {
+	const c = channel / 255;
+	return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
+
+/** Relative luminance of a hex color, as the contrast ratio reads it. */
+export const luminance = (hex: string): number => {
 	const value = Number.parseInt(hex.slice(1), 16);
-	const luminance =
+	return (
 		0.2126 * toLinear((value >> 16) & 255) +
 		0.7152 * toLinear((value >> 8) & 255) +
-		0.0722 * toLinear(value & 255);
-	return luminance > INK_THRESHOLD ? "#11111b" : "#ffffff";
+		0.0722 * toLinear(value & 255)
+	);
 };
+
+/** Ink for a custom fill: dark or white, whichever the color can carry. */
+export const inkOn = (hex: string): string =>
+	luminance(hex) > INK_THRESHOLD ? "#11111b" : "#ffffff";
+
+/**
+ * The lightningcss dark/light pair for a brightness. The build lowers
+ * light-dark() to these two custom properties, and scheme blocks declare
+ * them, so only custom scopes write the pair themselves.
+ */
+export const brightnessVars = (mode: Mode): Record<string, string> => ({
+	"--lightningcss-light": mode === "light" ? "initial" : " ",
+	"--lightningcss-dark": mode === "dark" ? "initial" : " ",
+});
 
 /** A scheme belongs to one brightness, so it can never be picked for the other.
  * A custom palette belongs to a brightness too, but whether one was saved is a

@@ -4,7 +4,7 @@ import {
 	RecoveryChain,
 	RetentionBoard,
 } from "~/content/experiences/backups_you_only_want_them_once_you_need_them";
-import type { Section } from "~/lib/post_types";
+import type { Section } from "~/content/posts";
 
 export default function Post() {
 	return (

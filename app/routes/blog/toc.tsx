@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { Section } from "~/lib/post_types";
+import type { Section } from "~/content/posts";
 import { cn } from "~/lib/utils";
 
 /* One level of nesting, scaled so narrow screens keep room for the label. */

@@ -1,23 +1,9 @@
 import { motion, useReducedMotion } from "motion/react";
-import { Chip, Panel } from "~/components/post/kit";
+import { Chip, Panel, WindowDots } from "~/components/post/kit";
 import { cn } from "~/lib/utils";
 
 /* The figures avoid document state, so the post still prerenders. Aggressive
    motion steps aside for reduced-motion readers. */
-
-function WindowDots() {
-	return (
-		<span className="flex items-center gap-1">
-			{["--traffic-red", "--traffic-yellow", "--traffic-green"].map((token) => (
-				<span
-					key={token}
-					className="size-2 ring-1 ring-black/20"
-					style={{ background: `var(${token})` }}
-				/>
-			))}
-		</span>
-	);
-}
 
 /* --- one hour a day ------------------------------------------------------ */
 

@@ -1,5 +1,5 @@
 import { runAudit, VIEWPORT } from "./contrast/audit";
-import { buildRoot, serveStatic } from "./contrast/browser";
+import { buildRoot, serveStatic } from "./contrast/server";
 import { jobsForPlan } from "./contrast/jobs";
 import { resolveOptions, workerCount } from "./contrast/options";
 import { reportEnvelope, writeReport } from "./contrast/report-schema";

@@ -10,13 +10,11 @@ import { SCALE, VIEWPORT } from "./geometry";
 import { callInPage, FRAME_WAIT, runInPage } from "./inject";
 import type { Job } from "./jobs";
 import { prepareJob } from "./prepare";
-import {
-	finishAnimations,
-	restorePinned,
-	type Scan,
-	scanPage,
-	setHover,
-} from "./scan";
+import { finishAnimations } from "./animations";
+import { setHover } from "./hover";
+import { restorePinned } from "./pinning";
+import { scanPage } from "./scan-page";
+import type { Scan } from "./scan-types";
 import { auditState } from "./tile";
 
 /** Keeps the progress column readable however many jobs a shard owns. */

@@ -1,9 +1,0 @@
-import type { PostMeta } from "~/lib/post_types";
-
-export const meta = {
-	title: "Learning to use a split keyboard",
-	date: "2023-06-16",
-	tags: ["keyboard", "health"],
-	minutes: 6,
-	words: 1396,
-} satisfies PostMeta;

@@ -7,7 +7,7 @@ import {
 	type CustomStyle,
 	hex6,
 	isCssValue,
-} from "./custom_theme";
+} from "./custom_theme_state";
 import {
 	ROOT_STYLE_TOKENS,
 	SCHEME_TOKENS,

@@ -115,21 +115,27 @@ export const isEmptyCustom = (custom: CustomTheme): boolean =>
 export const resolveSelection = (
 	prefs: ThemePrefs,
 	custom: CustomTheme,
-): ThemePrefs => ({
-	...prefs,
-	darkScheme:
-		prefs.darkScheme === "custom" && !custom.dark
-			? DEFAULT_PREFS.darkScheme
-			: prefs.darkScheme,
-	lightScheme:
-		prefs.lightScheme === "custom" && !custom.light
-			? DEFAULT_PREFS.lightScheme
-			: prefs.lightScheme,
-	style:
-		prefs.style === "custom" && !custom.style
-			? DEFAULT_PREFS.style
-			: prefs.style,
-});
+): ThemePrefs => {
+	const fallback = <T extends string>(
+		value: T,
+		saved: unknown,
+		fallback: T,
+	): T => (value === "custom" && !saved ? fallback : value);
+	return {
+		...prefs,
+		darkScheme: fallback(
+			prefs.darkScheme,
+			custom.dark,
+			DEFAULT_PREFS.darkScheme,
+		),
+		lightScheme: fallback(
+			prefs.lightScheme,
+			custom.light,
+			DEFAULT_PREFS.lightScheme,
+		),
+		style: fallback(prefs.style, custom.style, DEFAULT_PREFS.style),
+	};
+};
 
 export const readCustomTheme = (): CustomTheme => {
 	try {

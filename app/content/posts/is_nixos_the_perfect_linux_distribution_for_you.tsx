@@ -6,7 +6,7 @@ import {
 	GenerationHero,
 	RiceSpiral,
 } from "~/content/experiences/is_nixos_the_perfect_linux_distribution_for_you";
-import type { Section } from "~/lib/post_types";
+import type { Section } from "~/content/posts";
 
 export default function Post() {
 	return (

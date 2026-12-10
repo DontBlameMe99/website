@@ -1,5 +1,5 @@
 import type { Config } from "@react-router/dev/config";
-import { postSlugs } from "./app/content/posts/slugs";
+import { postSlugs } from "./app/content/posts";
 import { PAGES } from "./app/lib/site";
 
 export default {

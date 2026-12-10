@@ -121,3 +121,18 @@ export function Sparkline({
 		</figure>
 	);
 }
+
+/** The traffic-light dots a window chrome figure opens with. */
+export function WindowDots() {
+	return (
+		<span className="flex items-center gap-1">
+			{["--traffic-red", "--traffic-yellow", "--traffic-green"].map((token) => (
+				<span
+					key={token}
+					className="size-2 ring-1 ring-black/20"
+					style={{ background: `var(${token})` }}
+				/>
+			))}
+		</span>
+	);
+}

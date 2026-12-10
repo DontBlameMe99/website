@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { measureInk, parseColor, requirements } from "../measure";
+import { parseColor, requirements } from "../color";
+import { measureInk } from "../ink";
 
 describe("parseColor", () => {
 	// A scaling or alpha regression here changes measured ratios silently and

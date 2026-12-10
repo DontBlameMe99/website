@@ -1,5 +1,11 @@
-import type { CustomTheme } from "~/lib/custom_theme";
-import { type Accent, type AccentHue, inkOn, type Mode } from "~/lib/themes";
+import type { CustomTheme } from "~/lib/custom_theme_state";
+import {
+	brightnessVars,
+	type Accent,
+	type AccentHue,
+	inkOn,
+	type Mode,
+} from "~/lib/themes";
 
 /** Attributes that paint a preview scope, by hue or by the two hex variables. */
 export type ChoiceScope = {
@@ -51,7 +57,6 @@ export function customPreview(
 		colorScheme: mode,
 		// The build lowers light-dark() to this pair, and a custom scope has no
 		// scheme block to declare it.
-		"--lightningcss-light": mode === "light" ? "initial" : " ",
-		"--lightningcss-dark": mode === "dark" ? "initial" : " ",
+		...brightnessVars(mode),
 	} as React.CSSProperties;
 }

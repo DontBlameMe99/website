@@ -1,11 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import {
-	contrastFailures,
-	readThemeFile,
 	resolveCustomTheme,
 	resolveSelection,
-	themeFile,
-} from "../lib/custom_theme";
+} from "../lib/custom_theme_state";
+import { contrastFailures } from "../lib/theme_contrast";
+import { readThemeFile, themeFile } from "../lib/theme_file";
 import { expandStyleRefs } from "../lib/theme_seeds";
 import { DEFAULT_PREFS, PALETTE_TOKENS } from "../lib/themes";
 

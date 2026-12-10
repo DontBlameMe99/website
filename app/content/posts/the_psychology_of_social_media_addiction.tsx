@@ -5,7 +5,7 @@ import {
 	RewardLoop,
 	SlotMachine,
 } from "~/content/experiences/the_psychology_of_social_media_addiction";
-import type { Section } from "~/lib/post_types";
+import type { Section } from "~/content/posts";
 
 export default function Post() {
 	return (

@@ -1,6 +1,9 @@
-import { postEntries } from "~/content/posts";
-import { type PostSlug, postSlugs } from "~/content/posts/slugs";
-import type { PostMeta } from "./post_types";
+import {
+	type PostMeta,
+	type PostSlug,
+	postEntries,
+	postSlugs,
+} from "~/content/posts";
 
 export type Post = PostMeta & {
 	slug: PostSlug;

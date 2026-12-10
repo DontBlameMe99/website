@@ -19,3 +19,6 @@ result
 
 # Python bytecode from the PR screenshot checker test
 __pycache__/
+
+# Generated contrast plan output
+/plan.json

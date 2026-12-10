@@ -7,16 +7,11 @@
  * the root defaults, and the list that assembles them into selectors.
  */
 export { ACCENT_TOKENS } from "./theme_catalog/accent_tokens";
-export {
-	ROOT_SCHEME_TOKENS,
-	ROOT_STYLE_TOKENS,
-} from "./theme_catalog/root_tokens";
-export { SCHEME_TOKENS } from "./theme_catalog/scheme_tokens";
+export { ROOT_STYLE_TOKENS } from "./theme_catalog/root_tokens";
 export { STYLE_TOKENS_BY_ID } from "./theme_catalog/style_tokens";
 export {
-	FOCUS_RING_TOKENS,
+	SCHEME_TOKENS,
 	themeTokenBlocks,
-	XP_DARK_TOKENS,
 } from "./theme_catalog/token_blocks";
 export type {
 	ThemeTokenBlock,

@@ -8,7 +8,7 @@ import {
 	McpContextComparison,
 	RainbowAde,
 } from "~/content/experiences/programming_with_just_vibes";
-import type { Section } from "~/lib/post_types";
+import type { Section } from "~/content/posts";
 
 function Footnote({ n }: { n: number }) {
 	return (

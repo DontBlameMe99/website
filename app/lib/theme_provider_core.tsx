@@ -34,66 +34,64 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 	const [state, setState] = useState<ThemeState>(defaultState);
 	const latest = useRef(state);
 	const active = useRef(true);
-	const owedFor = useRef<ThemeState | null>(null);
-	const pendingCommits = useRef<Set<ThemeState>>(new Set());
+	type ThemeJob = {
+		next: ThemeState;
+		persist: boolean;
+		revertTo?: ThemeState;
+	};
+	const queue = useRef<ThemeJob[]>([]);
+	const draining = useRef(false);
+	const painted = useRef(state);
 
 	/**
-	 * The one gate every theme change passes: paint only once the style and
-	 * scheme sheets are in. A click owes a storage write; an adoption from
-	 * storage or the OS clears or keeps that debt instead of erasing a
-	 * pending selection, and the newest completion applies the newest state.
-	 * A failed click reverts to the state it started from and stores nothing.
+	 * The one gate every theme change passes, serialized through a queue so
+	 * completions paint in click order. A click job persists on success and
+	 * reverts latest to the last painted state on failure; adoption jobs
+	 * (storage, OS preference) never persist and paint even on failure,
+	 * because the boot script already painted that state without its sheet.
+	 * The already-ready fast path stays synchronous for view transitions.
 	 */
 	const applyWhenReady = useCallback(
-		(
-			next: ThemeState,
-			opts: { owed: "set" | "clear" | "keep"; revertTo?: ThemeState },
-		) => {
+		(next: ThemeState, opts: { persist: boolean; revertTo?: ThemeState }) => {
 			latest.current = next;
-			latest.current = next;
-			if (opts.owed === "set") {
-				owedFor.current = next;
-				pendingCommits.current.add(next);
-			}
-			if (opts.owed === "clear") {
-				owedFor.current = null;
-				pendingCommits.current.clear();
-			}
-			const applyLatest = () => {
-				const current = latest.current;
-				applyTheme(current);
-				if (owedFor.current) {
-					writeState(current);
-					owedFor.current = null;
-				}
-				setState(current);
+			const applyPainted = (job: ThemeJob) => {
+				applyTheme(job.next);
+				painted.current = job.next;
+				if (job.persist) writeState(job.next);
+				setState(job.next);
 			};
-			if (themeCssReady(next)) {
-				applyLatest();
-				pendingCommits.current.delete(next);
+			if (
+				!draining.current &&
+				queue.current.length === 0 &&
+				themeCssReady(next)
+			) {
+				applyPainted({ next, persist: opts.persist });
 				return;
 			}
-			void ensureThemeCss(next).then((ok) => {
-				pendingCommits.current.delete(next);
-				if (!ok) {
-					if (opts.revertTo) {
-						if (latest.current === next) {
-							latest.current = opts.revertTo;
-							// The failed click no longer owes a write. An earlier
-							// click still in flight keeps its debt.
-							owedFor.current = pendingCommits.current.has(opts.revertTo)
-								? opts.revertTo
-								: null;
+			queue.current.push({
+				next,
+				persist: opts.persist,
+				revertTo: opts.revertTo,
+			});
+			if (draining.current) return;
+			draining.current = true;
+			void (async () => {
+				while (queue.current.length) {
+					const job = queue.current.shift() as ThemeJob;
+					const ok =
+						themeCssReady(job.next) || (await ensureThemeCss(job.next));
+					if (ok) {
+						applyPainted(job);
+					} else if (job.revertTo) {
+						if (latest.current === job.next && queue.current.length === 0) {
+							latest.current = painted.current;
 						}
 					} else {
-						applyLatest();
+						applyPainted({ next: job.next, persist: false });
 					}
-					return;
 				}
-				// Superseded completions stay quiet: the newer change's own
-				// completion applies the newest state and persists if owed.
-				if (latest.current === next) applyLatest();
-			});
+				draining.current = false;
+			})();
 		},
 		[],
 	);
@@ -108,10 +106,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		setState(next);
 		if (paintedByBootScript(next)) {
 			syncChromeColor();
+			painted.current = next;
 			// The boot script already inserted the saved style's sheet.
 			void ensureThemeCss(next);
 		} else {
-			applyWhenReady(next, { owed: "clear" });
+			applyWhenReady(next, { persist: false });
 		}
 	}, [applyWhenReady]);
 
@@ -121,7 +120,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		// nothing back, so a pinned brightness stays pinned.
 		const adoptStored = () => {
 			const next = storedState();
-			applyWhenReady(next, { owed: "clear" });
+			applyWhenReady(next, { persist: false });
 		};
 		const onStorage = (event: StorageEvent) => {
 			if (event.key && !THEME_KEYS.has(event.key)) return;
@@ -133,7 +132,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		const onPreference = (event: MediaQueryListEvent) => {
 			if (storedMode()) return;
 			const next = setMode(latest.current, event.matches ? "light" : "dark");
-			applyWhenReady(next, { owed: "keep" });
+			applyWhenReady(next, { persist: false });
 		};
 		const preference = window.matchMedia("(prefers-color-scheme: light)");
 		preference.addEventListener("change", onPreference);
@@ -169,7 +168,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 						// A rejected or unchanged update must not repaint or write storage.
 						if (next === latest.current) return;
 						const previous = latest.current;
-						applyWhenReady(next, { owed: "set", revertTo: previous });
+						applyWhenReady(next, { persist: true, revertTo: previous });
 					},
 				),
 				() => active.current,

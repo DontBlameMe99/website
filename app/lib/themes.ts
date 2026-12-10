@@ -394,6 +394,16 @@ export const themeBootScript = `
 				}
 			}
 		};
+		/* A re-run (the static-page toggle) must not let the previous mode's
+		   custom tokens override this mode's palette. Mirrors CUSTOM_KEYS
+		   cleanup in theme_dom.ts. */
+		for (var pi = 0; pi < palette.length; pi++) {
+			root.style.removeProperty('--' + palette[pi]);
+		}
+		for (var si = 0; si < styles.length; si++) {
+			root.style.removeProperty('--' + styles[si]);
+		}
+		root.style.removeProperty('--accent-surface');
 		if (scheme === 'custom') write(custom[mode]);
 		if (style === 'custom') write(custom.style);
 

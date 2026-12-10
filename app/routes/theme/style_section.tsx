@@ -9,6 +9,8 @@ import { StylePreview } from "./style_preview";
 import { wipeFrom } from "~/lib/wipe_lazy";
 import { ensureStyleCss, styleCssReady } from "~/lib/style_css";
 
+let stylePickSeq = 0;
+
 function StyleOption({ option }: { option: Style }) {
 	const { style, scheme, accent, setStyle } = useTheme();
 	const active = style === option.id;
@@ -23,10 +25,11 @@ function StyleOption({ option }: { option: Style }) {
 				// and the delayed path reads this after the sheet loads.
 				const card = event.currentTarget;
 				const go = () => wipeFrom(card, () => setStyle(option.id));
+				const seq = ++stylePickSeq;
 				if (styleCssReady(option.id)) go();
 				else
 					void ensureStyleCss(option.id).then((ok) => {
-						if (ok) go();
+						if (ok && seq === stylePickSeq) go();
 					});
 			}}
 			preview={

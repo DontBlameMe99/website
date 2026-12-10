@@ -10,6 +10,7 @@ import { preloadWipe, wipeFrom } from "~/lib/wipe_lazy";
 export function ThemeToggle() {
 	const { mode, setMode, darkScheme, lightScheme } = useTheme();
 	const ref = useRef<HTMLButtonElement>(null);
+	const pickSeq = useRef(0);
 	const nextTheme = mode === "dark" ? "light" : "dark";
 	const label = `Switch to ${nextTheme} theme`;
 
@@ -34,9 +35,11 @@ export function ThemeToggle() {
 			);
 		const scheme = targetScheme();
 		if (schemeCssReady(scheme)) go();
+		const seq = ++pickSeq.current;
+		if (schemeCssReady(scheme)) go();
 		else
 			void ensureSchemeCss(scheme).then((ok) => {
-				if (ok) go();
+				if (ok && seq === pickSeq.current) go();
 			});
 	};
 	return (

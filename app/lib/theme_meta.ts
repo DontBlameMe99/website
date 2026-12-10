@@ -225,6 +225,12 @@ export const SCHEME_META = [
 		blurb: "Warm forest greens on a soft slate night.",
 	},
 	{
+		id: "tokyo-night",
+		label: "Tokyo Night",
+		mode: "dark",
+		blurb: "Deep blue-violet night, with neon-bright accents.",
+	},
+	{
 		id: "latte",
 		label: "Catppuccin Latte",
 		mode: "light",

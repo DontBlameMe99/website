@@ -186,6 +186,7 @@
 		--xp-title-ink: HighlightText !important;
 		--xp-link: LinkText !important;
 		--xp-success-ink: CanvasText !important;
+		--button-ink: CanvasText !important;
 		--xp-title: none !important;
 		--xp-title-shadow: none !important;
 		--xp-taskbar: none !important;
@@ -220,6 +221,53 @@
 		background-image: none;
 		box-shadow: none;
 		color: HighlightText;
+		/* The bars carry the pairing themselves, so they paint it directly
+		   instead of letting adjustment repaint a run background behind the
+		   text. See the accent rule at the end of this block. */
+		forced-color-adjust: none;
+	}
+
+	/* The footer paints literal Luna colors, which the opt-out above would
+	   now let through unforced. Restate them as the system pairing. */
+	[data-style="xp"] footer.nb-line-t {
+		border-top-color: ButtonBorder;
+	}
+
+	[data-style="xp"] footer :is(p, span, a, .text-label) {
+		color: HighlightText;
+	}
+
+	[data-style="xp"] footer a {
+		text-decoration-color: currentColor;
+	}
+
+	[data-style="xp"] footer .nb-chip,
+	[data-style="xp"] footer .nb-chip.nb-chip:hover {
+		border-color: ButtonBorder;
+		background-color: Highlight;
+		background-image: none;
+		box-shadow: none;
+		color: HighlightText;
+	}
+
+	/* The XP accent button is a silver command button with a literal black
+	   label and glow. On Canvas it takes the remapped button ink, flat. */
+	[data-style="xp"]
+	.nb-button.nb-accent:not(
+		[data-style="xp"] [data-style]:not([data-style="xp"]) *
+	) {
+		border-color: ButtonBorder;
+		background-color: Canvas;
+		background-image: none;
+		box-shadow: none;
+		color: var(--button-ink);
+	}
+
+	/* The caption buttons are shapes painted by a literal gradient and
+	   shadow copies. Forced colors strip both. */
+	[data-style="xp"] .page-window > div:first-child::after {
+		background-image: none;
+		box-shadow: none;
 	}
 
 	/* Minecraft spells its chrome out in its own tokens. */
@@ -340,5 +388,18 @@
 	a.hover\:bg-accent:hover,
 	a.focus\:bg-accent:focus {
 		color: HighlightText;
+	}
+
+	/* Chromium paints a Canvas background behind text in block and flex
+	   containers over a Highlight fill, which buries HighlightText glyphs
+	   under their own run background. Inline elements are exempt, containers
+	   are not, so accent buttons and chips would read as blank bars. These
+	   elements already carry the Highlight and HighlightText pairing from the
+	   tokens above, so they opt out of adjustment and paint it directly. */
+	.nb-accent,
+	a.bg-accent,
+	a.hover\:bg-accent,
+	a.focus\:bg-accent {
+		forced-color-adjust: none;
 	}
 }

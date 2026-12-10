@@ -38,6 +38,7 @@ export type SchemeId =
 	| "gruvbox-dark"
 	| "solarized-dark"
 	| "everforest-dark"
+	| "tokyo-night"
 	| "latte"
 	| "alucard"
 	| "nord-light"

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { scriptLiteral } from "../inject";
+import { callInPage, scriptLiteral } from "../inject";
 
 /** Evaluates a generated literal the way the page does, and returns its value. */
 const evaluated = (expression: string) =>
@@ -15,5 +15,16 @@ describe("scriptLiteral", () => {
 			expect(evaluated(scriptLiteral(value))).toEqual(value);
 			expect(scriptLiteral(value)).not.toContain("<");
 		}
+	});
+});
+
+describe("callInPage", () => {
+	test("calls a page function with and without arguments", () => {
+		expect(evaluated(callInPage(() => "done"))).toBe("done");
+		const pair = (left: string, right: boolean) => [left, right];
+		expect(evaluated(callInPage(pair, "</script>", false))).toEqual([
+			"</script>",
+			false,
+		]);
 	});
 });

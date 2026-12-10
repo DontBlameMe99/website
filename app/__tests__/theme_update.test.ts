@@ -81,7 +81,7 @@ describe("custom edits", () => {
 		const base = state({ custom: { ...EMPTY_CUSTOM, dark } });
 		const next = copyPalette(base, "light", "latte");
 		expect(next.custom.dark).toBe(dark);
-		expect(next.custom.light).not.toBeNull();
+		expect(next.custom.light).toEqual(seedPalette("latte"));
 	});
 
 	test("a style token keeps the typed value, drops blanks and rejects junk", () => {

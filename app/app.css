@@ -75,6 +75,12 @@
    registers a custom property with @property and animates it. */
 @import "./styles/scroll_progress.css";
 
+/* Accessibility media: forced colors, higher contrast, and reduced
+   transparency. Last of the unlayered sheets, so its media-gated blocks win
+   ties against the style sheets above. It is unlayered, so it also beats the
+   layered token blocks the catalog plugin emits after it. */
+@import "./styles/accessibility.css";
+
 /* The catalog plugin: emits the palette blocks and the default style's token
    block into the base layer from app/lib/theme_catalog.ts. It is a directive, not an import, so it
    adds no rules at this position; its blocks are what every `var(--…)` above

@@ -132,6 +132,16 @@
 	letter-spacing: 0.16em;
 }
 
+@media (max-width: 40rem) {
+	[data-style="flat"] header.nb-chrome nav {
+		gap: 0.75rem;
+	}
+
+	[data-style="flat"] header.nb-chrome .nav-link {
+		letter-spacing: 0.08em;
+	}
+}
+
 [data-style="flat"] header.nb-chrome .nav-link[aria-current="page"] {
 	text-decoration: none;
 	font-weight: 800;

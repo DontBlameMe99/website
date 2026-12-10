@@ -130,7 +130,7 @@ export const STYLE_META = [
 	{
 		id: "flat",
 		label: "Flat",
-		blurb: "Hairline rules, soft corners, no shadows.",
+		blurb: "Hairline rules, square corners, no shadows.",
 	},
 	{
 		id: "glassmorphism",

@@ -643,7 +643,7 @@ html[data-style="material"] footer.nb-line-t .text-label {
 
 [data-style="material"]
 	:focus-visible:not(:where(#main-content)):not(
-		[data-style="material"] [data-style]:not([data-style="material"]) *
+		:where([data-style="material"] [data-style]:not([data-style="material"]) *)
 	) {
 	outline: 3px solid var(--focus-ring);
 	outline-offset: 2px;

@@ -24,7 +24,10 @@
 		[data-style="glassmorphism"]
 			[data-style]:not([data-style="glassmorphism"])
 			*
-	)::before,
+	)::before {
+	background: var(--ink);
+}
+
 [data-style="glassmorphism"]
 	.prose-dbm
 	ol

@@ -748,7 +748,10 @@ a[href="#main-content"]:focus:not(
 [data-style="xp"]
 	.prose-dbm
 	ul
-	> li:not([data-style="xp"] [data-style]:not([data-style="xp"]) *)::before,
+	> li:not([data-style="xp"] [data-style]:not([data-style="xp"]) *)::before {
+	background: var(--xp-link);
+}
+
 [data-style="xp"]
 	.prose-dbm
 	ol

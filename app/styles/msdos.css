@@ -545,6 +545,11 @@
 
 [data-style="msdos"] .prose-dbm ul > li::before {
 	content: ">" / "";
+	background: transparent;
+	width: auto;
+	height: auto;
+	top: auto;
+	left: -1.07em;
 	font-size: 0.7em;
 	line-height: 2.3;
 	color: var(--text);

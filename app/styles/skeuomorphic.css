@@ -362,14 +362,20 @@ header.nb-chrome:not(
 	.prose-dbm
 	.tok-keyword:not(
 		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
-	),
+	) {
+	color: light-dark(
+		color-mix(in srgb, var(--accent-surface) 40%, #000),
+		var(--accent-surface)
+	);
+}
+
 [data-style="skeuomorphic"]
 	.prose-dbm
 	ul
 	> li:not(
 		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
 	)::before {
-	color: light-dark(
+	background: light-dark(
 		color-mix(in srgb, var(--accent-surface) 40%, #000),
 		var(--accent-surface)
 	);

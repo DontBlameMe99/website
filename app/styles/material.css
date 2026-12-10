@@ -631,7 +631,14 @@ html[data-style="material"] footer.nb-line-t .text-label {
 	ul
 	> li:not(
 		[data-style="material"] [data-style]:not([data-style="material"]) *
-	)::before,
+	)::before {
+	background: color-mix(
+		in srgb,
+		var(--accent-surface) 30%,
+		light-dark(#000, #fff)
+	);
+}
+
 [data-style="material"]
 	.prose-dbm
 	ol

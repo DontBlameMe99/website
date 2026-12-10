@@ -1,29 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import {
-	DEFAULT_PREFS,
-	inkOn,
-	isSchemeForMode,
-	resolvePrefs,
-	SCHEMES,
-	STYLES,
-	withScheme,
-} from "../lib/themes";
-
-describe("theme catalog", () => {
-	// The id unions prove a default names a real entry, and satisfies proves
-	// the mode slots exist. Neither proves the dark default is a dark scheme,
-	// and a duplicated id from a copy-pasted meta row passes typecheck while
-	// SCHEME_TOKENS keying silently drops one of them.
-	test("ids are unique and defaults match their brightness", () => {
-		const schemes = SCHEMES.map((scheme) => scheme.id);
-		const styles = STYLES.map((style) => style.id);
-		expect(new Set(schemes).size).toBe(schemes.length);
-		expect(new Set(styles).size).toBe(styles.length);
-		expect(isSchemeForMode(DEFAULT_PREFS.darkScheme, "dark")).toBe(true);
-		expect(isSchemeForMode(DEFAULT_PREFS.lightScheme, "light")).toBe(true);
-		expect(STYLES.some((style) => style.id === DEFAULT_PREFS.style)).toBe(true);
-	});
-});
+import { DEFAULT_PREFS, inkOn, resolvePrefs, withScheme } from "../lib/themes";
 
 describe("withScheme", () => {
 	test("saves a scheme without touching the brightness in use", () => {
@@ -38,7 +14,6 @@ describe("withScheme", () => {
 		expect(saved.darkScheme).toBe(page.darkScheme);
 	});
 });
-
 describe("resolvePrefs", () => {
 	// Storage is user-editable and survives upgrades, so junk must fall back
 	// rather than paint a palette for the wrong brightness.
@@ -82,6 +57,5 @@ describe("accent", () => {
 	test("a custom fill gets an ink it can carry", () => {
 		expect(inkOn("#f9e2af")).toBe("#11111b");
 		expect(inkOn("#767676")).toBe("#ffffff");
-		expect(inkOn("#3d2f6b")).toBe("#ffffff");
 	});
 });

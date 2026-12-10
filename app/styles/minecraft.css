@@ -181,6 +181,8 @@ html[data-style="minecraft"] main {
 		8px 8px 0 color-mix(in srgb, var(--mc-ink) 45%, transparent);
 }
 
+/* No page fade here. The body is opaque over the light frame, so the shared
+   fade would wash the frame color through the content on every tab switch. */
 html[data-style="minecraft"] main > div {
 	min-height: 420px;
 	padding: 20px;
@@ -189,6 +191,7 @@ html[data-style="minecraft"] main > div {
 	box-shadow:
 		inset 2px 2px 0 var(--mc-dark),
 		inset -2px -2px 0 var(--mc-light);
+	animation: none;
 }
 
 @media (min-width: 40rem) {

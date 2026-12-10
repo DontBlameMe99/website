@@ -36,7 +36,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 	const active = useRef(true);
 	type ThemeJob = {
 		next: ThemeState;
-		persist: boolean;
+		kind: "commit" | "adopt" | "mount";
 		revertTo?: ThemeState;
 	};
 	const queue = useRef<ThemeJob[]>([]);
@@ -45,19 +45,24 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
 	/**
 	 * The one gate every theme change passes, serialized through a queue so
-	 * completions paint in click order. A click job persists on success and
-	 * reverts latest to the last painted state on failure; adoption jobs
-	 * (storage, OS preference) never persist and paint even on failure,
-	 * because the boot script already painted that state without its sheet.
-	 * The already-ready fast path stays synchronous for view transitions.
+	 * completions paint in click order. Commit jobs persist on success and
+	 * revert latest to the last painted state on failure. Adoption jobs
+	 * (storage, OS preference) never persist; on failure they leave the
+	 * painted state alone instead of painting over a failed import. Mount
+	 * jobs paint even on failure, because the boot script already painted
+	 * that state. The already-ready fast path stays synchronous for view
+	 * transitions.
 	 */
 	const applyWhenReady = useCallback(
-		(next: ThemeState, opts: { persist: boolean; revertTo?: ThemeState }) => {
+		(
+			next: ThemeState,
+			opts: { kind: ThemeJob["kind"]; revertTo?: ThemeState },
+		) => {
 			latest.current = next;
 			const applyPainted = (job: ThemeJob) => {
 				applyTheme(job.next);
 				painted.current = job.next;
-				if (job.persist) writeState(job.next);
+				if (job.kind === "commit") writeState(job.next);
 				setState(job.next);
 			};
 			if (
@@ -65,14 +70,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 				queue.current.length === 0 &&
 				themeCssReady(next)
 			) {
-				applyPainted({ next, persist: opts.persist });
+				applyPainted({ next, kind: opts.kind });
 				return;
 			}
-			queue.current.push({
-				next,
-				persist: opts.persist,
-				revertTo: opts.revertTo,
-			});
+			queue.current.push({ next, kind: opts.kind, revertTo: opts.revertTo });
 			if (draining.current) return;
 			draining.current = true;
 			void (async () => {
@@ -82,12 +83,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 						themeCssReady(job.next) || (await ensureThemeCss(job.next));
 					if (ok) {
 						applyPainted(job);
-					} else if (job.revertTo) {
-						if (latest.current === job.next && queue.current.length === 0) {
-							latest.current = painted.current;
-						}
-					} else {
-						applyPainted({ next: job.next, persist: false });
+					} else if (job.kind === "mount") {
+						applyPainted(job);
+					} else if (
+						latest.current === job.next &&
+						queue.current.length === 0
+					) {
+						latest.current = painted.current;
 					}
 				}
 				draining.current = false;
@@ -110,7 +112,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 			// The boot script already inserted the saved style's sheet.
 			void ensureThemeCss(next);
 		} else {
-			applyWhenReady(next, { persist: false });
+			applyWhenReady(next, { kind: "mount" });
 		}
 	}, [applyWhenReady]);
 
@@ -120,7 +122,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		// nothing back, so a pinned brightness stays pinned.
 		const adoptStored = () => {
 			const next = storedState();
-			applyWhenReady(next, { persist: false });
+			applyWhenReady(next, { kind: "adopt" });
 		};
 		const onStorage = (event: StorageEvent) => {
 			if (event.key && !THEME_KEYS.has(event.key)) return;
@@ -132,7 +134,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		const onPreference = (event: MediaQueryListEvent) => {
 			if (storedMode()) return;
 			const next = setMode(latest.current, event.matches ? "light" : "dark");
-			applyWhenReady(next, { persist: false });
+			applyWhenReady(next, { kind: "adopt" });
 		};
 		const preference = window.matchMedia("(prefers-color-scheme: light)");
 		preference.addEventListener("change", onPreference);
@@ -168,7 +170,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 						// A rejected or unchanged update must not repaint or write storage.
 						if (next === latest.current) return;
 						const previous = latest.current;
-						applyWhenReady(next, { persist: true, revertTo: previous });
+						applyWhenReady(next, { kind: "commit", revertTo: previous });
 					},
 				),
 				() => active.current,

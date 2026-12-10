@@ -219,7 +219,8 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--well-edge": "1px solid var(--edge)",
 		"--button-edge": "1px solid var(--edge)",
 		"--hover-edge": "var(--accent-surface)",
-		"--hover-fill": "color-mix(in srgb, var(--ink) 82%, #000)",
+		"--hover-fill":
+			"color-mix(in srgb, var(--ink) 85%, light-dark(#000, #fff))",
 		"--press-fill": "color-mix(in srgb, var(--ink) 82%, var(--accent-surface))",
 		"--accent-hover-fill":
 			"color-mix(in srgb, var(--ink) 14%, var(--accent-surface))",
@@ -348,7 +349,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--plain-surface":
 			"light-dark( color-mix(in srgb, var(--accent-surface) 5%, var(--base)), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
 		"--well-surface":
-			"light-dark( color-mix(in srgb, var(--accent-surface) 6%, var(--base)), color-mix(in srgb, var(--accent-surface) 2%, var(--base)) )",
+			"light-dark( color-mix(in srgb, var(--accent-surface) 6%, var(--base)), var(--crust) )",
 		"--mat-pole": "light-dark(#000, #fff)",
 		"--mat-ink-lift": "color-mix(in srgb, var(--text) 80%, var(--mat-pole))",
 		"--subtext1":

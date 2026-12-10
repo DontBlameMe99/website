@@ -10,14 +10,16 @@ export function GroupLabel({ children }: { children: React.ReactNode }) {
 	);
 }
 
-type ColorFieldProps = {
-	label: string;
-	value: string;
-	onChange: (hex: string) => void;
-};
-
-/** One color swatch: paints while dragging, commits when the picker closes. */
-export function ColorField({ label, value, onChange }: ColorFieldProps) {
+/**
+ * Draft state for a native color input. The picker streams input while a
+ * color is dragged, so dragging repaints only this swatch. Change lands once
+ * it is done, and blur drops the draft back to the committed value.
+ */
+export function useColorDraft<T>(
+	value: T,
+	resetValue: T,
+	commit: (hex: string) => void,
+) {
 	const [draft, setDraft] = useState(value);
 	const input = useRef<HTMLInputElement>(null);
 
@@ -26,13 +28,33 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
 	useEffect(() => {
 		const field = input.current;
 		if (!field) return;
-		// The picker streams input while a color is dragged. Change lands once it
-		// is done, so dragging repaints this swatch and nothing else.
-		const done = () => onChange(field.value);
+		const done = () => commit(field.value);
 		field.addEventListener("change", done);
 		return () => field.removeEventListener("change", done);
-	}, [onChange]);
+	}, [commit]);
 
+	return {
+		input,
+		draft,
+		onInput: (event: React.FormEvent<HTMLInputElement>) =>
+			setDraft(event.currentTarget.value as T),
+		onBlur: () => setDraft(resetValue),
+	};
+}
+
+type ColorFieldProps = {
+	label: string;
+	value: string;
+	onChange: (hex: string) => void;
+};
+
+/** One color swatch: paints while dragging, commits when the picker closes. */
+export function ColorField({ label, value, onChange }: ColorFieldProps) {
+	const { input, draft, onInput, onBlur } = useColorDraft(
+		value,
+		value,
+		onChange,
+	);
 	return (
 		<label className="flex cursor-pointer flex-col gap-2">
 			<input
@@ -40,8 +62,8 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
 				type="color"
 				aria-label={label}
 				value={draft}
-				onInput={(event) => setDraft(event.currentTarget.value)}
-				onBlur={() => setDraft(value)}
+				onInput={onInput}
+				onBlur={onBlur}
 				className="nb-line h-9 w-full cursor-pointer bg-transparent p-0"
 			/>
 			<span className="text-[10px] leading-tight text-subtext0">{label}</span>

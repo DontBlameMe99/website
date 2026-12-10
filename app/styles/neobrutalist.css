@@ -215,7 +215,6 @@ html[data-style="neobrutalist"] .prose-dbm h2 {
 
 html[data-style="neobrutalist"] .prose-dbm h2::before {
 	border-width: var(--bw);
-	box-shadow: var(--shadow-hard-sm);
 }
 
 html[data-style="neobrutalist"] .prose-dbm figcaption {
@@ -244,7 +243,6 @@ html[data-style="neobrutalist"] .prose-dbm .code-block__copy {
 html[data-style="neobrutalist"] .prose-dbm .code-block__copy:hover {
 	transform: translate(-2px, -2px);
 	box-shadow: 5px 5px 0 var(--ink);
-	color: var(--text);
 }
 
 html[data-style="neobrutalist"] nav[aria-label="On this page"] .bg-accent {

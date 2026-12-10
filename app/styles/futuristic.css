@@ -209,24 +209,24 @@
 /* --- cards --------------------------------------------------------------- */
 /* Data cards are squared panels with corner brackets and one sweep on hover. */
 [data-style="futuristic"]
-:not(
+.nb-panel:not(
 	[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-).nb-panel {
+) {
 	position: relative;
 	isolation: isolate;
 }
 
 [data-style="futuristic"]
-	:not(
+	.nb-panel.nb-lift:not(.nb-spot):not(
 		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	).nb-panel.nb-lift:not(.nb-spot) {
+	) {
 	overflow: hidden;
 }
 
 [data-style="futuristic"]
-	:not(
+	.nb-panel:not(
 		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	).nb-panel::before {
+	)::before {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -253,9 +253,9 @@
 }
 
 [data-style="futuristic"]
-	:not(
+	.nb-panel.nb-lift:not(.nb-spot):not(
 		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	).nb-panel.nb-lift:not(.nb-spot)::after {
+	)::after {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -272,9 +272,9 @@
 }
 
 [data-style="futuristic"]
-	:not(
+	.nb-spot:not(
 		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	).nb-spot::after {
+	)::after {
 	display: block;
 	z-index: -1;
 	--spot-color: color-mix(in srgb, var(--accent-surface) 6%, transparent);
@@ -283,18 +283,18 @@
 /* The sweep is a transform transition, so it needs no keyframes. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
 	[data-style="futuristic"]
-		:not(
+		.nb-panel.nb-lift:not(.nb-spot):is(:hover, :focus-visible):not(
 			[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-		).nb-panel.nb-lift:not(.nb-spot):is(:hover, :focus-visible)::after {
+		)::after {
 		transform: translateX(110%);
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	[data-style="futuristic"]
-		:not(
+		.nb-panel.nb-lift:not(
 			[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-		).nb-panel.nb-lift::after {
+		)::after {
 		display: none;
 	}
 }
@@ -328,7 +328,6 @@
 	border: var(--bw) solid var(--fut-frame);
 	background: transparent;
 	color: var(--accent-surface);
-	padding: 4px 0.45em;
 }
 
 [data-style="futuristic"] .prose-dbm figure {

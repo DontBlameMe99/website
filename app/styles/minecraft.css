@@ -703,7 +703,6 @@ html[data-style="minecraft"] .prose-dbm h2 {
 
 html[data-style="minecraft"] .prose-dbm h2::before {
 	border: 3px solid var(--mc-deep);
-	background: var(--accent-surface);
 	box-shadow:
 		inset 2px 2px 0 color-mix(in srgb, var(--mc-light) 50%, transparent),
 		inset -2px -2px 0 color-mix(in srgb, var(--mc-dark) 60%, transparent);
@@ -721,7 +720,6 @@ html[data-style="minecraft"] .prose-dbm h4 {
 }
 
 html[data-style="minecraft"] .prose-dbm a {
-	text-decoration-thickness: 2px;
 	transition: none;
 }
 
@@ -746,20 +744,15 @@ html[data-style="minecraft"] .prose-dbm code {
 	box-shadow:
 		inset 1px 1px 0 var(--mc-dark),
 		inset -1px -1px 0 var(--mc-light);
-	color: var(--text);
 }
 
 /* The code block is already a framed well; only inline code gets this frame. */
 html[data-style="minecraft"] .prose-dbm pre code {
-	border: 0;
-	background: transparent;
 	box-shadow: none;
-	padding: 0;
 }
 
 html[data-style="minecraft"] .prose-dbm .code-block {
 	border: 3px solid var(--mc-deep);
-	background: var(--mantle);
 	box-shadow:
 		inset 3px 3px 0 var(--mc-dark),
 		inset -3px -3px 0 var(--mc-light),
@@ -793,7 +786,6 @@ html[data-style="minecraft"] .prose-dbm .code-block__copy:hover {
 }
 
 html[data-style="minecraft"] .prose-dbm .code-block__copy[data-copied] {
-	border-color: var(--green);
 	color: var(--mc-ink);
 }
 

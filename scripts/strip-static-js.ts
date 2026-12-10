@@ -33,18 +33,14 @@ const toggleScript = `
 		var btn = document.querySelector('button[aria-label^="Switch to"]');
 		if (!btn || !window.__dbmBoot) return;
 		var root = document.documentElement;
+		var themeKeys = ${JSON.stringify(Object.values(STORAGE_KEYS))};
 		var paintLabel = function () {
 			var label =
 				"Switch to " + (root.classList.contains("dark") ? "light" : "dark") + " theme";
 			btn.setAttribute("aria-label", label);
 			btn.title = label;
 		};
-		paintLabel();
-		btn.addEventListener("click", function () {
-			var next = root.classList.contains("dark") ? "light" : "dark";
-			try { localStorage.setItem(${JSON.stringify(STORAGE_KEYS.mode)}, next); } catch (e) {}
-			window.__dbmBoot();
-			paintLabel();
+		var syncChrome = function () {
 			try {
 				var probe = document.createElement("span");
 				probe.style.color = "var(--page-surface)";
@@ -57,6 +53,42 @@ const toggleScript = `
 					});
 				}
 			} catch (e) {}
+			// A sheet inserted by the boot run just before this sync may not
+			// have landed yet; re-sync when it does.
+			document
+				.querySelectorAll("link[data-scheme-css],link[data-style-css]")
+				.forEach(function (link) {
+					if (!link.sheet) link.addEventListener("load", syncChrome, { once: true });
+				});
+		};
+		var applyBoot = function () {
+			window.__dbmBoot();
+			paintLabel();
+			syncChrome();
+		};
+		paintLabel();
+		syncChrome();
+		window.addEventListener("load", syncChrome);
+		btn.addEventListener("click", function () {
+			var next = root.classList.contains("dark") ? "light" : "dark";
+			// Keep the choice in memory first: if persistence throws, boot must
+			// still paint the mode the label announces.
+			window.__dbmModeOverride = next;
+			try { localStorage.setItem(${JSON.stringify(STORAGE_KEYS.mode)}, next); } catch (e) {}
+			applyBoot();
+		});
+		window.addEventListener("storage", function (event) {
+			if (event.key !== null && themeKeys.indexOf(event.key) === -1) return;
+			window.__dbmModeOverride = null;
+			applyBoot();
+		});
+		var preference = window.matchMedia("(prefers-color-scheme: light)");
+		preference.addEventListener("change", function (event) {
+			var stored = null;
+			try { stored = localStorage.getItem(${JSON.stringify(STORAGE_KEYS.mode)}); } catch (e) {}
+			if (stored) return;
+			window.__dbmModeOverride = event.matches ? "light" : "dark";
+			applyBoot();
 		});
 	})();
 </script>`;

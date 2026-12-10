@@ -1,12 +1,12 @@
 import { SectionLabel } from "~/components/layout/page_header";
-import { CustomStyleEditor } from "~/components/theme/custom_editors";
-import { useTheme } from "~/lib/theme_provider";
+import { CustomStyleEditor } from "~/components/theme/custom_editors/style_editor";
+import { useTheme } from "~/lib/theme_context";
 import { STYLES, type Style } from "~/lib/themes";
 import { ChoiceCard } from "./choice_card";
 import { CustomStyleCard } from "./custom_style_card";
 import { accentScope } from "./preview_scope";
 import { StylePreview } from "./style_preview";
-import { wipeFrom } from "./wipe";
+import { wipeFrom } from "~/lib/theme_wipe";
 
 function StyleOption({ option }: { option: Style }) {
 	const { style, scheme, accent, setStyle } = useTheme();

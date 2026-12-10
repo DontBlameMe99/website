@@ -3,7 +3,7 @@ import {
 	LayersFigure,
 	Stance,
 } from "~/content/experiences/learning_to_use_a_split_keyboard";
-import type { Section } from "~/lib/post_types";
+import type { Section } from "~/content/posts";
 
 export default function Post() {
 	return (

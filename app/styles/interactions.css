@@ -103,39 +103,28 @@
 }
 
 /* --- class-based entrances ----------------------------------------------- */
-/* The selected mark pops in on the theme page. */
-@keyframes chip-in {
+@keyframes enter {
 	from {
 		opacity: 0;
-		transform: scale(0.9);
+		transform: var(--anim-from, none);
 	}
-
 	to {
 		opacity: 1;
 		transform: none;
 	}
 }
 
+/* The selected mark pops in on the theme page. */
 .chip-in {
+	--anim-from: scale(0.9);
 	display: inline-flex;
-	animation: chip-in var(--motion-base) ease-out both;
+	animation: enter var(--motion-base) ease-out both;
 }
 
 /* The home hero arrives in four steps instead of one flat fade. */
-@keyframes hero-in {
-	from {
-		opacity: 0;
-		transform: translateY(8px);
-	}
-
-	to {
-		opacity: 1;
-		transform: none;
-	}
-}
-
 .hero-step {
-	animation: hero-in var(--motion-base) ease-out both;
+	--anim-from: translateY(8px);
+	animation: enter var(--motion-base) ease-out both;
 }
 
 .hero-step-1 {
@@ -156,47 +145,18 @@
 
 /* One-shot entrances for the small list and TOC changes. A class keeps the
    animation runtime out of pages that only need a fade. */
-@keyframes count-in {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
-
 .count-in {
-	animation: count-in var(--motion-quick) ease-out both;
-}
-
-@keyframes list-in {
-	from {
-		opacity: 0;
-		transform: translateY(6px);
-	}
-	to {
-		opacity: 1;
-		transform: none;
-	}
+	animation: enter var(--motion-quick) ease-out both;
 }
 
 .list-in {
-	animation: list-in 180ms ease-out both;
-}
-
-@keyframes toc-marker-in {
-	from {
-		opacity: 0;
-		transform: scaleY(0.4);
-	}
-	to {
-		opacity: 1;
-		transform: none;
-	}
+	--anim-from: translateY(6px);
+	animation: enter 180ms ease-out both;
 }
 
 .toc-marker {
-	animation: toc-marker-in var(--motion-hover) ease-out both;
+	--anim-from: scaleY(0.4);
+	animation: enter var(--motion-hover) ease-out both;
 	transform-origin: center;
 }
 

@@ -15,6 +15,16 @@ let runs = 0;
    it first, so a fast style and palette click both survive. */
 let pending: (() => void) | null = null;
 
+/** The wipe spills from the middle of the element that was clicked. */
+export function wipeFrom(element: HTMLElement, apply: () => void) {
+	const rect = element.getBoundingClientRect();
+	startLiquidWipe(
+		rect.left + rect.width / 2,
+		rect.top + rect.height / 2,
+		apply,
+	);
+}
+
 /**
  * Spills the new paint out of one point with the liquid wipe. `apply` commits
  * the new state. The helper bails out to a plain commit when the browser has

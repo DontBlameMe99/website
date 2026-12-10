@@ -1,8 +1,8 @@
-import { useTheme } from "~/lib/theme_provider";
+import { useTheme } from "~/lib/theme_context";
 import { ChoiceCard } from "./choice_card";
 import { accentScope, customPreview } from "./preview_scope";
 import { StylePreview } from "./style_preview";
-import { wipeFrom } from "./wipe";
+import { wipeFrom } from "~/lib/theme_wipe";
 
 /** The same preview the built-ins get, painted from the style in storage. */
 export function CustomStyleCard({ selected }: { selected: boolean }) {

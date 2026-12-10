@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useTheme } from "~/lib/theme_provider";
+import { useTheme } from "~/lib/theme_context";
 import { cn } from "~/lib/utils";
+import { EditorPanel } from "./fields";
 
 type Notice = { text: string; error?: boolean };
 
@@ -51,14 +52,11 @@ export function ThemeShare() {
 	};
 
 	return (
-		<section className="nb-panel p-6">
-			<h2 className="text-lg font-extrabold tracking-[-0.02em] text-text">
-				Share or import
-			</h2>
-			<p className="mt-1 max-w-[56ch] text-[13px] leading-relaxed text-subtext0">
-				One JSON with style, accent and brightness.
-			</p>
-
+		<EditorPanel
+			title="Share or import"
+			blurb="One JSON with style, accent and brightness."
+			blurbClass="max-w-[56ch]"
+		>
 			<textarea
 				value={text}
 				onChange={(event) => {
@@ -100,6 +98,6 @@ export function ThemeShare() {
 					{notice.text}
 				</p>
 			) : null}
-		</section>
+		</EditorPanel>
 	);
 }

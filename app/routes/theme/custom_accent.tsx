@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "~/lib/theme_provider";
+import { useTheme } from "~/lib/theme_context";
 import { cn } from "~/lib/utils";
 
 /** The color picker needs a hex to open on, so it starts at the accent in use. */

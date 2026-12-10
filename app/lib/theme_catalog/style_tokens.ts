@@ -8,9 +8,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--bw-heavy": "14px",
 		"--lift": "-3px",
 		"--press": "3px",
-		"--radius": "0px",
 		"--control-radius": "0px",
-		"--edge": "var(--ink)",
 		"--control-edge": "var(--ink)",
 		"--panel-edge": "var(--bw) solid var(--edge)",
 		"--panel-top-edge": "var(--bw) solid var(--edge)",
@@ -26,49 +24,31 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--button-hover-shadow": "5px 5px 0 var(--ink)",
 		"--button-press-shadow": "1px 1px 0 var(--ink)",
 		"--hover-edge": "var(--ink)",
-		"--hover-fill": "var(--plain-surface)",
-		"--press-fill": "var(--plain-surface)",
-		"--card-hover-fill": "var(--panel-surface)",
-		"--accent-hover-fill": "var(--accent-surface)",
-		"--accent-press-fill": "var(--accent-surface)",
-		"--label-shadow": "none",
 		"--scrollbar-size": "18px",
-		"--scrollbar-radius": "0px",
-		"--scrollbar-thumb": "var(--ink)",
 		"--scrollbar-thumb-line": "3px solid var(--page-surface)",
-		"--scrollbar-thumb-shadow": "none",
 		"--scrollbar-track": "var(--page-surface)",
-		"--scrollbar-track-shadow": "none",
 	},
 	flat: {
 		"--bw": "1px",
 		"--bw-heavy": "2px",
 		"--radius": "6px",
-		"--control-radius": "var(--radius)",
-		"--panel-radius": "var(--radius)",
-		"--well-radius": "var(--radius)",
 		"--lift": "0px",
 		"--press": "0px",
 		"--shadow-hard": "none",
 		"--shadow-hard-lg": "none",
 		"--shadow-hard-sm": "none",
 		"--scrollbar-size": "8px",
-		"--scrollbar-radius": "0px",
 		"--scrollbar-thumb": "color-mix(in srgb, var(--ink) 70%, transparent)",
-		"--scrollbar-thumb-line": "2px solid transparent",
 		"--edge": "color-mix(in srgb, var(--ink) 70%, transparent)",
 		"--panel-edge": "1px solid var(--edge)",
 		"--panel-top-edge": "2px solid var(--ink)",
 		"--well-edge": "1px solid var(--edge)",
 		"--button-edge": "1px solid var(--ink)",
 		"--hover-edge": "var(--ink)",
-		"--button-weight": "700",
 		"--hover-fill": "color-mix(in srgb, var(--mantle) 40%, var(--base))",
 		"--press-fill": "var(--mantle)",
 		"--card-hover-fill":
 			"color-mix( in srgb, var(--mantle) 30%, var(--panel-surface) )",
-		"--accent-hover-fill": "var(--accent-surface)",
-		"--accent-press-fill": "var(--accent-surface)",
 	},
 	glassmorphism: {
 		"--bw": "1px",
@@ -77,9 +57,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--control-radius": "999px",
 		"--panel-radius": "30px",
 		"--well-radius": "18px",
-		"--lift": "-2px",
 		"--press": "0px",
-		"--backdrop": "none",
 		"--glass-rim": "color-mix(in srgb, var(--text) 55%, transparent)",
 		"--glass-rim-soft": "color-mix(in srgb, var(--text) 24%, transparent)",
 		"--glass-shade": "color-mix(in srgb, var(--ink) 28%, transparent)",
@@ -99,8 +77,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--plain-surface": "light-dark(var(--base), var(--mantle))",
 		"--panel-image":
 			"linear-gradient( 180deg, color-mix(in srgb, var(--text) 6%, transparent), transparent 6px )",
-		"--well-image": "none",
-		"--plain-image": "none",
 		"--button-image": "none",
 		"--edge": "color-mix(in srgb, var(--ink) 20%, transparent)",
 		"--control-edge": "color-mix(in srgb, var(--ink) 18%, transparent)",
@@ -118,10 +94,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"0 10px 24px -16px var(--glass-drop), inset 0 1px 0 var(--glass-rim), inset 0 -1px 0 var(--glass-shade)",
 		"--shadow-well":
 			"inset 0 1px 0 var(--glass-rim-soft), inset 0 -1px 0 var(--glass-shade)",
-		"--input-shadow": "none",
 		"--button-hover-shadow": "var(--shadow-hard-lg)",
-		"--button-press-shadow": "none",
-		"--label-shadow": "none",
 		"--hover-edge":
 			"color-mix(in srgb, var(--accent-surface) 45%, var(--edge))",
 		"--hover-fill":
@@ -134,7 +107,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"color-mix( in srgb, var(--ink) 14%, var(--accent-surface) )",
 		"--accent-press-fill":
 			"color-mix( in srgb, var(--ink) 22%, var(--accent-surface) )",
-		"--scrollbar-size": "14px",
 		"--scrollbar-radius": "999px",
 		"--scrollbar-thumb": "color-mix(in srgb, var(--text) 45%, transparent)",
 		"--scrollbar-thumb-line": "4px solid transparent",
@@ -144,7 +116,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--bw": "1px",
 		"--bw-heavy": "3px",
 		"--radius": "3px",
-		"--line-style": "solid",
 		"--lift": "-1px",
 		"--press": "1px",
 		"--font-sans": 'Tahoma, "Segoe UI", Verdana, sans-serif',
@@ -175,9 +146,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"inset 1px 1px 2px color-mix(in srgb, var(--xp-frame-dark) 60%, transparent), inset -1px -1px 0 color-mix(in srgb, var(--xp-title-ink) 45%, transparent)",
 		"--xp-success-ink": "#0b4d0b",
 		"--edge": "color-mix(in srgb, var(--base) 85%, var(--subtext0))",
-		"--page-surface": "var(--crust)",
-		"--panel-surface": "var(--base)",
-		"--well-surface": "var(--mantle)",
 		"--panel-edge": "3px solid var(--xp-frame)",
 		"--panel-top-edge": "3px solid var(--xp-frame)",
 		"--panel-radius": "8px 8px 3px 3px",
@@ -186,13 +154,11 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--shadow-well": "var(--xp-recessed)",
 		"--plain-surface":
 			"light-dark( color-mix(in srgb, var(--base) 55%, var(--surface0)), color-mix(in srgb, var(--base) 75%, var(--crust)) )",
-		"--plain-image": "none",
 		"--button-edge": "1px solid var(--xp-border)",
 		"--button-surface": "var(--xp-silver)",
 		"--button-image": "var(--xp-btn-face)",
 		"--button-ink": "#000",
 		"--button-weight": "400",
-		"--accent-image": "none",
 		"--xp-link": "#0a3aa5",
 		"--input-shadow": "var(--xp-recessed)",
 		"--hover-edge": "var(--xp-border)",
@@ -208,9 +174,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"inset 1px 1px 0 var(--xp-frame-light), inset -1px -1px 0 var(--xp-frame-dark), 3px 3px 16px rgb(0 0 0 / 0.4)",
 		"--overlay1": "var(--subtext0)",
 		"--shadow-hard-sm": "var(--xp-raised)",
-		"--backdrop": "none",
 		"--scrollbar-size": "16px",
-		"--scrollbar-radius": "0px",
 		"--scrollbar-thumb": "#d6d3c2",
 		"--scrollbar-thumb-image": "linear-gradient(90deg, #fdfdfd, #d8d0c4)",
 		"--scrollbar-thumb-line": "1px solid #aca899",
@@ -221,26 +185,18 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 	msdos: {
 		"--bw": "1px",
 		"--bw-heavy": "3px",
-		"--radius": "0px",
 		"--control-radius": "0px",
 		"--lift": "0px",
 		"--press": "0px",
-		"--line-style": "solid",
 		"--font-sans":
 			'"JetBrains Mono NF", ui-monospace, "Courier New", monospace',
 		"--panel-edge": "1px solid var(--edge)",
 		"--panel-top-edge": "1px solid var(--edge)",
 		"--well-edge": "1px solid var(--edge)",
 		"--button-edge": "1px solid var(--edge)",
-		"--control-edge": "var(--edge)",
-		"--button-weight": "700",
 		"--hover-edge": "var(--accent-surface)",
-		"--hover-fill": "var(--plain-surface)",
-		"--press-fill": "var(--plain-surface)",
 		"--button-hover-shadow": "none",
-		"--button-press-shadow": "none",
 		"--input-shadow": "inset 0 0 0 1px var(--edge)",
-		"--label-shadow": "none",
 		"--shadow-hard":
 			"inset 0 0 0 1px var(--edge), 0 0 0 1px var(--page-surface), 0 0 0 2px var(--edge)",
 		"--shadow-hard-lg":
@@ -255,24 +211,15 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--panel-image": "var(--page-image)",
 		"--plain-image": "var(--page-image)",
 		"--well-image": "var(--page-image)",
-		"--scrollbar-size": "14px",
-		"--scrollbar-radius": "0px",
 		"--scrollbar-thumb": "var(--accent-surface)",
-		"--scrollbar-thumb-image": "none",
 		"--scrollbar-thumb-line": "1px solid var(--edge)",
-		"--scrollbar-thumb-shadow": "none",
 		"--scrollbar-track": "var(--page-surface)",
-		"--scrollbar-track-shadow": "none",
 	},
 	minecraft: {
-		"--bw": "2px",
 		"--bw-heavy": "6px",
-		"--radius": "0px",
 		"--lift": "0px",
-		"--press": "2px",
 		"--font-sans":
 			'"Minecraft", "Montserrat", ui-sans-serif, system-ui, sans-serif',
-		"--button-weight": "700",
 		"--mc-gui": "#c6c6c6",
 		"--mc-light": "#ffffff",
 		"--mc-dark": "#555555",
@@ -284,12 +231,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--page-surface": "var(--mc-dirt)",
 		"--page-image":
 			'image-set( url("/images/minecraft/dirt.png") 1x, url("/images/minecraft/dirt@2x.png") 2x, url("/images/minecraft/dirt@3x.png") 3x )',
-		"--panel-surface": "var(--base)",
-		"--panel-image": "none",
-		"--well-surface": "var(--mantle)",
-		"--well-image": "none",
-		"--plain-surface": "var(--base)",
-		"--plain-image": "none",
 		"--edge": "var(--mc-deep)",
 		"--control-edge": "var(--mc-deep)",
 		"--panel-edge": "3px solid var(--mc-deep)",
@@ -319,12 +260,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--input-shadow":
 			"inset 2px 2px 0 var(--mc-dark), inset -2px -2px 0 var(--mc-light)",
 		"--card-hover-fill": "var(--mantle)",
-		"--accent-hover-fill": "var(--accent-surface)",
-		"--accent-press-fill": "var(--accent-surface)",
-		"--label-shadow": "none",
-		"--backdrop": "none",
 		"--scrollbar-size": "16px",
-		"--scrollbar-radius": "0px",
 		"--scrollbar-thumb": "var(--mc-gui)",
 		"--scrollbar-thumb-image":
 			"repeating-linear-gradient( 90deg, transparent 0 5px, color-mix(in srgb, var(--mc-dark) 35%, transparent) 5px 6px )",
@@ -342,7 +278,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--well-radius": "16px",
 		"--lift": "0px",
 		"--press": "0px",
-		"--button-weight": "700",
 		"--shadow-hard":
 			"0 1px 3px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.45))",
 		"--shadow-hard-lg":
@@ -350,8 +285,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--shadow-hard-sm": "none",
 		"--button-hover-shadow":
 			"0 2px 8px light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.45))",
-		"--button-press-shadow": "none",
-		"--backdrop": "none",
 		"--mat-bar":
 			"light-dark( color-mix(in srgb, var(--accent-surface) 3%, #fff), color-mix(in srgb, var(--accent-surface) 3%, var(--base)) )",
 		"--mat-track":
@@ -370,7 +303,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"light-dark( color-mix(in srgb, var(--accent-surface) 4%, #fff), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
 		"--plain-surface":
 			"light-dark( color-mix(in srgb, var(--accent-surface) 5%, #fff), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
-		"--well-surface": "var(--mantle)",
 		"--mat-pole": "light-dark(#000, #fff)",
 		"--mat-ink-lift": "color-mix(in srgb, var(--text) 80%, var(--mat-pole))",
 		"--subtext1":
@@ -402,13 +334,11 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"inset 0 -2px 0 color-mix(in srgb, var(--accent-surface) 60%, transparent)",
 	},
 	skeuomorphic: {
-		"--bw": "2px",
 		"--bw-heavy": "8px",
 		"--radius": "8px",
 		"--control-radius": "5px",
 		"--panel-radius": "14px",
 		"--well-radius": "7px",
-		"--lift": "-2px",
 		"--press": "3px",
 		"--edge":
 			"light-dark( color-mix(in srgb, var(--crust) 60%, #000), color-mix(in srgb, var(--crust) 45%, #000) )",
@@ -438,7 +368,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"light-dark( linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 55%), linear-gradient(180deg, rgba(0, 0, 0, 0.08), transparent 55%) )",
 		"--plain-image":
 			"linear-gradient( 180deg, light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5)) 0, light-dark(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1)) 2px, transparent 4px, light-dark(rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2)) 100% )",
-		"--accent-image": "none",
 		"--input-shadow": "var(--shadow-well)",
 		"--label-shadow":
 			"0 1px 0 light-dark(rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.55))",
@@ -448,8 +377,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--press-fill": "var(--crust)",
 		"--card-hover-fill":
 			"color-mix(in srgb, var(--crust) 35%, var(--panel-surface))",
-		"--accent-hover-fill": "var(--accent-surface)",
-		"--accent-press-fill": "var(--accent-surface)",
 		"--scrollbar-size": "16px",
 		"--scrollbar-radius": "6px",
 		"--scrollbar-thumb": "var(--surface2)",
@@ -462,7 +389,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 	futuristic: {
 		"--bw": "1px",
 		"--bw-heavy": "2px",
-		"--radius": "0px",
 		"--control-radius": "0px",
 		"--lift": "0px",
 		"--press": "0px",
@@ -478,7 +404,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"linear-gradient(90deg, var(--fut-line) 1px, transparent 1px)",
 		"--fut-ticks":
 			"repeating-linear-gradient( 90deg, var(--fut-line) 0 1px, transparent 1px 6px )",
-		"--page-image": "none",
 		"--panel-image":
 			"linear-gradient(180deg, var(--fut-strip), transparent), var(--fut-grid)",
 		"--well-image":
@@ -487,7 +412,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"linear-gradient(transparent, transparent), var(--fut-grid)",
 		"--button-image":
 			"linear-gradient(180deg, var(--fut-strip), transparent), var(--fut-ticks)",
-		"--accent-image": "none",
 		"--edge": "color-mix(in srgb, var(--ink) 58%, var(--accent-surface))",
 		"--control-edge": "var(--fut-frame)",
 		"--panel-edge": "var(--bw) solid var(--fut-frame)",
@@ -500,8 +424,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--press-fill": "var(--crust)",
 		"--card-hover-fill":
 			"color-mix(in srgb, var(--crust) 30%, var(--panel-surface))",
-		"--accent-hover-fill": "var(--accent-surface)",
-		"--accent-press-fill": "var(--accent-surface)",
 		"--shadow-hard":
 			"2px 2px 0 color-mix(in srgb, var(--accent-surface) 24%, transparent)",
 		"--shadow-hard-lg":
@@ -513,14 +435,8 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--input-shadow": "var(--shadow-well)",
 		"--button-hover-shadow":
 			"2px 2px 0 color-mix(in srgb, var(--accent-surface) 38%, transparent)",
-		"--button-press-shadow": "none",
-		"--label-shadow": "none",
-		"--backdrop": "none",
 		"--scrollbar-size": "10px",
-		"--scrollbar-radius": "0px",
 		"--scrollbar-thumb": "var(--accent-surface)",
-		"--scrollbar-thumb-image": "none",
-		"--scrollbar-thumb-line": "2px solid transparent",
 		"--scrollbar-track": "var(--page-surface)",
 	},
 };

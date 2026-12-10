@@ -4,7 +4,7 @@
    figure; import from this barrel so a post never needs the file layout. */
 
 export { Callout, type CalloutKind } from "./kit/callout";
-export { Bars, Sparkline } from "./kit/figures";
+export { Bars, Sparkline, WindowDots } from "./kit/figures";
 export { Chip, Stat } from "./kit/inline_bits";
 export { Panel } from "./kit/panel";
 export { Range } from "./kit/range";

@@ -435,10 +435,6 @@
 	outline-offset: 2px;
 }
 
-[data-style="xp"] .search-field:has(input:focus-visible) {
-	outline-color: var(--focus-ring);
-}
-
 [data-style="xp"]
 	:where(
 		header.nb-chrome,

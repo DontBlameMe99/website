@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { Field, FieldGroup } from "~/lib/theme_labels";
 
 /** The small caps heading above a group of fields. */
 export function GroupLabel({ children }: { children: React.ReactNode }) {
@@ -164,5 +165,63 @@ export function CopyFromSource<T extends string>({
 				{button}
 			</button>
 		</div>
+	);
+}
+
+/** One editor panel: a titled header row over the fields below it. */
+export function EditorPanel({
+	title,
+	blurb,
+	blurbClass,
+	action,
+	children,
+}: {
+	title: string;
+	blurb: React.ReactNode;
+	blurbClass: string;
+	action?: React.ReactNode;
+	children: React.ReactNode;
+}) {
+	return (
+		<section className="nb-panel p-6">
+			<div className="flex flex-wrap items-end justify-between gap-4">
+				<div>
+					<h2 className="text-lg font-extrabold tracking-[-0.02em] text-text">
+						{title}
+					</h2>
+					<p
+						className={`mt-1 ${blurbClass} text-[13px] leading-relaxed text-subtext0`}
+					>
+						{blurb}
+					</p>
+				</div>
+				{action}
+			</div>
+			{children}
+		</section>
+	);
+}
+
+/** The grouped field tables both editors render, one grid per editor. */
+export function FieldGroups<T extends string>({
+	groups,
+	gridClass,
+	renderField,
+}: {
+	groups: FieldGroup<T>[];
+	gridClass: string;
+	renderField: (field: Field<T>) => React.ReactNode;
+}) {
+	return (
+		<>
+			{groups.map((group) => (
+				<div key={group.name} className="mt-6">
+					<GroupLabel>{group.name}</GroupLabel>
+					<div className={`mt-3 ${gridClass}`}>
+						{group.fields.map(renderField)}
+					</div>
+				</div>
+			))}
+		</>
 	);
 }

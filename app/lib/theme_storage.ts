@@ -23,15 +23,21 @@ import {
 const systemMode = (): Mode =>
 	window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 
+/** The pref keys storage holds. The custom theme has its own key and writer. */
+const PREF_KEYS = [
+	"mode",
+	"style",
+	"darkScheme",
+	"lightScheme",
+	"accent",
+] as const;
+
 const readStored = (): StoredPrefs => {
 	try {
-		return {
-			mode: localStorage.getItem(STORAGE_KEYS.mode),
-			style: localStorage.getItem(STORAGE_KEYS.style),
-			darkScheme: localStorage.getItem(STORAGE_KEYS.darkScheme),
-			lightScheme: localStorage.getItem(STORAGE_KEYS.lightScheme),
-			accent: localStorage.getItem(STORAGE_KEYS.accent),
-		};
+		const stored: StoredPrefs = {};
+		for (const key of PREF_KEYS)
+			stored[key] = localStorage.getItem(STORAGE_KEYS[key]);
+		return stored;
 	} catch {
 		// Storage can be blocked. Fall through to the defaults.
 		return {};
@@ -58,11 +64,12 @@ export const storedState = (): ThemeState => {
 
 const writePrefs = (prefs: ThemePrefs) => {
 	try {
-		localStorage.setItem(STORAGE_KEYS.mode, prefs.mode);
-		localStorage.setItem(STORAGE_KEYS.style, prefs.style);
-		localStorage.setItem(STORAGE_KEYS.darkScheme, prefs.darkScheme);
-		localStorage.setItem(STORAGE_KEYS.lightScheme, prefs.lightScheme);
-		localStorage.setItem(STORAGE_KEYS.accent, accentToStored(prefs.accent));
+		const values: Record<keyof ThemePrefs, string> = {
+			...prefs,
+			accent: accentToStored(prefs.accent),
+		};
+		for (const key of PREF_KEYS)
+			localStorage.setItem(STORAGE_KEYS[key], values[key]);
 	} catch {
 		// The theme still applies for this page view.
 	}

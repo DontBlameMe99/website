@@ -1,5 +1,5 @@
 import { SectionLabel } from "~/components/layout/page_header";
-import { useTheme } from "~/lib/theme_provider";
+import { useTheme } from "~/lib/theme_context";
 import { ACCENT_HUES, type AccentHue } from "~/lib/themes";
 import { cn } from "~/lib/utils";
 import { CustomAccent } from "./custom_accent";

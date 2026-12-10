@@ -1,7 +1,7 @@
 import { Callout } from "~/components/post/kit";
 import { PostHeading, Prose } from "~/components/post/prose";
 import { HourAccumulator } from "~/content/experiences/learning_to_learn";
-import type { Section } from "~/lib/post_types";
+import type { Section } from "~/content/posts";
 
 export default function Post() {
 	return (

@@ -1,18 +1,17 @@
 import { describe, expect, test } from "bun:test";
-import { EMPTY_CUSTOM, type ThemeState } from "../lib/custom_theme";
+import { EMPTY_CUSTOM, type ThemeState } from "../lib/custom_theme_state";
 import { createThemeCommands } from "../lib/theme_commands";
 import type { ThemeCommands } from "../lib/theme_context";
 import type { SeedActions, ThemeUpdate } from "../lib/theme_seed_queue";
 import { seedPalette, seedStyle } from "../lib/theme_seeds";
+import { copyPalette, setScheme, setStyle } from "../lib/theme_update";
 import {
-	copyPalette,
 	resetCustom,
 	setPaletteToken,
-	setScheme,
-	setStyle,
+	setSavedScheme,
+	setSavedStyle,
 	setStyleToken,
-} from "../lib/theme_update";
-import { setSavedScheme, setSavedStyle } from "../lib/theme_update_core";
+} from "../lib/theme_update_core";
 import { DEFAULT_PREFS, PALETTE_TOKENS, type ThemePrefs } from "../lib/themes";
 
 const palette = (overrides: Record<string, string> = {}) => {

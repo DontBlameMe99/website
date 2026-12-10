@@ -1,4 +1,4 @@
-import { useTheme } from "~/lib/theme_provider";
+import { useTheme } from "~/lib/theme_context";
 import type { Mode } from "~/lib/themes";
 import { cn } from "~/lib/utils";
 import { ChoiceCard } from "./choice_card";

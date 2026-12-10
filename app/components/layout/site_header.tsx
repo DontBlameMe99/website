@@ -5,7 +5,7 @@ import { GlassMarker } from "~/components/ui/glass_marker";
 import { ScrollProgress } from "~/components/ui/scroll_progress";
 import { useGlassMarker } from "~/hooks/use_glass_marker";
 import { NAV, SITE } from "~/lib/site";
-import { useTheme } from "~/lib/theme_provider";
+import { useTheme } from "~/lib/theme_context";
 import { cn } from "~/lib/utils";
 
 const NAV_ITEMS = NAV.filter((item) => item.to !== "/");

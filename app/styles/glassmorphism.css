@@ -302,7 +302,6 @@
 }
 [data-style="glassmorphism"] .nb-panel {
 	position: relative;
-	border-radius: var(--panel-radius);
 }
 
 [data-style="glassmorphism"] .nb-panel::before {
@@ -327,10 +326,6 @@
 		linear-gradient(#000 0 0);
 	mask-composite: exclude;
 	pointer-events: none;
-}
-
-[data-style="glassmorphism"] .nb-well {
-	border-radius: var(--well-radius);
 }
 
 [data-style="glassmorphism"] .nb-button {

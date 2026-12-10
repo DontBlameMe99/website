@@ -3,7 +3,7 @@ import {
 	ThumbnailPreference,
 	WhatFollowsYou,
 } from "~/content/experiences/switching_from_youtube_to_freetube";
-import type { Section } from "~/lib/post_types";
+import type { Section } from "~/content/posts";
 
 export default function Post() {
 	return (

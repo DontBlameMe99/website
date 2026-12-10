@@ -1,6 +1,6 @@
 import { Callout } from "~/components/post/kit";
 import { PostHeading, PostImage, Prose } from "~/components/post/prose";
-import type { Section } from "~/lib/post_types";
+import type { Section } from "~/content/posts";
 
 export default function Post() {
 	return (

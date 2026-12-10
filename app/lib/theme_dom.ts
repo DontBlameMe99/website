@@ -6,6 +6,7 @@
  */
 import type { ThemeState } from "~/lib/custom_theme_state";
 import {
+	brightnessVars,
 	inkOn,
 	type Mode,
 	PALETTE_TOKENS,
@@ -117,14 +118,8 @@ export const syncChromeColor = () => {
  */
 const writeBrightness = (mode: Mode) => {
 	const root = document.documentElement;
-	root.style.setProperty(
-		"--lightningcss-light",
-		mode === "light" ? "initial" : " ",
-	);
-	root.style.setProperty(
-		"--lightningcss-dark",
-		mode === "dark" ? "initial" : " ",
-	);
+	for (const [token, value] of Object.entries(brightnessVars(mode)))
+		root.style.setProperty(token, value);
 };
 
 const writeTokens = (tokens: Record<string, string> | null) => {

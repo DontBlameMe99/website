@@ -63,11 +63,6 @@
 /* An inventory screen: fixed GUI chrome, palette window bodies, pixel steps. */
 @import "./styles/minecraft.css";
 
-/* Corrections to a style sheet above. Both are unlayered, so only source order
-   separates them: this import must stay after every style sheet. Keep it short —
-   a rule that belongs to a style should live in that style. */
-@import "./styles/late_overrides.css";
-
 /* --- site layers ---------------------------------------------------------
  *
  * The sheets below belong to the site rather than to a style: element defaults,

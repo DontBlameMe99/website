@@ -7,13 +7,10 @@ import type { AccentHue } from "../themes";
 import type { TokenDeclarations } from "./types";
 
 /** Every hue declares the same one declaration, aimed at its own token. */
-const accentTokens = (): Record<AccentHue, TokenDeclarations> => {
-	const tokens = {} as Record<AccentHue, TokenDeclarations>;
-	for (const hue of ACCENT_HUES) {
-		tokens[hue] = { "--accent-surface": `var(--${hue})` };
-	}
-	return tokens;
-};
-
 export const ACCENT_TOKENS: Record<AccentHue, TokenDeclarations> =
-	accentTokens();
+	Object.fromEntries(
+		ACCENT_HUES.map((hue): [AccentHue, TokenDeclarations] => [
+			hue,
+			{ "--accent-surface": `var(--${hue})` },
+		]),
+	) as unknown as Record<AccentHue, TokenDeclarations>;

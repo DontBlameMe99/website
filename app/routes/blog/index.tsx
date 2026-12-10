@@ -1,7 +1,7 @@
 import { PageHeader } from "~/components/layout/page_header";
 import { posts } from "~/lib/posts";
 import { seo } from "~/lib/seo";
-import { useTheme } from "~/lib/theme_provider";
+import { useTheme } from "~/lib/theme_context";
 import { BlogToolbar } from "./blog_toolbar";
 import { PostResults } from "./post_results";
 import { TagFilterRow } from "./tag_filter_row";

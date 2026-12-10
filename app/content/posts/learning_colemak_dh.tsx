@@ -3,7 +3,7 @@ import {
 	LayoutFigure,
 	LearningCurve,
 } from "~/content/experiences/learning_colemak_dh";
-import type { Section } from "~/lib/post_types";
+import type { Section } from "~/content/posts";
 
 export default function Post() {
 	return (

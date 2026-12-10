@@ -1,5 +1,5 @@
 import { SectionLabel } from "~/components/layout/page_header";
-import type { Section } from "~/lib/post_types";
+import type { Section } from "~/content/posts";
 import { formatDate, type Post } from "~/lib/posts";
 import { Toc } from "./toc";
 

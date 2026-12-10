@@ -40,9 +40,8 @@ the same pairs while a visitor paints and saves regardless.
 ## Content
 
 Posts are React components in `app/content/posts/<slug>.tsx`. Each one exports
-`sections` and a default `Post` component that renders it as JSX. Its `meta`
-lives in `app/content/posts/<slug>.meta.ts`, and its slug is listed in
-`app/content/posts/slugs.ts`.
+`sections` and a default `Post` component that renders it as JSX. Its metadata
+lives in the registry in `app/content/posts/index.ts`, keyed by slug.
 
 Figures for a post live in `app/content/experiences/<slug>.tsx` and are imported
 by that post. Images live in `public/posts/<slug>/` and are sized by the post

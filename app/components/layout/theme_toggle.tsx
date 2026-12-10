@@ -1,8 +1,8 @@
 import { Moon, Sun } from "lucide-react";
 import { useRef } from "react";
 import { paintedMode } from "~/lib/theme_dom";
-import { useTheme } from "~/lib/theme_provider";
-import { startLiquidWipe } from "~/lib/theme_wipe";
+import { useTheme } from "~/lib/theme_context";
+import { wipeFrom } from "~/lib/theme_wipe";
 
 /** A square button that spills the next palette in as a liquid blob. */
 export function ThemeToggle() {
@@ -14,11 +14,8 @@ export function ThemeToggle() {
 	const toggle = () => {
 		const button = ref.current;
 		if (!button) return;
-		const rect = button.getBoundingClientRect();
-		startLiquidWipe(
-			rect.left + rect.width / 2,
-			rect.top + rect.height / 2,
-			() => setMode(paintedMode() === "dark" ? "light" : "dark"),
+		wipeFrom(button, () =>
+			setMode(paintedMode() === "dark" ? "light" : "dark"),
 		);
 	};
 	return (

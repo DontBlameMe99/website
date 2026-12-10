@@ -11,13 +11,6 @@
 }
 
 [data-style="material"]
-	.nb-panel:not(
-		[data-style="material"] [data-style]:not([data-style="material"]) *
-	) {
-	border-radius: var(--panel-radius);
-}
-
-[data-style="material"]
 	.nb-button:not(
 		[data-style="material"] [data-style]:not([data-style="material"]) *
 	) {
@@ -129,10 +122,6 @@ html[data-style="material"] header.site-header .nb-button {
 html[data-style="material"] header.site-header > .relative {
 	height: 2px;
 	background: var(--mat-track);
-}
-
-html[data-style="material"] header.site-header > .relative .bg-accent {
-	background-color: var(--accent-surface);
 }
 
 /* --- navigation ---------------------------------------------------------- */

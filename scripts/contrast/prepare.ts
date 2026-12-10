@@ -2,7 +2,8 @@ import { DEFAULT_PREFS, STORAGE_KEYS } from "../../app/lib/themes";
 import type { Chrome } from "./chrome";
 import { callInPage, FRAME_WAIT, runInPage, scriptLiteral } from "./inject";
 import type { Combo } from "./jobs";
-import { finishAnimations, unpinSticky } from "./scan";
+import { finishAnimations } from "./animations";
+import { unpinSticky } from "./pinning";
 
 /** Lazy images start as they come near the viewport and can change the height. */
 const SETTLE_PASSES = 4;

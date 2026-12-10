@@ -1,4 +1,4 @@
-import { postSlugs } from "../../app/content/posts/slugs";
+import { postSlugs } from "../../app/content/posts";
 import { PAGES } from "../../app/lib/site";
 import { ACCENT_HUES, SCHEMES, STYLES } from "../../app/lib/themes";
 import type { Plan, PlanCombo } from "./plan-types";

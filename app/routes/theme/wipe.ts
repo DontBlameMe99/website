@@ -1,17 +1,4 @@
-import { startLiquidWipe } from "~/lib/theme_wipe";
-
-/**
- * A theme change paints from the middle of the element that was clicked, so the
- * wipe looks like it spills out of the card.
- */
-export function wipeFrom(element: HTMLElement, apply: () => void) {
-	const rect = element.getBoundingClientRect();
-	startLiquidWipe(
-		rect.left + rect.width / 2,
-		rect.top + rect.height / 2,
-		apply,
-	);
-}
+import { wipeFrom } from "~/lib/theme_wipe";
 
 /**
  * Picking the palette of the other brightness only saves it for later, so there

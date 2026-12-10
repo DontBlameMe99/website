@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import { Bars, Chip, Panel } from "~/components/post/kit";
+import { Bars, Chip, Panel, WindowDots } from "~/components/post/kit";
 import { cn } from "~/lib/utils";
 
 /* Two figures for the backups post. Each one owns its state and never touches
@@ -29,20 +29,6 @@ const mix = (color: string, percent: number) =>
 	`color-mix(in srgb, ${color} ${percent}%, transparent)`;
 
 /* --- shared chrome ------------------------------------------------------- */
-
-function WindowDots() {
-	return (
-		<span className="flex items-center gap-1">
-			{["--traffic-red", "--traffic-yellow", "--traffic-green"].map((token) => (
-				<span
-					key={token}
-					className="size-2 ring-1 ring-black/20"
-					style={{ background: `var(${token})` }}
-				/>
-			))}
-		</span>
-	);
-}
 
 const RETENTION = [
 	{ label: "daily", value: 60 },

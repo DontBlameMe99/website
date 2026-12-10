@@ -1,7 +1,5 @@
 export const SITE = {
 	name: "DontBlameMe",
-	handle: "dbm",
-	tagline: "Self-taught developer. Privacy, Linux, and open source.",
 	url: "https://dontblameme.dev",
 	description:
 		"Personal site and blog of DontBlameMe: self-taught developer writing about privacy, Linux, NixOS, note taking and whatever else survives the tinkering.",

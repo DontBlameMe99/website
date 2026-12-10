@@ -16,6 +16,7 @@ function Selected() {
 export function ChoiceCard({
 	selected,
 	onClick,
+	onIntent,
 	scope,
 	style,
 	dataScheme,
@@ -26,6 +27,8 @@ export function ChoiceCard({
 }: {
 	selected: boolean;
 	onClick: React.MouseEventHandler<HTMLButtonElement>;
+	/** Fired on hover and focus, in time to warm a lazy stylesheet. */
+	onIntent?: () => void;
 	scope?: ChoiceScope;
 	style?: React.CSSProperties;
 	dataScheme?: string;
@@ -39,6 +42,8 @@ export function ChoiceCard({
 			type="button"
 			aria-pressed={selected}
 			onClick={onClick}
+			onMouseEnter={onIntent}
+			onFocus={onIntent}
 			{...scope}
 			data-scheme={dataScheme}
 			data-style={dataStyle}

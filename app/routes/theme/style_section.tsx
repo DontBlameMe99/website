@@ -6,7 +6,8 @@ import { ChoiceCard } from "./choice_card";
 import { CustomStyleCard } from "./custom_style_card";
 import { accentScope } from "./preview_scope";
 import { StylePreview } from "./style_preview";
-import { wipeFrom } from "~/lib/theme_wipe";
+import { wipeFrom } from "~/lib/wipe_lazy";
+import { ensureStyleCss } from "~/lib/style_css";
 
 function StyleOption({ option }: { option: Style }) {
 	const { style, scheme, accent, setStyle } = useTheme();
@@ -15,6 +16,7 @@ function StyleOption({ option }: { option: Style }) {
 	return (
 		<ChoiceCard
 			selected={active}
+			onIntent={() => void ensureStyleCss(option.id)}
 			onClick={(event) => {
 				if (active) return;
 				wipeFrom(event.currentTarget, () => setStyle(option.id));

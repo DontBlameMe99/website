@@ -5,7 +5,7 @@ import {
 	MonitorPlay,
 	X,
 } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { useInViewOnce } from "~/hooks/use_inview_once";
 import { Chip, Panel } from "~/components/post/kit";
 
 const RED = "var(--red)";
@@ -18,7 +18,7 @@ const DESTINATIONS = [
 ];
 
 export function WhatFollowsYou() {
-	const reduced = useReducedMotion();
+	const { ref: figRef, inView } = useInViewOnce<HTMLDivElement>();
 
 	return (
 		<Panel
@@ -41,52 +41,50 @@ export function WhatFollowsYou() {
 				</Chip>
 			</div>
 
-			<svg
-				aria-hidden
-				className="block h-12 w-full"
-				viewBox="0 0 100 100"
-				preserveAspectRatio="none"
-			>
-				{[16, 50, 84].map((target, index) => (
-					<motion.path
-						key={target}
-						d={`M50 0 C 50 52, ${target} 48, ${target} 100`}
-						fill="none"
-						stroke={RED}
-						strokeOpacity={0.6}
-						strokeWidth={1}
-						vectorEffect="non-scaling-stroke"
-						initial={reduced ? undefined : { pathLength: 0 }}
-						whileInView={reduced ? undefined : { pathLength: 1 }}
-						viewport={{ once: true, margin: "-40px" }}
-						transition={{
-							duration: reduced ? 0 : 0.6,
-							delay: reduced ? 0 : index * 0.1,
-							ease: [0.22, 1, 0.36, 1],
-						}}
-					/>
-				))}
-			</svg>
+			<div ref={figRef}>
+				<svg
+					aria-hidden
+					className="block h-12 w-full"
+					viewBox="0 0 100 100"
+					preserveAspectRatio="none"
+				>
+					{[16, 50, 84].map((target, index) => (
+						<path
+							key={target}
+							d={`M50 0 C 50 52, ${target} 48, ${target} 100`}
+							fill="none"
+							stroke={RED}
+							strokeOpacity={0.6}
+							strokeWidth={1}
+							vectorEffect="non-scaling-stroke"
+							pathLength={1}
+							style={{
+								strokeDasharray: 1,
+								strokeDashoffset: inView ? 0 : 1,
+								transition: `stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1) ${index * 100}ms`,
+							}}
+						/>
+					))}
+				</svg>
 
-			<div className="grid grid-cols-3 gap-1.5">
-				{DESTINATIONS.map((site, index) => (
-					<motion.div
-						key={site.label}
-						initial={reduced ? false : { opacity: 0, y: 6 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true, margin: "-40px" }}
-						transition={{
-							duration: reduced ? 0 : 0.35,
-							delay: reduced ? 0 : 0.1 + index * 0.08,
-						}}
-						className="min-w-0 border border-border/70 bg-base/40 px-1.5 py-1.5 text-center"
-					>
-						<div className="truncate  text-[11px] text-red">{site.label}</div>
-						<div className="truncate  text-[9px] text-overlay1">
-							{site.note}
+				<div className="grid grid-cols-3 gap-1.5">
+					{DESTINATIONS.map((site, index) => (
+						<div
+							key={site.label}
+							style={{
+								opacity: inView ? 1 : 0,
+								transform: inView ? "translateY(0)" : "translateY(6px)",
+								transition: `opacity 350ms ease-out ${100 + index * 80}ms, transform 350ms ease-out ${100 + index * 80}ms`,
+							}}
+							className="min-w-0 border border-border/70 bg-base/40 px-1.5 py-1.5 text-center"
+						>
+							<div className="truncate  text-[11px] text-red">{site.label}</div>
+							<div className="truncate  text-[9px] text-overlay1">
+								{site.note}
+							</div>
 						</div>
-					</motion.div>
-				))}
+					))}
+				</div>
 			</div>
 
 			<div className="mt-3 border border-border/70 bg-surface0/30 p-2.5">
@@ -116,15 +114,8 @@ export function WhatFollowsYou() {
 /* -------------------------------------------------- thumbnail preference */
 
 function Clickbait() {
-	const reduced = useReducedMotion();
-
 	return (
-		<motion.div
-			className="absolute inset-0"
-			initial={reduced ? false : { opacity: 0, scale: 1.03 }}
-			animate={{ opacity: 1, scale: 1 }}
-			transition={{ duration: reduced ? 0 : 0.22 }}
-		>
+		<div className="absolute inset-0 animate-[enter_220ms_ease-out_both] [--anim-from:scale(1.03)]">
 			<div
 				aria-hidden
 				className="absolute inset-0"
@@ -157,20 +148,13 @@ function Clickbait() {
 			<span className="absolute bottom-[6%] right-[4%]  bg-crust/95 px-1  text-[9px] text-text">
 				0:03
 			</span>
-		</motion.div>
+		</div>
 	);
 }
 
 function VideoFrame() {
-	const reduced = useReducedMotion();
-
 	return (
-		<motion.div
-			className="absolute inset-0 bg-[var(--crust)]"
-			initial={reduced ? false : { opacity: 0 }}
-			animate={{ opacity: 1 }}
-			transition={{ duration: reduced ? 0 : 0.22 }}
-		>
+		<div className="absolute inset-0 bg-[var(--crust)] animate-[enter_220ms_ease-out_both]">
 			<div
 				aria-hidden
 				className="absolute inset-0"
@@ -198,7 +182,7 @@ function VideoFrame() {
 			<span className="absolute bottom-[6%] right-[4%]  bg-crust/80 px-1  text-[9px] text-overlay1">
 				04:12
 			</span>
-		</motion.div>
+		</div>
 	);
 }
 

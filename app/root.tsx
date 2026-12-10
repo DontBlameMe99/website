@@ -30,7 +30,7 @@ export const meta = () => seo({ title: SITE.name });
 
 export const links = () => [
 	{ rel: "icon", href: "/images/logo.svg", type: "image/svg+xml" },
-	{ rel: "apple-touch-icon", href: "/images/avatar-square.png" },
+	{ rel: "apple-touch-icon", href: "/images/apple-touch-icon.png" },
 	{
 		rel: "alternate",
 		type: "application/rss+xml",

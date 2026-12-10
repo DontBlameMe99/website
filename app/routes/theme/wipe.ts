@@ -1,4 +1,4 @@
-import { wipeFrom } from "~/lib/theme_wipe";
+import { wipeFrom } from "~/lib/wipe_lazy";
 
 /**
  * Picking the palette of the other brightness only saves it for later, so there

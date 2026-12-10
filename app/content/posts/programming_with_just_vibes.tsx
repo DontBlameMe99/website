@@ -240,7 +240,7 @@ export default function Post() {
 			</p>
 			<p>This would look something like this:</p>
 			<PostImage
-				src="/posts/programming_with_just_vibes/vscode_agent_sidebar.png"
+				src="/posts/programming_with_just_vibes/vscode_agent_sidebar.webp"
 				avifSrcSet="/posts/programming_with_just_vibes/vscode_agent_sidebar-640.avif 640w, /posts/programming_with_just_vibes/vscode_agent_sidebar-960.avif 960w, /posts/programming_with_just_vibes/vscode_agent_sidebar-1440.avif 1440w"
 				alt="Image of a VSCode agent sidebar"
 				width={1440}

@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Panel } from "~/components/post/kit";
 
@@ -118,7 +117,9 @@ export function McpContextComparison() {
 }
 
 export function InlineAutocomplete() {
-	const reduced = useReducedMotion();
+	const reduced =
+		typeof window !== "undefined" &&
+		window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 	const [typed, setTyped] = useState(0);
 	const [accepted, setAccepted] = useState(false);
 	const [fading, setFading] = useState(false);
@@ -154,7 +155,7 @@ export function InlineAutocomplete() {
 
 	return (
 		<Panel title="posts.ts">
-			<motion.div
+			<div
 				className="flex min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap font-mono text-xs leading-relaxed"
 				role="img"
 				aria-label={
@@ -162,9 +163,10 @@ export function InlineAutocomplete() {
 						? `The suggestion was accepted: ${ACCEPTED}`
 						: `Typing code, with the inline suggestion ${SUGGESTION.trim()}`
 				}
-				initial={false}
-				animate={{ opacity: fading ? 0 : 1 }}
-				transition={{ duration: reduced ? 0 : 0.24, ease: "easeInOut" }}
+				style={{
+					opacity: fading ? 0 : 1,
+					transition: "opacity 240ms ease-in-out",
+				}}
 			>
 				<code
 					style={{
@@ -180,41 +182,29 @@ export function InlineAutocomplete() {
 					{TYPED.slice(0, typed)}
 					{!accepted ? <span className="text-text">▏</span> : null}
 					{ghost || accepted ? (
-						<motion.span
+						<span
 							key={accepted ? "accepted" : "ghost"}
-							initial={{ opacity: 0 }}
-							animate={{ opacity: 1 }}
-							transition={{
-								duration: reduced ? 0 : 0.16,
-								ease: "easeInOut",
-							}}
-							className={accepted ? "text-text" : "text-accent"}
+							className={`${accepted ? "text-text" : "text-accent"} animate-[enter_160ms_ease-out_both]`}
 						>
 							{SUGGESTION}
-						</motion.span>
+						</span>
 					) : null}
 				</code>
 				{ghost || accepted ? (
-					<motion.span
+					<span
 						aria-hidden
-						className={`inline-flex h-5 shrink-0 items-center justify-center nb-line px-2 font-mono text-[10px] leading-none text-on-accent ${
+						className={`inline-flex h-5 shrink-0 items-center justify-center nb-line px-2 font-mono text-[10px] leading-none text-on-accent transition-transform duration-120 ease-in-out ${
 							accepted ? "" : "nb-shadow-sm"
 						}`}
-						style={{ background: "var(--accent-surface)" }}
-						initial={false}
-						animate={{
-							y: accepted ? 1 : 0,
-							scale: accepted ? 0.94 : 1,
-						}}
-						transition={{
-							duration: reduced ? 0 : 0.12,
-							ease: "easeInOut",
+						style={{
+							background: "var(--accent-surface)",
+							transform: accepted ? "translateY(1px) scale(0.94)" : "none",
 						}}
 					>
 						TAB
-					</motion.span>
+					</span>
 				) : null}
-			</motion.div>
+			</div>
 		</Panel>
 	);
 }

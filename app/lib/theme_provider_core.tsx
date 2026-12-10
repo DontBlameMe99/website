@@ -7,6 +7,7 @@ import {
 	paintedByBootScript,
 	syncChromeColor,
 } from "~/lib/theme_dom";
+import { ensureStyleCss, styleCssReady } from "~/lib/style_css";
 import {
 	discardQueue,
 	jobFor,
@@ -42,8 +43,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		const next = storedState();
 		latest.current = next;
 		setState(next);
-		if (paintedByBootScript(next)) syncChromeColor();
-		else applyTheme(next);
+		if (paintedByBootScript(next)) {
+			syncChromeColor();
+			// The boot script already inserted the saved style's sheet.
+			void ensureStyleCss(next.prefs.style);
+		} else {
+			void ensureStyleCss(next.prefs.style).then(() => {
+				if (latest.current === next) applyTheme(next);
+			});
+		}
 	}, []);
 
 	useEffect(() => {
@@ -53,8 +61,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		const adoptStored = () => {
 			const next = storedState();
 			latest.current = next;
-			applyTheme(next);
-			setState(next);
+			void ensureStyleCss(next.prefs.style).then(() => {
+				// A newer change may have landed while the sheet loaded.
+				if (latest.current !== next) return;
+				applyTheme(next);
+				setState(next);
+			});
 		};
 		const onStorage = (event: StorageEvent) => {
 			if (event.key && !THEME_KEYS.has(event.key)) return;
@@ -103,9 +115,20 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 					// A rejected or unchanged update must not repaint or write storage.
 					if (next === latest.current) return;
 					latest.current = next;
-					applyTheme(next);
-					writeState(next);
-					setState(next);
+					const apply = () => {
+						applyTheme(next);
+						writeState(next);
+						setState(next);
+					};
+					// A style whose sheet is still loading waits for it, so the
+					// flip never paints without its rules. Loaded styles stay
+					// synchronous inside the view transition.
+					if (styleCssReady(next.prefs.style)) apply();
+					else
+						void ensureStyleCss(next.prefs.style).then(() => {
+							// A newer click may have landed while the sheet loaded.
+							if (latest.current === next) apply();
+						});
 				},
 			),
 			() => active.current,

@@ -11,6 +11,8 @@ export { ROOT_STYLE_TOKENS } from "./theme_catalog/root_tokens";
 export { STYLE_TOKENS_BY_ID } from "./theme_catalog/style_tokens";
 export {
 	SCHEME_TOKENS,
+	coreThemeTokenBlocks,
+	styleTokenBlocks,
 	themeTokenBlocks,
 } from "./theme_catalog/token_blocks";
 export type {

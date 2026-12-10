@@ -2,7 +2,7 @@ import { Moon, Sun } from "lucide-react";
 import { useRef } from "react";
 import { paintedMode } from "~/lib/theme_dom";
 import { useTheme } from "~/lib/theme_context";
-import { wipeFrom } from "~/lib/theme_wipe";
+import { preloadWipe, wipeFrom } from "~/lib/wipe_lazy";
 
 /** A square button that spills the next palette in as a liquid blob. */
 export function ThemeToggle() {
@@ -23,6 +23,8 @@ export function ThemeToggle() {
 			ref={ref}
 			type="button"
 			onClick={toggle}
+			onMouseEnter={preloadWipe}
+			onFocus={preloadWipe}
 			aria-label={label}
 			title={label}
 			className="nb-button h-9 w-9 shrink-0 justify-center p-0"

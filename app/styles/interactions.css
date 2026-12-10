@@ -114,6 +114,17 @@
 	}
 }
 
+/* A typing cursor: mostly on, dipping out once a second. */
+@keyframes blink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.1;
+	}
+}
+
 /* The selected mark pops in on the theme page. */
 .chip-in {
 	--anim-from: scale(0.9);

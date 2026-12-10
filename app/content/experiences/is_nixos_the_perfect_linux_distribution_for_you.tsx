@@ -1,5 +1,4 @@
 import { Layers, Plus, Terminal } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import {
 	Callout,
@@ -73,7 +72,6 @@ const CONFIG_TOGGLE = "programs.obs-studio.enable = true;";
 const CONFIG_TAIL = ["}"];
 
 function ConfigFile({ on }: { on: boolean }) {
-	const reduced = useReducedMotion();
 	const [typed, setTyped] = useState(0);
 
 	useEffect(() => {
@@ -81,6 +79,9 @@ function ConfigFile({ on }: { on: boolean }) {
 			setTyped(0);
 			return;
 		}
+		const reduced = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
 		if (reduced) {
 			setTyped(CONFIG_TOGGLE.length);
 			return;
@@ -93,7 +94,7 @@ function ConfigFile({ on }: { on: boolean }) {
 			if (count >= CONFIG_TOGGLE.length) window.clearInterval(timer);
 		}, 24);
 		return () => window.clearInterval(timer);
-	}, [on, reduced]);
+	}, [on]);
 
 	const visible = CONFIG_TOGGLE.slice(0, typed);
 	const typing = on && typed < CONFIG_TOGGLE.length;
@@ -117,35 +118,24 @@ function ConfigFile({ on }: { on: boolean }) {
 							</div>
 						))}
 						{on ? (
-							<motion.div
-								initial={reduced ? false : { opacity: 0, y: -3 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={{ duration: 0.2 }}
-								className="flex gap-2 rounded-none border-l-2 border-green/60 bg-green/5 px-1"
-							>
+							<div className="flex gap-2 rounded-none border-l-2 border-green/60 bg-green/5 px-1 animate-[enter_200ms_ease-out_both] [--anim-from:translateY(-3px)]">
 								<span className="w-4 shrink-0 select-none text-right text-text">
 									{toggleNumber}
 								</span>
 								<span className="w-2 shrink-0 select-none text-text">+</span>
 								<span className="whitespace-pre text-text">
 									{visible}
-									<motion.span
+									<span
 										aria-hidden="true"
-										className="text-text"
-										animate={reduced ? undefined : { opacity: [1, 0.1, 1] }}
-										transition={
-											reduced
-												? undefined
-												: { duration: 1, repeat: Infinity, ease: "linear" }
-										}
+										className="text-text animate-[blink_1s_linear_infinite]"
 									>
 										{typing ? "▌" : ""}
-									</motion.span>
+									</span>
 									<span className="invisible" aria-hidden="true">
 										{CONFIG_TOGGLE.slice(typed)}
 									</span>
 								</span>
-							</motion.div>
+							</div>
 						) : null}
 						{CONFIG_TAIL.map((line, index) => (
 							<div key={`tail-${index}`} className="flex gap-2 px-1">

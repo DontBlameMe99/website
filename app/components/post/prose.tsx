@@ -80,7 +80,7 @@ export function PostImage({
 					<picture>
 						<source
 							srcSet={avifSrcSet}
-							sizes="(max-width: 768px) calc(100vw - 64px), 700px"
+							sizes="(max-width: 768px) calc(100vw - 40px), 700px"
 							type="image/avif"
 						/>
 						{image}

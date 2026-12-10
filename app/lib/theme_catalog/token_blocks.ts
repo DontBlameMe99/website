@@ -48,3 +48,27 @@ export function themeTokenBlocks(): ThemeTokenBlock[] {
 		{ selector: ":root", declarations: { "--focus-ring": "var(--ink)" } },
 	];
 }
+
+/** The 8 non-default styles ship in lazily loaded sheets (see vite.config.ts). */
+const LAZY_STYLE_BLOCK = (id: string) => `[data-style="${id}"]`;
+
+/** Blocks that belong to one lazy style: its token block, plus the xp dark link. */
+export function styleTokenBlocks(styleId: string): ThemeTokenBlock[] {
+	return themeTokenBlocks().filter(
+		(block) =>
+			block.selector === LAZY_STYLE_BLOCK(styleId) ||
+			(styleId === "xp" && block.selector === '.dark[data-style="xp"]'),
+	);
+}
+
+/** Every block except the lazy style blocks, for the core stylesheet. */
+export function coreThemeTokenBlocks(coreStyleId: string): ThemeTokenBlock[] {
+	const lazy = new Set(
+		STYLE_META.map((style) => style.id).filter((id) => id !== coreStyleId),
+	);
+	return themeTokenBlocks().filter(
+		(block) =>
+			![...lazy].some((id) => block.selector === LAZY_STYLE_BLOCK(id)) &&
+			(block.selector !== '.dark[data-style="xp"]' || !lazy.has("xp")),
+	);
+}

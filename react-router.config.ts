@@ -4,14 +4,17 @@ import { PAGES } from "./app/lib/site";
 
 export default {
 	ssr: false,
-	prerender() {
-		return [
-			...PAGES,
-			"/404",
-			"/rss.xml",
-			"/atom.xml",
-			"/sitemap.xml",
-			...postSlugs.map((slug) => `/blog/${slug}`),
-		];
+	prerender: {
+		paths() {
+			return [
+				...PAGES,
+				"/404",
+				"/rss.xml",
+				"/atom.xml",
+				"/sitemap.xml",
+				...postSlugs.map((slug) => `/blog/${slug}`),
+			];
+		},
+		concurrency: 4,
 	},
 } satisfies Config;

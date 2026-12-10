@@ -1,5 +1,5 @@
 import { Activity } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { useInViewOnce } from "~/hooks/use_inview_once";
 import { useState } from "react";
 import { Chip, Panel, Switch } from "~/components/post/kit";
 import { cn } from "~/lib/utils";
@@ -79,7 +79,6 @@ function moveWords(dr: number, dc: number) {
 }
 
 function LayoutBoard({ colemak }: { colemak: boolean }) {
-	const reduced = useReducedMotion();
 	const [selected, setSelected] = useState("d");
 
 	const cells = cellsOf(colemak ? COLEMAK_ROWS : QWERTY_ROWS);
@@ -127,15 +126,14 @@ function LayoutBoard({ colemak }: { colemak: boolean }) {
 						const finger = FINGERS[FINGER_BY_COL[cell.col]];
 						const active = cell.letter === selected;
 						return (
-							<motion.button
+							<button
 								key={cell.id}
 								type="button"
-								layout={!reduced}
 								onClick={() => setSelected(cell.letter as string)}
 								aria-pressed={active}
 								aria-label={`${cell.letter}, ${ROW_NAMES[cell.row]} row, ${finger.label}`}
 								className={cn(
-									"relative h-7 border  text-[11px] leading-none sm:h-8",
+									"relative h-7 border text-[11px] leading-none transition-[background-color,border-color,box-shadow,color] duration-150 sm:h-8",
 									active && "z-10",
 								)}
 								style={{
@@ -152,11 +150,6 @@ function LayoutBoard({ colemak }: { colemak: boolean }) {
 									color: active ? "var(--on-accent)" : "var(--text)",
 									boxShadow: active ? `0 0 0 1px ${finger.color}` : undefined,
 								}}
-								transition={
-									reduced
-										? { duration: 0 }
-										: { type: "spring" as const, stiffness: 380, damping: 32 }
-								}
 							>
 								<span className="flex h-full items-center justify-center">
 									{cell.letter}
@@ -168,7 +161,7 @@ function LayoutBoard({ colemak }: { colemak: boolean }) {
 										style={{ background: "currentColor", opacity: 0.55 }}
 									/>
 								) : null}
-							</motion.button>
+							</button>
 						);
 					})}
 				</div>
@@ -317,7 +310,7 @@ const AREA_PATH = [
 const PHASE_NOTE = "six weeks in: 65–70 wpm. Old speed not back yet.";
 
 export function LearningCurve() {
-	const reduced = useReducedMotion();
+	const { ref: chartRef, inView } = useInViewOnce<HTMLDivElement>();
 
 	return (
 		<Panel
@@ -333,7 +326,7 @@ export function LearningCurve() {
 				</span>
 			</div>
 
-			<div className="relative mt-1">
+			<div ref={chartRef} className="relative mt-1">
 				<svg
 					viewBox={`0 0 ${CHART_W} ${CHART_H}`}
 					className="h-[110px] w-full"
@@ -356,7 +349,7 @@ export function LearningCurve() {
 						vectorEffect="non-scaling-stroke"
 						opacity={0.7}
 					/>
-					<motion.path
+					<path
 						d={CURVE_PATH}
 						fill="none"
 						stroke={ACCENT}
@@ -364,12 +357,12 @@ export function LearningCurve() {
 						strokeLinecap="round"
 						strokeLinejoin="round"
 						vectorEffect="non-scaling-stroke"
-						initial={reduced ? false : { pathLength: 0 }}
-						whileInView={{ pathLength: 1 }}
-						viewport={{ once: true, margin: "-40px" }}
-						transition={{
-							duration: reduced ? 0 : 1.4,
-							ease: [0.22, 1, 0.36, 1],
+						pathLength={1}
+						style={{
+							strokeDasharray: 1,
+							strokeDashoffset: inView ? 0 : 1,
+							transition:
+								"stroke-dashoffset 1400ms cubic-bezier(0.22, 1, 0.36, 1)",
 						}}
 					/>
 				</svg>

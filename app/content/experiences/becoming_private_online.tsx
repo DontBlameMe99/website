@@ -1,5 +1,4 @@
 import { Globe, UserRound } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Chip, Switch } from "~/components/post/kit";
 
 /* The alias switch for "Becoming private online". Every label below is either a
@@ -12,20 +11,12 @@ function Fill({
 	value: number;
 	accent?: string;
 }) {
-	const reduced = useReducedMotion();
 	const clamped = Math.max(0, Math.min(100, value));
 	return (
 		<div className="h-1.5 overflow-hidden bg-surface0" aria-hidden>
-			<motion.div
-				className="h-full"
-				style={{ background: accent }}
-				initial={false}
-				animate={{ width: `${clamped}%` }}
-				transition={
-					reduced
-						? { duration: 0.15 }
-						: { type: "spring", stiffness: 170, damping: 24, mass: 0.6 }
-				}
+			<div
+				className="h-full transition-[width] duration-300 ease-out"
+				style={{ background: accent, width: `${clamped}%` }}
 			/>
 		</div>
 	);
@@ -34,8 +25,6 @@ function Fill({
 const SITES = ["site 01", "site 02", "site 03", "site 04", "site 05"];
 
 export function IdentitySplit() {
-	const reduced = useReducedMotion();
-
 	return (
 		<Switch
 			off="one e-mail: one address"
@@ -65,9 +54,8 @@ export function IdentitySplit() {
 
 						<ul className="space-y-1">
 							{SITES.map((site, index) => (
-								<motion.li
+								<li
 									key={site}
-									layout={!reduced}
 									className="flex items-center gap-2 border border-border/60 px-2 py-1.5"
 								>
 									<Globe className="size-3 shrink-0 text-overlay1" />
@@ -76,23 +64,18 @@ export function IdentitySplit() {
 									</span>
 									<span className="min-w-4 flex-1 rounded-none border-t border-dashed border-border/70" />
 									<span className="relative inline-flex shrink-0 overflow-hidden">
-										<AnimatePresence mode="popLayout" initial={false}>
-											<motion.span
-												key={separate ? "alias" : "shared"}
-												initial={reduced ? false : { y: 10, opacity: 0 }}
-												animate={{ y: 0, opacity: 1 }}
-												exit={reduced ? { opacity: 0 } : { y: -10, opacity: 0 }}
-												transition={{ duration: 0.18 }}
-											>
-												<Chip accent={accent}>
-													{separate
-														? `alias ${String(index + 1).padStart(2, "0")}`
-														: "one address"}
-												</Chip>
-											</motion.span>
-										</AnimatePresence>
+										<span
+											key={separate ? "alias" : "shared"}
+											className="animate-[enter_180ms_ease-out_both] [--anim-from:translateY(10px)]"
+										>
+											<Chip accent={accent}>
+												{separate
+													? `alias ${String(index + 1).padStart(2, "0")}`
+													: "one address"}
+											</Chip>
+										</span>
 									</span>
-								</motion.li>
+								</li>
 							))}
 						</ul>
 

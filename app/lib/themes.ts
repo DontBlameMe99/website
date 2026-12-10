@@ -110,6 +110,36 @@ export const DEFAULT_PREFS = {
 	accent: { kind: "hue", hue: "mauve" },
 } as const satisfies ThemePrefs;
 
+/**
+ * Per-style stylesheet URLs for the 8 non-default styles, injected by the build
+ * (vite.config.ts). Empty outside a Vite build, where the core sheet is all
+ * there is. The default style, neobrutalist, ships in the core sheet.
+ */
+export const STYLE_CSS_URLS: Partial<Record<StyleId, string>> =
+	import.meta.env?.DB_STYLE_CSS_URLS ?? {};
+
+/**
+ * Cascade slots from app.css: these five sheets sit before shared_controls.css
+ * and lose ties to it, so their links go before the core sheet. The other three
+ * sit after it and win ties, so their links append to the head instead.
+ */
+export const STYLES_BEFORE_SHARED: StyleId[] = [
+	"futuristic",
+	"flat",
+	"glassmorphism",
+	"xp",
+	"skeuomorphic",
+];
+export const STYLES_AFTER_SHARED: StyleId[] = [
+	"material",
+	"msdos",
+	"minecraft",
+];
+export const LAZY_STYLES: StyleId[] = [
+	...STYLES_BEFORE_SHARED,
+	...STYLES_AFTER_SHARED,
+];
+
 const isMode = (value: unknown): value is Mode =>
 	value === "dark" || value === "light";
 
@@ -370,6 +400,33 @@ export const themeBootScript = `
 					? DEFAULT_PREFS.accent.hue
 					: "mauve",
 			)};
+		}
+		/* The saved style's sheet is split out of the core bundle. Insert its
+		   link now, while the parser is blocked here, so it lands before first
+		   paint. The slot matches app.css: styles before shared_controls.css
+		   insert before the core sheet, the rest append to the head. */
+		var styleUrls = ${JSON.stringify(STYLE_CSS_URLS)};
+		var beforeShared = ${JSON.stringify(STYLES_BEFORE_SHARED)};
+		var coreSheet = document.querySelector('link[rel="stylesheet"]');
+		var loadStyleSheet = function (id) {
+			var href = styleUrls[id];
+			if (!href) return;
+			if (document.querySelector('link[data-style-css="' + id + '"]')) return;
+			var link = document.createElement('link');
+			link.rel = 'stylesheet';
+			link.href = href;
+			link.dataset.styleCss = id;
+			if (beforeShared.indexOf(id) !== -1 && coreSheet && coreSheet.parentNode) {
+				coreSheet.parentNode.insertBefore(link, coreSheet);
+			} else {
+				document.head.appendChild(link);
+			}
+		};
+		if (window.location.pathname === '/theme' || window.location.pathname === '/theme/') {
+			var allStyles = ${JSON.stringify(LAZY_STYLES)};
+			for (var i = 0; i < allStyles.length; i++) loadStyleSheet(allStyles[i]);
+		} else {
+			loadStyleSheet(style);
 		}
 	})();
 `;

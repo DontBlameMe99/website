@@ -65,8 +65,29 @@ for (const page of PAGES) {
 	let html = readFileSync(path, "utf8");
 	const before = html.length;
 	html = html.replace(/<link\b[^>]*\brel="modulepreload"[^>]*\/?>/gi, "");
-	// codeql[js/incomplete-multi-character-sanitization] Input is React Router's own prerender output from this repo's source, with no user-controlled content.
-	html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, "");
+	// Remove every script element by scanning tag boundaries on a lowercased
+	// copy. A regex filter would need to prove it matches every end-tag form;
+	// slicing between real tag bounds needs no such proof.
+	const lower = html.toLowerCase();
+	let stripped = "";
+	let cursor = 0;
+	for (;;) {
+		const start = lower.indexOf("<script", cursor);
+		if (start === -1) {
+			stripped += html.slice(cursor);
+			break;
+		}
+		const openEnd = html.indexOf(">", start);
+		const closeStart = openEnd === -1 ? -1 : lower.indexOf("</script", openEnd);
+		const closeEnd = closeStart === -1 ? -1 : html.indexOf(">", closeStart);
+		if (closeEnd === -1) {
+			stripped += html.slice(cursor);
+			break;
+		}
+		stripped += html.slice(cursor, start);
+		cursor = closeEnd + 1;
+	}
+	html = stripped;
 	html = html.replace(
 		/(<link\b[^>]*rel="stylesheet"[^>]*\/?>)/i,
 		(match) => `${match}${keepers}`,

@@ -15,15 +15,29 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--well-edge": "var(--bw) solid var(--edge)",
 		"--button-edge": "var(--bw) solid var(--edge)",
 		"--button-weight": "800",
-		"--shadow-hard": "7px 7px 0 var(--ink)",
-		"--shadow-hard-lg": "11px 11px 0 var(--ink)",
-		"--shadow-hard-sm": "4px 4px 0 var(--ink)",
+		"--shadow-hard": "7px 7px 0 light-dark(var(--ink), var(--accent-surface))",
+		"--shadow-hard-lg":
+			"11px 11px 0 light-dark(var(--ink), var(--accent-surface))",
+		"--shadow-hard-sm":
+			"4px 4px 0 light-dark(var(--ink), var(--accent-surface))",
 		"--shadow-well":
 			"inset 4px 4px 0 color-mix(in srgb, var(--ink) 30%, transparent)",
 		"--input-shadow": "var(--shadow-well)",
-		"--button-hover-shadow": "5px 5px 0 var(--ink)",
-		"--button-press-shadow": "1px 1px 0 var(--ink)",
+		"--button-hover-shadow":
+			"5px 5px 0 light-dark(var(--ink), var(--accent-surface))",
+		"--button-press-shadow":
+			"1px 1px 0 light-dark(var(--ink), var(--accent-surface))",
 		"--hover-edge": "var(--ink)",
+		"--hover-fill":
+			"color-mix(in srgb, var(--mantle) 55%, var(--plain-surface))",
+		"--press-fill":
+			"color-mix(in srgb, var(--crust) 85%, var(--plain-surface))",
+		"--accent-hover-fill":
+			"color-mix(in srgb, var(--ink) 14%, var(--accent-surface))",
+		"--accent-press-fill":
+			"color-mix(in srgb, var(--ink) 22%, var(--accent-surface))",
+		"--card-hover-fill":
+			"color-mix(in srgb, var(--mantle) 55%, var(--panel-surface))",
 		"--scrollbar-size": "18px",
 		"--scrollbar-thumb-line": "3px solid var(--page-surface)",
 		"--scrollbar-track": "var(--page-surface)",
@@ -31,9 +45,16 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 	flat: {
 		"--bw": "1px",
 		"--bw-heavy": "2px",
-		"--radius": "6px",
+		"--radius": "0px",
+		"--control-radius": "0px",
+		"--panel-radius": "0px",
+		"--well-radius": "0px",
 		"--lift": "0px",
 		"--press": "0px",
+		"--subtext1": "color-mix(in srgb, var(--subtext1-base) 82%, var(--ink))",
+		"--subtext0": "color-mix(in srgb, var(--subtext0-base) 82%, var(--ink))",
+		"--overlay2": "color-mix(in srgb, var(--overlay2-base) 82%, var(--ink))",
+		"--overlay1": "color-mix(in srgb, var(--overlay1-base) 82%, var(--ink))",
 		"--shadow-hard": "none",
 		"--shadow-hard-lg": "none",
 		"--shadow-hard-sm": "none",
@@ -72,11 +93,15 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"light-dark( color-mix(in srgb, var(--pink) 3%, var(--crust)), color-mix(in srgb, var(--pink) 10%, var(--crust)) )",
 		"--page-image":
 			"radial-gradient( 56rem 44rem at 12% -6%, var(--aurora-mauve), transparent 72% ), radial-gradient(52rem 40rem at 88% 2%, var(--aurora-blue), transparent 72%), linear-gradient( 160deg, var(--aurora-wash) 0%, var(--aurora-mauve) 45%, var(--aurora-pink) 100% )",
-		"--panel-surface": "light-dark(var(--base), var(--mantle))",
-		"--well-surface": "light-dark(var(--mantle), var(--crust))",
-		"--plain-surface": "light-dark(var(--base), var(--mantle))",
+		"--backdrop": "blur(14px) saturate(1.3)",
+		"--panel-surface":
+			"light-dark( color-mix(in srgb, var(--base) 97%, transparent), color-mix(in srgb, var(--mantle) 97%, transparent) )",
+		"--well-surface":
+			"light-dark( color-mix(in srgb, var(--mantle) 94%, transparent), color-mix(in srgb, var(--crust) 94%, transparent) )",
+		"--plain-surface":
+			"light-dark( color-mix(in srgb, var(--base) 98%, transparent), color-mix(in srgb, var(--mantle) 98%, transparent) )",
 		"--panel-image":
-			"linear-gradient( 180deg, color-mix(in srgb, var(--text) 6%, transparent), transparent 6px )",
+			"linear-gradient( 180deg, color-mix(in srgb, var(--text) 6%, transparent), transparent 6px ), linear-gradient( 0deg, color-mix(in srgb, var(--text) 6%, transparent), transparent 3px )",
 		"--button-image": "none",
 		"--edge": "color-mix(in srgb, var(--ink) 20%, transparent)",
 		"--control-edge": "color-mix(in srgb, var(--ink) 18%, transparent)",
@@ -172,7 +197,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"inset 1px 1px 0 var(--xp-frame-light), inset -1px -1px 0 var(--xp-frame-dark), 2px 2px 10px rgb(0 0 0 / 0.35)",
 		"--shadow-hard-lg":
 			"inset 1px 1px 0 var(--xp-frame-light), inset -1px -1px 0 var(--xp-frame-dark), 3px 3px 16px rgb(0 0 0 / 0.4)",
-		"--overlay1": "var(--subtext0)",
 		"--shadow-hard-sm": "var(--xp-raised)",
 		"--scrollbar-size": "16px",
 		"--scrollbar-thumb": "#d6d3c2",
@@ -195,6 +219,13 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--well-edge": "1px solid var(--edge)",
 		"--button-edge": "1px solid var(--edge)",
 		"--hover-edge": "var(--accent-surface)",
+		"--hover-fill":
+			"color-mix(in srgb, var(--ink) 85%, light-dark(#000, #fff))",
+		"--press-fill": "color-mix(in srgb, var(--ink) 82%, var(--accent-surface))",
+		"--accent-hover-fill":
+			"color-mix(in srgb, var(--ink) 14%, var(--accent-surface))",
+		"--accent-press-fill":
+			"color-mix(in srgb, var(--ink) 22%, var(--accent-surface))",
 		"--button-hover-shadow": "none",
 		"--input-shadow": "inset 0 0 0 1px var(--edge)",
 		"--shadow-hard":
@@ -206,12 +237,16 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--dos-chrome":
 			"color-mix(in srgb, var(--surface0) 45%, var(--page-surface))",
 		"--dos-scan": "light-dark(rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.045))",
+		"--dos-chrome-image":
+			"repeating-linear-gradient( to bottom, transparent 0 4px, var(--dos-scan) 4px 6px )",
 		"--page-image":
 			"repeating-linear-gradient( to bottom, transparent 0 2px, var(--dos-scan) 2px 3px )",
 		"--panel-image": "var(--page-image)",
 		"--plain-image": "var(--page-image)",
 		"--well-image": "var(--page-image)",
 		"--scrollbar-thumb": "var(--accent-surface)",
+		"--scrollbar-thumb-image":
+			"repeating-linear-gradient( 90deg, var(--page-surface) 0 2px, transparent 2px 5px )",
 		"--scrollbar-thumb-line": "1px solid var(--edge)",
 		"--scrollbar-track": "var(--page-surface)",
 	},
@@ -220,18 +255,26 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--lift": "0px",
 		"--font-sans":
 			'"Minecraft", "Montserrat", ui-sans-serif, system-ui, sans-serif',
-		"--mc-gui": "#c6c6c6",
-		"--mc-light": "#ffffff",
-		"--mc-dark": "#555555",
-		"--mc-deep": "#373737",
-		"--mc-hover": "#d8d8d8",
-		"--mc-press": "#bdbdbd",
-		"--mc-ink": "#262626",
+		"--mc-gui":
+			"light-dark( color-mix(in srgb, var(--surface1) 30%, var(--base)), color-mix(in srgb, var(--text) 88%, var(--surface2)) )",
+		"--mc-light":
+			"light-dark( color-mix(in srgb, var(--base) 80%, var(--surface0)), color-mix(in srgb, var(--text) 96%, var(--surface2)) )",
+		"--mc-dark":
+			"light-dark( color-mix(in srgb, var(--surface2) 62%, var(--text)), color-mix(in srgb, var(--surface2) 72%, var(--crust)) )",
+		"--mc-deep":
+			"light-dark( color-mix(in srgb, var(--text) 62%, var(--surface2)), color-mix(in srgb, var(--crust) 30%, var(--surface0)) )",
+		"--mc-hover":
+			"light-dark( color-mix(in srgb, var(--base) 42%, var(--surface0)), color-mix(in srgb, var(--text) 91%, var(--surface2)) )",
+		"--mc-press":
+			"light-dark( color-mix(in srgb, var(--surface1) 45%, var(--base)), color-mix(in srgb, var(--text) 82%, var(--surface2)) )",
+		"--mc-ink":
+			"light-dark( color-mix(in srgb, #000 20%, var(--ink)), color-mix(in srgb, #000 22%, var(--crust)) )",
+		"--mc-grain":
+			"repeating-linear-gradient( 0deg, transparent 0 3px, color-mix(in srgb, var(--text) 8%, transparent) 3px 4px )",
 		"--mc-dirt": "#1e150f",
 		"--page-surface": "var(--mc-dirt)",
 		"--page-image":
 			'image-set( url("/images/minecraft/dirt.png") 1x, url("/images/minecraft/dirt@2x.png") 2x, url("/images/minecraft/dirt@3x.png") 3x )',
-		"--edge": "var(--mc-deep)",
 		"--control-edge": "var(--mc-deep)",
 		"--panel-edge": "3px solid var(--mc-deep)",
 		"--panel-top-edge": "3px solid var(--mc-deep)",
@@ -248,7 +291,10 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"inset 2px 2px 0 var(--mc-dark), inset -2px -2px 0 var(--mc-light)",
 		"--button-edge": "3px solid var(--mc-deep)",
 		"--button-surface": "var(--mc-gui)",
-		"--button-image": "none",
+		"--button-image": "var(--mc-grain)",
+		"--plain-image": "none",
+		"--panel-image": "none",
+		"--accent-image": "var(--mc-grain)",
 		"--button-ink": "var(--mc-ink)",
 		"--hover-edge": "var(--mc-deep)",
 		"--hover-fill": "var(--mc-hover)",
@@ -279,18 +325,17 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--lift": "0px",
 		"--press": "0px",
 		"--shadow-hard":
-			"0 1px 3px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.45))",
+			"inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent), 0 1px 2px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.45)), 0 8px 24px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.35))",
 		"--shadow-hard-lg":
-			"0 6px 16px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.55))",
+			"inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent), 0 2px 4px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5)), 0 16px 40px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.45))",
 		"--shadow-hard-sm": "none",
 		"--button-hover-shadow":
-			"0 2px 8px light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.45))",
-		"--mat-bar":
-			"light-dark( color-mix(in srgb, var(--accent-surface) 3%, #fff), color-mix(in srgb, var(--accent-surface) 3%, var(--base)) )",
+			"inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent), 0 1px 2px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.45)), 0 8px 24px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.35))",
+		"--mat-bar": "color-mix(in srgb, var(--accent-surface) 3%, var(--base))",
 		"--mat-track":
-			"light-dark( color-mix(in srgb, var(--accent-surface) 8%, #fff), color-mix(in srgb, var(--accent-surface) 3%, var(--base)) )",
+			"light-dark( color-mix(in srgb, var(--accent-surface) 8%, var(--base)), color-mix(in srgb, var(--accent-surface) 3%, var(--base)) )",
 		"--mat-state":
-			"light-dark( color-mix(in srgb, var(--accent-surface) 12%, #fff), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
+			"light-dark( color-mix(in srgb, var(--accent-surface) 10%, var(--base)), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
 		"--mat-line": "color-mix(in srgb, var(--ink) 12%, transparent)",
 		"--scrollbar-size": "12px",
 		"--scrollbar-radius": "999px",
@@ -298,11 +343,12 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"color-mix( in srgb, var(--accent-surface) 45%, var(--surface2) )",
 		"--scrollbar-thumb-line": "4px solid transparent",
 		"--page-surface":
-			"light-dark( color-mix(in srgb, var(--accent-surface) 3%, #fff), color-mix(in srgb, var(--accent-surface) 3%, var(--base)) )",
+			"color-mix(in srgb, var(--accent-surface) 3%, var(--base))",
 		"--panel-surface":
-			"light-dark( color-mix(in srgb, var(--accent-surface) 4%, #fff), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
+			"color-mix(in srgb, var(--accent-surface) 4%, var(--base))",
 		"--plain-surface":
-			"light-dark( color-mix(in srgb, var(--accent-surface) 5%, #fff), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
+			"light-dark( color-mix(in srgb, var(--accent-surface) 5%, var(--base)), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
+		"--well-surface": "light-dark( var(--base), var(--crust) )",
 		"--mat-pole": "light-dark(#000, #fff)",
 		"--mat-ink-lift": "color-mix(in srgb, var(--text) 80%, var(--mat-pole))",
 		"--subtext1":
@@ -313,6 +359,8 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"color-mix(in srgb, var(--overlay2-base) 50%, var(--mat-ink-lift))",
 		"--overlay1":
 			"color-mix(in srgb, var(--overlay1-base) 50%, var(--mat-ink-lift))",
+		"--button-surface": "var(--plain-surface)",
+		"--shadow-well": "none",
 		"--edge": "var(--mat-line)",
 		"--control-edge": "color-mix(in srgb, var(--ink) 22%, transparent)",
 		"--panel-edge": "1px solid var(--mat-line)",
@@ -322,10 +370,10 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--hover-edge":
 			"color-mix(in srgb, var(--accent-surface) 45%, transparent)",
 		"--hover-fill":
-			"light-dark( color-mix(in srgb, var(--accent-surface) 8%, #fff), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
+			"light-dark( color-mix(in srgb, var(--accent-surface) 5%, var(--base)), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
 		"--press-fill": "var(--mat-state)",
 		"--card-hover-fill":
-			"light-dark( color-mix(in srgb, var(--accent-surface) 6%, #fff), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
+			"light-dark( color-mix(in srgb, var(--accent-surface) 7%, var(--base)), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
 		"--accent-hover-fill":
 			"color-mix(in srgb, var(--ink) 8%, var(--accent-surface))",
 		"--accent-press-fill":
@@ -368,10 +416,13 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"light-dark( linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 55%), linear-gradient(180deg, rgba(0, 0, 0, 0.08), transparent 55%) )",
 		"--plain-image":
 			"linear-gradient( 180deg, light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5)) 0, light-dark(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1)) 2px, transparent 4px, light-dark(rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2)) 100% )",
+		"--button-image":
+			"linear-gradient( 180deg, light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5)) 0, light-dark(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1)) 2px, transparent 3px )",
 		"--input-shadow": "var(--shadow-well)",
 		"--label-shadow":
 			"0 1px 0 light-dark(rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.55))",
-		"--hover-edge": "color-mix(in srgb, var(--mauve) 40%, var(--edge))",
+		"--hover-edge":
+			"color-mix(in srgb, var(--accent-surface) 40%, var(--edge))",
 		"--hover-fill":
 			"color-mix(in srgb, var(--mantle) 45%, var(--plain-surface))",
 		"--press-fill": "var(--crust)",
@@ -393,8 +444,10 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--lift": "0px",
 		"--press": "0px",
 		"--fut-display": '"Montserrat", ui-sans-serif, system-ui, sans-serif',
-		"--fut-dot": "color-mix(in srgb, var(--accent-surface) 1.5%, transparent)",
-		"--fut-line": "color-mix(in srgb, var(--ink) 5%, transparent)",
+		"--fut-dot":
+			"light-dark( color-mix(in srgb, var(--accent-surface) 2.5%, transparent), color-mix(in srgb, var(--accent-surface) 1.5%, transparent) )",
+		"--fut-line":
+			"light-dark( color-mix(in srgb, var(--ink) 8%, transparent), color-mix(in srgb, var(--ink) 5%, transparent) )",
 		"--fut-strip": "color-mix(in srgb, var(--accent-surface) 42%, transparent)",
 		"--fut-frame": "color-mix(in srgb, var(--accent-surface) 45%, var(--edge))",
 		"--fut-scan": "color-mix(in srgb, var(--accent-surface) 12%, transparent)",
@@ -406,10 +459,8 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 			"repeating-linear-gradient( 90deg, var(--fut-line) 0 1px, transparent 1px 6px )",
 		"--panel-image":
 			"linear-gradient(180deg, var(--fut-strip), transparent), var(--fut-grid)",
-		"--well-image":
-			"linear-gradient(transparent, transparent), var(--fut-grid)",
-		"--plain-image":
-			"linear-gradient(transparent, transparent), var(--fut-grid)",
+		"--well-image": "linear-gradient(transparent, transparent)",
+		"--plain-image": "linear-gradient(transparent, transparent)",
 		"--button-image":
 			"linear-gradient(180deg, var(--fut-strip), transparent), var(--fut-ticks)",
 		"--edge": "color-mix(in srgb, var(--ink) 58%, var(--accent-surface))",
@@ -435,6 +486,12 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--input-shadow": "var(--shadow-well)",
 		"--button-hover-shadow":
 			"2px 2px 0 color-mix(in srgb, var(--accent-surface) 38%, transparent)",
+		"--accent-hover-fill":
+			"color-mix(in srgb, light-dark(#000, #fff) 12%, var(--accent-surface))",
+		"--accent-press-fill":
+			"color-mix(in srgb, light-dark(#000, #fff) 20%, var(--accent-surface))",
+		"--button-press-shadow":
+			"inset 0 0 0 1px color-mix(in srgb, var(--ink) 32%, transparent), inset 2px 2px 0 color-mix(in srgb, var(--accent-surface) 25%, transparent)",
 		"--scrollbar-size": "10px",
 		"--scrollbar-thumb": "var(--accent-surface)",
 		"--scrollbar-track": "var(--page-surface)",

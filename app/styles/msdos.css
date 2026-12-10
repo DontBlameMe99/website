@@ -48,7 +48,7 @@
 /* The action bar: one boxed title cell, then one cell per menu item. */
 [data-style="msdos"] header.nb-chrome {
 	background-color: var(--dos-chrome);
-	background-image: var(--plain-image);
+	background-image: var(--dos-chrome-image);
 	border: 0;
 	border-bottom: 2px solid var(--edge);
 	border-radius: 0;
@@ -176,7 +176,7 @@
 	padding: 0.4rem 2ch;
 	border-bottom: 1px solid var(--edge);
 	background-color: var(--dos-chrome);
-	background-image: var(--plain-image);
+	background-image: var(--dos-chrome-image);
 	color: var(--text);
 	font-size: 0.75rem;
 	letter-spacing: 0.1em;
@@ -269,7 +269,7 @@
 	padding: 0.35rem 1ch;
 	border-bottom: 1px solid var(--edge);
 	background-color: var(--dos-chrome);
-	background-image: var(--plain-image);
+	background-image: var(--dos-chrome-image);
 	color: var(--text);
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -287,6 +287,37 @@
 	> :first-child:where(:not([data-style]):not(.nb-line))
 	> :where(p, span, time, a):not(.nb-chip):not(
 		:where([data-style]:not([data-style="msdos"]) *)
+	) {
+	color: var(--text);
+}
+
+/* Kit title rows take the panel title fill, in ink. */
+[data-style="msdos"]
+:is(
+	.kit-titlebar,
+	.nb-well > div:first-child:has(> button[role="switch"]),
+	.nb-well > div[role="tablist"],
+	.nb-callout > div:first-child
+):not([data-style="msdos"] [data-style]:not([data-style="msdos"]) *) {
+	background-color: var(--dos-chrome);
+	background-image: var(--dos-chrome-image);
+	border-radius: 0;
+	color: var(--text);
+	font-family: var(--font-sans);
+}
+
+[data-style="msdos"]
+	:is(
+		.kit-titlebar,
+		.nb-well > div:first-child:has(> button[role="switch"]),
+		.nb-callout > div:first-child
+	)
+	span:not([data-style="msdos"] [data-style]:not([data-style="msdos"]) *),
+[data-style="msdos"]
+	.nb-well
+	> div[role="tablist"]
+	button:not([aria-selected="true"]):not(
+		[data-style="msdos"] [data-style]:not([data-style="msdos"]) *
 	) {
 	color: var(--text);
 }
@@ -315,10 +346,6 @@
 	background-color: var(--plain-surface);
 	color: var(--text);
 	padding-inline: 4px;
-}
-
-[data-style="msdos"] .nb-spot img {
-	filter: grayscale(1);
 }
 
 [data-style="msdos"] .nb-line-b {
@@ -371,8 +398,12 @@
 	transition: none;
 }
 
-[data-style="msdos"] .hero-step,
-[data-style="msdos"] .chip-in {
+[data-style="msdos"]
+	.hero-step:not([data-style="msdos"] [data-style]:not([data-style="msdos"]) *),
+[data-style="msdos"]
+	.chip-in:not([data-style="msdos"] [data-style]:not([data-style="msdos"]) *),
+[data-style="msdos"]
+	.count-in:not([data-style="msdos"] [data-style]:not([data-style="msdos"]) *) {
 	animation: none;
 }
 
@@ -401,6 +432,15 @@
 [data-style="msdos"]
 	.nb-button.nb-accent:not(:where([data-style]:not([data-style="msdos"]) *)) {
 	border-color: var(--edge);
+}
+
+/* The plain fill inverts on hover and press, so its label inverts with it.
+   Accent buttons keep their ink on the accent fill. */
+[data-style="msdos"]
+.nb-button:not(.nb-accent):not(.bg-accent):is(:hover, :active):not(
+	[data-style="msdos"] [data-style]:not([data-style="msdos"]) *
+) {
+	color: var(--page-surface);
 }
 
 [data-style="msdos"]
@@ -472,9 +512,20 @@
 }
 
 /* --- reading ------------------------------------------------------------- */
-/* Prose is a terminal listing: prompts, numbered headings, bracketless code. */
-[data-style="msdos"] .prose-dbm {
+/* Prose body reads in the sans face. Headings, the code bar, and code stay mono. */
+[data-style="msdos"]
+.prose-dbm:not([data-style="msdos"] [data-style]:not([data-style="msdos"]) *) {
+	font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+	max-width: 58ch;
 	line-height: 1.6;
+}
+
+[data-style="msdos"]
+	.prose-dbm
+	:is(h1, h2, h3, h4, h5, .code-block__bar):not(
+		[data-style="msdos"] [data-style]:not([data-style="msdos"]) *
+	) {
+	font-family: var(--font-sans);
 }
 
 [data-style="msdos"] .prose-dbm a {
@@ -525,7 +576,7 @@
 [data-style="msdos"] .prose-dbm .code-block__bar {
 	border-bottom-color: var(--edge);
 	background-color: var(--dos-chrome);
-	background-image: var(--plain-image);
+	background-image: var(--dos-chrome-image);
 	color: var(--text);
 }
 
@@ -550,7 +601,7 @@
 	margin-top: 4rem;
 	border-top: 1px solid var(--edge);
 	background-color: var(--dos-chrome);
-	background-image: var(--plain-image);
+	background-image: var(--dos-chrome-image);
 	box-shadow:
 		inset 0 3px 0 var(--page-surface),
 		inset 0 4px 0 var(--edge);

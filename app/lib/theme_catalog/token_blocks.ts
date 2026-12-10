@@ -37,7 +37,12 @@ export function themeTokenBlocks(): ThemeTokenBlock[] {
 			declarations: STYLE_TOKENS_BY_ID[style.id],
 		})),
 		{
-			selector: '.dark[data-style="xp"]',
+			selector: [
+				'.dark[data-style="xp"]',
+				...SCHEME_META.filter((scheme) => scheme.mode === "dark").map(
+					(scheme) => `[data-scheme="${scheme.id}"][data-style="xp"]`,
+				),
+			].join(", "),
 			declarations: { "--xp-link": "#96cbff" },
 		},
 		{ selector: ":root", declarations: { "--focus-ring": "var(--ink)" } },

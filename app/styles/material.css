@@ -18,7 +18,7 @@
 	transition:
 		background-color var(--motion-hover) ease,
 		color var(--motion-hover) ease,
-		box-shadow var(--motion-hover) ease;
+		box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-style="material"]
@@ -51,22 +51,34 @@
 	color: var(--text);
 }
 
-html[data-style="material"] .filter-chip {
+[data-style="material"]
+	.filter-chip:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	position: relative;
 	z-index: 1;
 }
 
-html[data-style="material"] .filter-chip[aria-pressed="true"] {
+[data-style="material"]
+	.filter-chip[aria-pressed="true"]:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	background-color: transparent;
 	color: var(--on-accent);
 }
 
-html[data-style="material"] .filter-chip[aria-pressed="true"]:hover {
+[data-style="material"]
+	.filter-chip[aria-pressed="true"]:hover:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	background-color: transparent;
 	color: var(--on-accent);
 }
 
-html[data-style="material"] .filter-pill {
+[data-style="material"]
+	.filter-pill:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -127,7 +139,10 @@ html[data-style="material"] header.site-header > .relative {
 /* --- navigation ---------------------------------------------------------- */
 /* Four segments in one track. The current page is the only filled segment,
    so the bar reads as navigation rather than a row of underlined links. */
-[data-style="material"] nav[aria-label="Primary"] {
+[data-style="material"]
+nav[aria-label="Primary"]:not(
+	[data-style="material"] [data-style]:not([data-style="material"]) *
+) {
 	position: relative;
 	gap: 2px;
 	padding: 4px;
@@ -136,7 +151,9 @@ html[data-style="material"] header.site-header > .relative {
 	box-shadow: inset 0 0 0 1px var(--mat-line);
 }
 
-[data-style="material"] nav[aria-label="Primary"] a {
+[data-style="material"]
+	nav[aria-label="Primary"]
+	a:not([data-style="material"] [data-style]:not([data-style="material"]) *) {
 	position: relative;
 	z-index: 1;
 	border-radius: 999px;
@@ -152,22 +169,37 @@ html[data-style="material"] header.site-header > .relative {
 		color var(--motion-hover) ease;
 }
 
-[data-style="material"] nav[aria-label="Primary"] a::after {
+[data-style="material"]
+	nav[aria-label="Primary"]
+	a:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	)::after {
 	content: none;
 }
 
-[data-style="material"] nav[aria-label="Primary"] a:hover {
+[data-style="material"]
+	nav[aria-label="Primary"]
+	a:hover:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	background-color: var(--mat-state);
 	color: var(--text);
 }
 
-[data-style="material"] nav[aria-label="Primary"] a[aria-current="page"] {
+[data-style="material"]
+	nav[aria-label="Primary"]
+	a[aria-current="page"]:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	background-color: transparent;
 	box-shadow: none;
 	color: var(--on-accent);
 }
 
-html[data-style="material"] .nav-pill {
+[data-style="material"]
+	.nav-pill:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	position: absolute;
 	top: 4px;
 	bottom: 4px;
@@ -185,7 +217,9 @@ html[data-style="material"] .nav-pill {
 
 /* Four pills have to fit a 320px phone, so they tighten before they wrap. */
 @media (max-width: 39.99rem) {
-	[data-style="material"] nav[aria-label="Primary"] a {
+	[data-style="material"]
+		nav[aria-label="Primary"]
+		a:not([data-style="material"] [data-style]:not([data-style="material"]) *) {
 		padding-inline: 0.5rem;
 		letter-spacing: 0.04em;
 	}
@@ -194,7 +228,10 @@ html[data-style="material"] .nav-pill {
 /* --- masthead ------------------------------------------------------------ */
 /* Every masthead becomes one elevated container, with a short accent rail in
    place of the shared border. The rail sits outside the text measure. */
-[data-style="material"] .page-window {
+[data-style="material"]
+.page-window:not(
+	[data-style="material"] [data-style]:not([data-style="material"]) *
+) {
 	position: relative;
 	isolation: isolate;
 	padding: 1.75rem 1.5rem 2rem;
@@ -205,12 +242,18 @@ html[data-style="material"] .nav-pill {
 }
 
 @media (max-width: 39.99rem) {
-	[data-style="material"] .page-window {
+	[data-style="material"]
+		.page-window:not(
+			[data-style="material"] [data-style]:not([data-style="material"]) *
+		) {
 		padding: 1.4rem 1.1rem 1.6rem;
 	}
 }
 
-[data-style="material"] .page-window::before {
+[data-style="material"]
+	.page-window:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	)::before {
 	content: "";
 	position: absolute;
 	inset: 0 0 auto;
@@ -224,37 +267,57 @@ html[data-style="material"] .nav-pill {
 	pointer-events: none;
 }
 
-[data-style="material"] .page-window > div:first-child {
+[data-style="material"]
+	.page-window
+	> div:first-child:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	margin-bottom: 1.5rem;
 }
 
 /* --- type ---------------------------------------------------------------- */
 /* A calmer type scale: fewer extremes, one weight for each role. */
-[data-style="material"] .text-display {
+[data-style="material"]
+.text-display:not(
+	[data-style="material"] [data-style]:not([data-style="material"]) *
+) {
 	font-size: clamp(2.5rem, 6vw, 4.25rem);
 	font-weight: 700;
 	line-height: 1.02;
 	letter-spacing: -0.035em;
 }
 
-[data-style="material"] .text-page-title {
+[data-style="material"]
+	.text-page-title:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	font-size: clamp(1.875rem, 3.5vw, 2.5rem);
 	font-weight: 700;
 	line-height: 1.1;
 	letter-spacing: -0.025em;
 }
 
-[data-style="material"] .text-lead {
+[data-style="material"]
+	.text-lead:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	font-size: clamp(1rem, 1.1vw + 0.7rem, 1.125rem);
 	line-height: 1.6;
 }
 
-[data-style="material"] .text-label {
+[data-style="material"]
+	.text-label:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	font-weight: 600;
 	letter-spacing: 0.08em;
 }
 
-html[data-style="material"] section .nb-line-b.text-label {
+[data-style="material"]
+	section
+	.nb-line-b.text-label:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	border-bottom-color: transparent;
 	padding-bottom: 0;
 }
@@ -262,60 +325,99 @@ html[data-style="material"] section .nb-line-b.text-label {
 /* --- home ---------------------------------------------------------------- */
 /* Home: a filled primary action, two quiet ones, and list rows that read as
    tappable surfaces instead of underlined blog links. */
-html[data-style="material"] .page-window .hero-step-4 {
+[data-style="material"]
+	.page-window
+	.hero-step-4:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	gap: 0.6rem;
 }
 
-html[data-style="material"] section ul > li.nb-line-b a.group {
+[data-style="material"]
+	section
+	ul
+	> li.nb-line-b
+	a.group:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	border-radius: 14px;
 	padding: 0.75rem 0.85rem;
 	transition: background-color var(--motion-hover) ease;
 }
 
-html[data-style="material"] section ul > li.nb-line-b a.group:hover {
+[data-style="material"]
+	section
+	ul
+	> li.nb-line-b
+	a.group:hover:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	background-color: var(--hover-fill);
 }
 
-html[data-style="material"]
+[data-style="material"]
 	section
 	ul
 	> li.nb-line-b
 	a.group
 	> span:first-child
-	> span:first-child {
+	> span:first-child:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	margin: 0;
 	padding: 0;
 	background-color: transparent;
 	color: var(--text);
 }
 
-html[data-style="material"] section.nb-panel.p-5 ul li a {
+[data-style="material"]
+	section.nb-panel.p-5
+	ul
+	li
+	a:not([data-style="material"] [data-style]:not([data-style="material"]) *) {
 	border-bottom-color: transparent;
 	border-radius: 12px;
 	padding: 0.6rem 0.7rem;
 	transition: background-color var(--motion-hover) ease;
 }
 
-html[data-style="material"] section.nb-panel.p-5 ul li a:hover {
+[data-style="material"]
+	section.nb-panel.p-5
+	ul
+	li
+	a:hover:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	background-color: var(--hover-fill);
 }
 
 /* --- blog ---------------------------------------------------------------- */
 /* Blog filter bar: one field, one sort control, one row of tonal chips. */
-html[data-style="material"] .search-field.nb-input {
+[data-style="material"]
+.search-field.nb-input:not(
+	[data-style="material"] [data-style]:not([data-style="material"]) *
+) {
 	border-radius: 999px;
 	padding: 0.6rem 1rem;
 	background-color: var(--mat-track);
 	box-shadow: none;
 }
 
-html[data-style="material"] textarea.nb-input {
+[data-style="material"]
+	textarea.nb-input:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	border-radius: var(--well-radius);
 	padding: 0.9rem 1rem;
 	line-height: 1.6;
 }
 
-html[data-style="material"] .search-field + div button {
+[data-style="material"]
+	.search-field
+	+ div
+	button:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	border: 0;
 	border-radius: 999px;
 	padding: 0.45rem 0.8rem;
@@ -327,11 +429,20 @@ html[data-style="material"] .search-field + div button {
 	transition: background-color var(--motion-hover) ease;
 }
 
-html[data-style="material"] .search-field + div button:hover {
+[data-style="material"]
+	.search-field
+	+ div
+	button:hover:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	background-color: var(--mat-state);
 }
 
-html[data-style="material"] ul > li > a.nb-panel h2 {
+[data-style="material"]
+	ul
+	> li
+	> a.nb-panel
+	h2:not([data-style="material"] [data-style]:not([data-style="material"]) *) {
 	font-size: 1.125rem;
 	font-weight: 700;
 	line-height: 1.25;
@@ -344,11 +455,18 @@ html[data-style="material"] ul > li > a.nb-panel h2 {
 
 /* Keep prose on the page tone even when an ancestor is painted in a hover
    state, so scanner and browser both read the same opaque backdrop. */
-html[data-style="material"] .prose-dbm {
+[data-style="material"]
+.prose-dbm:not(
+	[data-style="material"] [data-style]:not([data-style="material"]) *
+) {
 	background-color: var(--page-surface);
 }
 
-html[data-style="material"] .prose-dbm h2::before {
+[data-style="material"]
+	.prose-dbm
+	h2:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	)::before {
 	padding: 4px 0.6rem;
 	border-radius: 999px;
 	background-color: var(--mat-track);
@@ -356,33 +474,51 @@ html[data-style="material"] .prose-dbm h2::before {
 	letter-spacing: 0.08em;
 }
 
-html[data-style="material"] nav[aria-label="On this page"] a {
+[data-style="material"]
+	nav[aria-label="On this page"]
+	a:not([data-style="material"] [data-style]:not([data-style="material"]) *) {
 	padding-left: 0.75rem;
 }
 
-html[data-style="material"] nav[aria-label="On this page"] .toc-marker {
+[data-style="material"]
+	nav[aria-label="On this page"]
+	.toc-marker:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	display: none;
 }
 
-html[data-style="material"]
+[data-style="material"]
 	nav[aria-label="On this page"]
-	a[aria-current="true"] {
+	a[aria-current="true"]:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	border-radius: 999px;
 	background-color: var(--mat-track);
 	color: var(--text);
 	text-decoration: none;
 }
 
-html[data-style="material"] .prose-dbm .code-block {
+[data-style="material"]
+	.prose-dbm
+	.code-block:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	border-color: transparent;
 	border-radius: var(--radius);
 }
 
-html[data-style="material"] .prose-dbm .code-block__bar {
+[data-style="material"]
+	.prose-dbm
+	.code-block__bar:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	padding: 0.6rem 0.9rem;
 }
 
-html[data-style="material"] .prose-dbm img {
+[data-style="material"]
+	.prose-dbm
+	img:not([data-style="material"] [data-style]:not([data-style="material"]) *) {
 	border-color: transparent;
 	border-radius: 16px;
 }
@@ -390,25 +526,39 @@ html[data-style="material"] .prose-dbm img {
 /* --- projects ------------------------------------------------------------ */
 /* Projects: the pointer sheen is allowed on this one surface, and the icon
    tile is a smaller rounded square inside the elevated card. */
-html[data-style="material"] .nb-spot::after {
+[data-style="material"]
+.nb-spot:not(
+	[data-style="material"] [data-style]:not([data-style="material"]) *
+)::after {
 	display: block;
 	--spot-color: color-mix(in srgb, var(--accent-surface) 6%, transparent);
 }
 
-html[data-style="material"] a.nb-panel.nb-spot h2 {
+[data-style="material"]
+	a.nb-panel.nb-spot
+	h2:not([data-style="material"] [data-style]:not([data-style="material"]) *) {
 	font-size: 1.25rem;
 	font-weight: 700;
 	letter-spacing: -0.02em;
 }
 
-html[data-style="material"] a.nb-panel.nb-spot .nb-line.nb-fill {
+[data-style="material"]
+	a.nb-panel.nb-spot
+	.nb-line.nb-fill:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	border-color: transparent;
 	border-radius: 14px;
 }
 
 /* --- disclosure ---------------------------------------------------------- */
 /* Disclosure bullets become short accented rules rather than square dots. */
-html[data-style="material"] section li > span.bg-accent[aria-hidden="true"] {
+[data-style="material"]
+	section
+	li
+	> span.bg-accent[aria-hidden="true"]:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	width: 1.25rem;
 	height: 0.25rem;
 	margin-top: 0.65em;
@@ -416,7 +566,10 @@ html[data-style="material"] section li > span.bg-accent[aria-hidden="true"] {
 }
 
 /* Selection keeps the existing outline and gains a quiet accent rail. */
-html[data-style="material"] button.nb-panel[aria-pressed="true"] {
+[data-style="material"]
+button.nb-panel[aria-pressed="true"]:not(
+	[data-style="material"] [data-style]:not([data-style="material"]) *
+) {
 	box-shadow:
 		inset 4px 0 0 var(--accent-surface),
 		var(--shadow-hard);
@@ -438,36 +591,190 @@ html[data-style="material"] footer.nb-line-t .text-label {
 /* --- accents and focus --------------------------------------------------- */
 /* A tonal field costs the palette's own text more than a point of contrast, so
    the hint leans to the polarity pole, the way accent text below does. */
-[data-style="material"] .nb-input::placeholder,
-[data-style="material"] .nb-input :is(input, textarea)::placeholder {
-	color: light-dark(#000, #fff);
+[data-style="material"]
+.nb-input:not(
+	[data-style="material"] [data-style]:not([data-style="material"]) *
+)::placeholder,
+[data-style="material"]
+	.nb-input
+	:is(input, textarea):not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	)::placeholder {
+	color: var(--mat-pole);
 }
 
 /* Accent text sits on a tinted surface. Mixing toward the polarity pole can
    only add contrast, and follows the accent the visitor actually picked. */
-[data-style="material"] .text-accent {
+[data-style="material"]
+.text-accent:not(
+	[data-style="material"] [data-style]:not([data-style="material"]) *
+) {
 	color: color-mix(in srgb, var(--accent-surface) 30%, light-dark(#000, #fff));
 }
 
-[data-style="material"] .text-red {
+[data-style="material"]
+	.text-red:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	color: color-mix(in srgb, var(--red) 75%, light-dark(#000, #fff));
 }
 
-[data-style="material"] .text-green {
+[data-style="material"]
+	.text-green:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
 	color: color-mix(in srgb, var(--green) 75%, light-dark(#000, #fff));
 }
 
-[data-style="material"] .prose-dbm ul > li::before,
-[data-style="material"] .prose-dbm ol > li::marker {
+[data-style="material"]
+	.prose-dbm
+	ul
+	> li:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	)::before,
+[data-style="material"]
+	.prose-dbm
+	ol
+	> li:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	)::marker {
 	color: color-mix(in srgb, var(--accent-surface) 30%, light-dark(#000, #fff));
 }
 
-[data-style="material"] :focus-visible:not(:where(#main-content)) {
+[data-style="material"]
+	:focus-visible:not(:where(#main-content)):not(
+		:where([data-style="material"] [data-style]:not([data-style="material"]) *)
+	) {
 	outline: 3px solid var(--focus-ring);
 	outline-offset: 2px;
 }
 
-[data-style="material"] .search-field:has(input:focus-visible) {
+[data-style="material"]
+	.search-field:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	):has(input:focus-visible) {
 	outline-width: 3px;
 	outline-offset: 2px;
+}
+
+/* --- press bloom --------------------------------------------------------- */
+/* A press grows a radial state layer from the label color. It is a transition
+   only, so reduced motion leaves a static layer with no travel. */
+[data-style="material"]
+:is(
+	.nb-button,
+	.nb-chip,
+	.filter-chip,
+	nav[aria-label="Primary"] a,
+	.search-field + div button
+):not(:disabled):not([aria-pressed="true"]):not(
+	[data-style="material"] [data-style]:not([data-style="material"]) *
+) {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: 40% 40%;
+	transition:
+		background-color var(--motion-hover) ease,
+		color var(--motion-hover) ease,
+		box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+		background-size 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-style="material"]
+	:is(
+		.nb-button,
+		.nb-chip,
+		.filter-chip,
+		nav[aria-label="Primary"] a,
+		.search-field + div button
+	):not(:disabled):not([aria-pressed="true"]):active:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
+	background-image:
+		radial-gradient(
+			circle at center,
+			color-mix(in srgb, currentColor 14%, transparent) 0%,
+			transparent 70%
+		),
+		var(--button-image);
+	background-size: 220% 220%;
+}
+
+/* Cards take the emphasized curve on their shadow, and keep the rest. */
+[data-style="material"]
+.nb-lift:not(
+	[data-style="material"] [data-style]:not([data-style="material"]) *
+) {
+	transition:
+		transform var(--motion-quick) ease,
+		box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+		background-color var(--motion-quick) ease,
+		color var(--motion-quick) ease;
+}
+
+/* --- post kit ------------------------------------------------------------ */
+/* Kit pieces carry their own fills or accents inline. Only radius, shape and
+   tonal fills are overridden here. The callout keeps its kind edge color. */
+[data-style="material"]
+.nb-callout:not(
+	[data-style="material"] [data-style]:not([data-style="material"]) *
+) {
+	border-radius: var(--well-radius);
+	background-color: var(--well-surface);
+}
+
+[data-style="material"]
+	.prose-dbm
+	.table-wrap:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
+	border-radius: var(--panel-radius);
+	overflow: auto hidden;
+	background-color: var(--well-surface);
+}
+
+[data-style="material"]
+	.prose-dbm
+	th:not([data-style="material"] [data-style]:not([data-style="material"]) *) {
+	background-color: var(--mat-track);
+}
+
+[data-style="material"]
+	.nb-well
+	[role="tablist"]:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
+	background-color: var(--mat-track);
+	border-radius: var(--well-radius) var(--well-radius) 0 0;
+}
+
+[data-style="material"]
+	[role="tab"][aria-selected="true"]
+	> span:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
+	border-radius: 999px;
+}
+
+[data-style="material"]
+	[role="switch"]:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
+	border-radius: 999px;
+}
+
+[data-style="material"]
+	[role="switch"][aria-checked="true"]:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
+	background: var(--accent-surface) !important;
+}
+
+[data-style="material"]
+	[role="switch"]
+	> span:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	) {
+	border-radius: 999px;
+	background-color: var(--panel-surface);
 }

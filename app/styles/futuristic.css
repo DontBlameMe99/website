@@ -25,35 +25,66 @@
    never paint their own fill on an nb-* surface. */
 
 /* --- substrate ----------------------------------------------------------- */
-[data-style="futuristic"],
+[data-style="futuristic"]:is(
+	.nb-panel,
+	.nb-well,
+	.nb-fill,
+	.nb-button,
+	.nb-chip,
+	.nb-input
+),
 [data-style="futuristic"]
-	:is(
-		body,
-		.nb-page,
-		.nb-panel,
-		.nb-well,
-		.nb-fill,
-		.nb-button,
-		.nb-chip,
-		.nb-input
+	:is(.nb-panel, .nb-well, .nb-fill, .nb-button, .nb-chip, .nb-input):not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
 	) {
 	background-size:
 		100% 6px,
 		24px 24px;
 }
 
+[data-style="futuristic"]
+	:is(body, .nb-page):not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
+	background-size: 4px 4px;
+}
+
 [data-style="futuristic"].nb-panel,
 [data-style="futuristic"].nb-well,
-[data-style="futuristic"] .nb-panel,
-[data-style="futuristic"] .nb-well {
+[data-style="futuristic"]
+	.nb-panel:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	),
+[data-style="futuristic"]
+	.nb-well:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	background-repeat: no-repeat, repeat;
 }
 
-[data-style="futuristic"] .nb-button {
+[data-style="futuristic"]
+	.nb-button:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	background-size:
 		100% 3px,
 		12px 12px;
 	background-repeat: no-repeat, repeat;
+}
+
+[data-style="futuristic"]
+	.nb-button.nb-accent:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
+	background-size: auto;
+	background-repeat: repeat;
+}
+
+[data-style="futuristic"]
+	.nb-chip.nb-accent:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
+	background-image: none;
 }
 
 /* --- top rail ------------------------------------------------------------ */
@@ -138,7 +169,10 @@
 
 /* --- masthead ------------------------------------------------------------ */
 /* The masthead is a framed readout with a calibrated rule under its index. */
-[data-style="futuristic"] .page-window {
+[data-style="futuristic"]
+.page-window:not(
+	[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+) {
 	position: relative;
 	isolation: isolate;
 	box-shadow:
@@ -146,13 +180,21 @@
 		var(--shadow-hard);
 }
 
-[data-style="futuristic"] .page-window > div:first-child {
+[data-style="futuristic"]
+	.page-window
+	> div:first-child:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	position: relative;
 	padding-bottom: 0.85rem;
 	border-bottom: var(--bw) solid var(--fut-line);
 }
 
-[data-style="futuristic"] .page-window > div:first-child::after {
+[data-style="futuristic"]
+	.page-window
+	> div:first-child:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	)::after {
 	content: "";
 	position: absolute;
 	left: 0;
@@ -163,41 +205,60 @@
 }
 
 [data-style="futuristic"]
-	:is(.text-label, .text-meta, .nb-chip, time, .prose-dbm figcaption) {
+	:is(.text-label, .text-meta, .prose-dbm figcaption):not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	font-family: var(--font-mono);
 	font-variant-numeric: tabular-nums lining-nums;
 }
 
-[data-style="futuristic"] :is(.text-label, .text-meta) {
+[data-style="futuristic"]
+	:is(.text-label, .text-meta):not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	letter-spacing: 0.16em;
 }
 
 [data-style="futuristic"]
-	:is(.text-display, .text-page-title, .prose-dbm :is(h2, h3)) {
+	:is(.text-display, .text-page-title, .prose-dbm :is(h2, h3)):not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	font-family: var(--fut-display);
 	font-weight: 800;
 	letter-spacing: -0.045em;
 	line-height: 1.02;
 }
 
-[data-style="futuristic"] .text-display {
+[data-style="futuristic"]
+	.text-display:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	font-size: clamp(2rem, 8vw, 5.5rem);
 	text-transform: uppercase;
 	letter-spacing: -0.055em;
 }
 
-[data-style="futuristic"] .text-lead {
+[data-style="futuristic"]
+	.text-lead:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	padding-left: 1rem;
 	border-left: var(--bw-heavy) solid var(--fut-frame);
 }
 
-[data-style="futuristic"] .text-label.nb-line-b {
+[data-style="futuristic"]
+	.text-label.nb-line-b:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	display: flex;
 	align-items: center;
 	gap: 0.6rem;
 }
 
-[data-style="futuristic"] .text-label.nb-line-b::before {
+[data-style="futuristic"]
+	.text-label.nb-line-b:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	)::before {
 	content: "";
 	width: 6px;
 	height: 6px;
@@ -300,7 +361,11 @@
 }
 
 /* Reading rows behave like selected channels on a console. */
-[data-style="futuristic"] li.nb-line-b > a.group {
+[data-style="futuristic"]
+	li.nb-line-b
+	> a.group:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	position: relative;
 	margin-inline: -0.5rem;
 	padding-inline: 0.5rem;
@@ -309,32 +374,132 @@
 		box-shadow var(--motion-quick) ease;
 }
 
-[data-style="futuristic"] li.nb-line-b > a.group:hover,
-[data-style="futuristic"] li.nb-line-b > a.group:focus-visible {
+[data-style="futuristic"]
+	li.nb-line-b
+	> a.group:hover:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	),
+[data-style="futuristic"]
+	li.nb-line-b
+	> a.group:focus-visible:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	background: color-mix(in srgb, var(--accent-surface) 5%, transparent);
 	box-shadow: inset 2px 0 var(--accent-surface);
 }
 
-[data-style="futuristic"] .nb-chip:not(.nb-accent):hover {
+[data-style="futuristic"]
+	.nb-chip:not(.nb-accent):hover:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	border-color: var(--accent-surface);
+}
+
+/* Channel lamps: a reserved square stays empty until the control is on. */
+[data-style="futuristic"]
+.filter-chip:not(
+	[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+)::before,
+[data-style="futuristic"]
+	[role="tab"]:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	)::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	flex: none;
+	background: transparent;
+}
+
+[data-style="futuristic"]
+	[role="tab"]:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	)::before {
+	display: inline-block;
+	margin-right: 0.45rem;
+	vertical-align: middle;
+}
+
+[data-style="futuristic"]
+	.filter-chip[aria-pressed="true"]:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	)::before,
+[data-style="futuristic"]
+	[role="tab"][aria-selected="true"]:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	)::before {
+	background: currentColor;
+}
+
+/* A choice card's pseudos already carry its brackets and sweep, so its lamp
+   rides the panel image in the padding gutter instead. */
+[data-style="futuristic"]
+button.nb-panel[aria-pressed="true"]:not(
+	[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+) {
+	background-image:
+		linear-gradient(currentColor, currentColor), var(--panel-image);
+	background-size:
+		6px 6px,
+		100% 6px,
+		24px 24px;
+	background-position:
+		0.75rem 0.75rem,
+		left top,
+		left top;
+	background-repeat: no-repeat, no-repeat, repeat;
+}
+
+[data-style="futuristic"]
+	.search-field.nb-input:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
+	background-image: var(--fut-ticks), var(--plain-image);
+	background-size:
+		100% 3px,
+		auto;
+	background-position:
+		left top,
+		left top;
+	background-repeat: no-repeat, repeat;
+}
+
+[data-style="futuristic"]
+	.search-field
+	input:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
+	caret-color: var(--accent-surface);
 }
 
 /* --- reading ------------------------------------------------------------- */
 /* Prose heads carry a framed index; figures and code blocks are data panels. */
-[data-style="futuristic"] .prose-dbm h2::before {
+[data-style="futuristic"]
+	.prose-dbm
+	h2:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	)::before {
 	display: inline-flex;
 	margin: 0 0.75em 0 0;
 	vertical-align: middle;
 	border: var(--bw) solid var(--fut-frame);
-	background: transparent;
-	color: var(--accent-surface);
+	background: color-mix(in srgb, light-dark(#fff, #000) 18%, transparent);
+	color: var(--text);
 }
 
-[data-style="futuristic"] .prose-dbm figure {
+[data-style="futuristic"]
+	.prose-dbm
+	:is(figure, .code-block):not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	position: relative;
 }
 
-[data-style="futuristic"] .prose-dbm figure::before {
+[data-style="futuristic"]
+	.prose-dbm
+	:is(figure, .code-block):not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	)::before {
 	content: "";
 	position: absolute;
 	inset: -6px;
@@ -350,24 +515,38 @@
 	pointer-events: none;
 }
 
-[data-style="futuristic"] .prose-dbm figcaption {
+[data-style="futuristic"]
+	.prose-dbm
+	figcaption:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	font-family: var(--font-mono);
 	letter-spacing: 0.08em;
 }
 
-[data-style="futuristic"] .prose-dbm .code-block__bar {
+[data-style="futuristic"]
+	.prose-dbm
+	.code-block__bar:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	border-bottom-color: var(--fut-frame);
 	background:
 		linear-gradient(var(--fut-line), var(--fut-line)) left top / 100% 1px
 		no-repeat;
 }
 
-[data-style="futuristic"] footer.nb-line-t {
+[data-style="futuristic"]
+	footer.nb-line-t:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
 	position: relative;
 	border-top-color: var(--fut-frame);
 }
 
-[data-style="futuristic"] footer.nb-line-t::before {
+[data-style="futuristic"]
+	footer.nb-line-t:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	)::before {
 	content: "";
 	position: absolute;
 	top: -1px;
@@ -375,4 +554,20 @@
 	width: 6rem;
 	height: 1px;
 	background: var(--accent-surface);
+}
+
+/* --- coverage ticks -------------------------------------------------------- */
+[data-style="futuristic"]
+	.prose-dbm
+	th:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	),
+[data-style="futuristic"]
+	.nb-callout:not(
+		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+	) {
+	background-image: var(--fut-ticks);
+	background-size: 100% 3px;
+	background-position: left top;
+	background-repeat: no-repeat;
 }

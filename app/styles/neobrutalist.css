@@ -7,26 +7,43 @@ html[data-style="neobrutalist"] main {
 	padding-top: clamp(2rem, 4vw, 3.5rem);
 }
 
-html[data-style="neobrutalist"] :is(.text-display, .text-page-title) {
+[data-style="neobrutalist"]
+	:is(.text-display, .text-page-title):not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	font-weight: 900;
 	line-height: 0.86;
 	letter-spacing: -0.07em;
 }
 
-html[data-style="neobrutalist"] .text-display {
+[data-style="neobrutalist"]
+	.text-display:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	font-size: clamp(1.75rem, 9vw, 6rem);
+	text-shadow: 0.055em 0.055em 0 var(--accent-surface);
 }
 
-html[data-style="neobrutalist"] .text-page-title {
+[data-style="neobrutalist"]
+	.text-page-title:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	font-size: clamp(2rem, 5vw, 3.75rem);
+	line-height: 0.95;
 }
 
-html[data-style="neobrutalist"] .text-label {
+[data-style="neobrutalist"]
+	.text-label:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	font-weight: 900;
 	letter-spacing: 0.18em;
 }
 
-html[data-style="neobrutalist"] .text-lead {
+[data-style="neobrutalist"]
+	.text-lead:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	padding-left: 1rem;
 	border-left: var(--bw-heavy) solid var(--accent-surface);
 	font-weight: 600;
@@ -72,7 +89,10 @@ html[data-style="neobrutalist"] header.site-header nav a {
 		color var(--motion-quick) ease;
 }
 
-html[data-style="neobrutalist"] .nav-link::after {
+[data-style="neobrutalist"]
+	.nav-link:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	)::after {
 	content: none;
 }
 
@@ -109,67 +129,135 @@ html[data-style="neobrutalist"] header.site-header > .relative {
 @media (max-width: 39.99rem) {
 	html[data-style="neobrutalist"] header.site-header nav a {
 		padding: 0.3rem 0.35rem;
-		font-size: 0.625rem;
+		font-size: 0.75rem;
 		letter-spacing: 0.04em;
 	}
 }
 
 /* --- masthead ------------------------------------------------------------ */
-html[data-style="neobrutalist"] .page-window {
+[data-style="neobrutalist"]
+.page-window:not(
+	[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+) {
 	position: relative;
 	padding-inline: clamp(0.875rem, 2.5vw, 1.5rem);
 	padding-block: 1rem;
 	box-shadow: var(--shadow-hard-lg);
 }
 
-html[data-style="neobrutalist"] .page-window > div:first-child {
+[data-style="neobrutalist"]
+	.page-window
+	> div:first-child:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	padding-bottom: 0.75rem;
 	border-bottom: var(--bw) solid var(--edge);
 }
 
-html[data-style="neobrutalist"] .page-window > div:first-child > .nb-chip {
-	box-shadow: 4px 4px 0 var(--ink);
+[data-style="neobrutalist"]
+	.page-window
+	> div:first-child
+	> .nb-chip:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
+	box-shadow: 4px 4px 0 light-dark(var(--ink), var(--accent-surface));
 }
 
-html[data-style="neobrutalist"] .page-window h1 {
+[data-style="neobrutalist"]
+	.page-window
+	h1:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	text-transform: uppercase;
 }
 
-html[data-style="neobrutalist"] article .page-window h1 {
+[data-style="neobrutalist"]
+	article
+	.page-window
+	h1:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	text-transform: none;
 }
 
 /* --- panels -------------------------------------------------------------- */
-html[data-style="neobrutalist"] main :is(a, button, section).nb-panel {
+[data-style="neobrutalist"]
+.nb-panel:not(
+	[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+):not([data-style]:not([data-style="neobrutalist"])) {
 	position: relative;
 	box-shadow: var(--shadow-hard-lg);
 }
 
-html[data-style="neobrutalist"] main .nb-panel h2 {
+[data-style="neobrutalist"]
+	.nb-well:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	):not([data-style]:not([data-style="neobrutalist"])),
+[data-style="neobrutalist"].nb-well:not(
+	[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+) {
+	box-shadow: var(--shadow-well), var(--shadow-hard);
+}
+
+[data-style="neobrutalist"]
+	.nb-callout:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
+	box-shadow: var(--shadow-hard);
+}
+
+[data-style="neobrutalist"]
+	.nb-chip:not(.nb-accent):not(footer .nb-chip):not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
+	box-shadow: var(--shadow-hard-sm);
+}
+
+[data-style="neobrutalist"]
+	.nb-panel
+	h2:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	font-weight: 900;
 	letter-spacing: -0.045em;
 }
 
-html[data-style="neobrutalist"] main a.nb-panel h2 {
+[data-style="neobrutalist"]
+	a.nb-panel
+	h2:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	text-transform: uppercase;
 }
 
-html[data-style="neobrutalist"] main a.nb-panel:focus-visible h2 {
+[data-style="neobrutalist"]
+	a.nb-panel:focus-visible
+	h2:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	text-decoration: underline;
 	text-decoration-thickness: 3px;
 	text-underline-offset: 4px;
 }
 
-html[data-style="neobrutalist"] section.nb-panel ul > li > span[aria-hidden] {
+[data-style="neobrutalist"]
+	section.nb-panel
+	ul
+	> li
+	> span[aria-hidden]:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	width: 0.625rem;
 	height: 0.625rem;
 	border: 2px solid var(--edge);
-	box-shadow: 2px 2px 0 var(--ink);
+	box-shadow: 2px 2px 0 light-dark(var(--ink), var(--accent-surface));
 }
 
-html[data-style="neobrutalist"]
+[data-style="neobrutalist"]
 	nav[aria-label="On this page"]
-	a[aria-current="true"] {
+	a[aria-current="true"]:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	font-weight: 900;
 }
 
@@ -195,29 +283,86 @@ html[data-style="neobrutalist"] footer .nb-chip:hover {
 }
 
 /* --- focus --------------------------------------------------------------- */
-html[data-style="neobrutalist"] :focus-visible {
+[data-style="neobrutalist"]
+:focus-visible:not(:is(header.site-header, footer) *):not(
+	[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+) {
 	outline: 4px solid var(--focus-ring);
 	outline-offset: 3px;
 }
 
-html[data-style="neobrutalist"] .search-field:has(input:focus-visible) {
+[data-style="neobrutalist"]
+	.search-field:has(input:focus-visible):not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	outline-width: 4px;
 }
 
-html[data-style="neobrutalist"] :is(header.site-header, footer) :focus-visible {
-	outline-color: var(--page-surface);
+[data-style="neobrutalist"]
+	button[aria-label="Newest first"]:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	),
+[data-style="neobrutalist"]
+	button[aria-label="Oldest first"]:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
+	border: var(--button-edge);
+	background-color: var(--button-surface);
+	box-shadow: var(--shadow-hard-sm);
+	padding: 0.35rem 0.6rem;
+	font-weight: var(--button-weight);
 }
 
+[data-style="neobrutalist"]
+	button[aria-label="Newest first"]:hover:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	),
+[data-style="neobrutalist"]
+	button[aria-label="Oldest first"]:hover:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
+	background-color: var(--hover-fill);
+	box-shadow: var(--button-hover-shadow);
+}
+
+[data-style="neobrutalist"]
+	button[aria-label="Newest first"]:active:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	),
+[data-style="neobrutalist"]
+	button[aria-label="Oldest first"]:active:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
+	background-color: var(--press-fill);
+	box-shadow: var(--button-press-shadow);
+}
+
+html[data-style="neobrutalist"] :is(header.site-header, footer) :focus-visible {
+	outline: 4px solid var(--page-surface);
+	outline-offset: 3px;
+}
 /* --- reading ------------------------------------------------------------- */
-html[data-style="neobrutalist"] .prose-dbm h2 {
+[data-style="neobrutalist"]
+	.prose-dbm
+	h2:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	border-top-width: var(--bw-heavy);
 }
 
-html[data-style="neobrutalist"] .prose-dbm h2::before {
+[data-style="neobrutalist"]
+	.prose-dbm
+	h2:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	)::before {
 	border-width: var(--bw);
 }
 
-html[data-style="neobrutalist"] .prose-dbm figcaption {
+[data-style="neobrutalist"]
+	.prose-dbm
+	figcaption:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	padding-left: 0.7rem;
 	border-left: var(--bw-heavy) solid var(--accent-surface);
 	font-weight: 700;
@@ -225,33 +370,106 @@ html[data-style="neobrutalist"] .prose-dbm figcaption {
 	text-transform: uppercase;
 }
 
-html[data-style="neobrutalist"] .prose-dbm .code-block {
+[data-style="neobrutalist"]
+	.prose-dbm
+	a:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
+	text-decoration-thickness: 3px;
+}
+
+[data-style="neobrutalist"]
+	.prose-dbm
+	code:not(pre > code):not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
+	border-width: var(--bw);
+}
+
+[data-style="neobrutalist"]
+	.prose-dbm
+	:is(th, td):not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
+	border-width: var(--bw);
+}
+
+[data-style="neobrutalist"]
+	.prose-dbm
+	th:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
+	background-color: var(--ink);
+	color: var(--page-surface);
+}
+
+[data-style="neobrutalist"]
+	.prose-dbm
+	.code-block:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	box-shadow: var(--shadow-hard);
 }
 
-html[data-style="neobrutalist"] .prose-dbm .code-block__bar {
+[data-style="neobrutalist"]
+	.prose-dbm
+	.code-block__bar:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	border-bottom-width: var(--bw);
+	background-color: var(--ink);
+	color: var(--page-surface);
 	font-weight: 900;
 }
 
-html[data-style="neobrutalist"] .prose-dbm .code-block__copy {
+[data-style="neobrutalist"]
+	.prose-dbm
+	.code-block__copy:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	border-width: 2px;
-	box-shadow: var(--shadow-hard-sm);
+	border-color: var(--page-surface);
+	box-shadow: 4px 4px 0 var(--accent-surface);
+	color: var(--page-surface);
 	font-weight: 800;
 }
 
-html[data-style="neobrutalist"] .prose-dbm .code-block__copy:hover {
+[data-style="neobrutalist"]
+	.prose-dbm
+	.code-block__copy:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	):hover {
 	transform: translate(-2px, -2px);
-	box-shadow: 5px 5px 0 var(--ink);
+	background-color: var(--accent-surface);
+	box-shadow: 5px 5px 0 var(--accent-surface);
+	color: var(--on-accent);
 }
 
-html[data-style="neobrutalist"] nav[aria-label="On this page"] .bg-accent {
+[data-style="neobrutalist"]
+	.prose-dbm
+	.code-block__copy[data-copied]:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
+	border-color: var(--green);
+}
+
+[data-style="neobrutalist"]
+	nav[aria-label="On this page"]
+	.bg-accent:not(
+		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
+	) {
 	width: 4px;
-	box-shadow: 2px 0 0 var(--ink);
+	box-shadow: 2px 0 0 light-dark(var(--ink), var(--accent-surface));
 }
 
 @media (min-width: 20rem) and (max-width: 26rem) {
-	html[data-style="neobrutalist"] section.nb-panel a.break-all {
+	[data-style="neobrutalist"]
+		section.nb-panel
+		a.break-all:not(
+			[data-style="neobrutalist"]
+				[data-style]:not([data-style="neobrutalist"])
+				*
+		) {
 		font-size: 0.875rem;
 		white-space: nowrap;
 	}

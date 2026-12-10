@@ -17,17 +17,32 @@
 	opacity: 0.25;
 }
 
-/* A card that scopes its own scheme previews that palette on its own page. */
-[data-style="glassmorphism"] .nb-panel[data-scheme] {
-	background-color: var(--page-surface);
-}
-
-[data-style="glassmorphism"] .prose-dbm ul > li::before,
-[data-style="glassmorphism"] .prose-dbm ol > li::marker {
+[data-style="glassmorphism"]
+	.prose-dbm
+	ul
+	> li:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	)::before,
+[data-style="glassmorphism"]
+	.prose-dbm
+	ol
+	> li:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	)::marker {
 	color: var(--ink);
 }
 
-[data-style="glassmorphism"] .prose-dbm figcaption {
+[data-style="glassmorphism"]
+	.prose-dbm
+	figcaption:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	color: var(--ink);
 }
 
@@ -44,8 +59,11 @@
 /* --- chrome -------------------------------------------------------------- */
 /* Only the sticky chrome filters what passes under it. Its own labels sit on
    opaque plates, so no glyph is measured through the blur. */
-[data-style="glassmorphism"] .site-header {
-	background-color: color-mix(in srgb, var(--page-surface) 97%, transparent);
+[data-style="glassmorphism"]
+.site-header:not(
+	[data-style="glassmorphism"] [data-style]:not([data-style="glassmorphism"]) *
+) {
+	background-color: color-mix(in srgb, var(--page-surface) 75%, transparent);
 	background-image: linear-gradient(
 		180deg,
 		color-mix(in srgb, var(--text) 5%, transparent),
@@ -59,7 +77,30 @@
 		inset 0 -1px 0 var(--glass-rim-soft);
 }
 
-[data-style="glassmorphism"] header.nb-chrome > div > a:first-child {
+@media (min-width: 40rem) {
+	[data-style="glassmorphism"]
+		.site-header:not(
+			[data-style="glassmorphism"]
+				[data-style]:not([data-style="glassmorphism"])
+				*
+		) {
+		top: 0.75rem;
+		margin-top: 0.75rem;
+		margin-inline: 0.75rem;
+		border: 1px solid var(--glass-rim-soft);
+		border-radius: var(--panel-radius);
+		overflow: hidden;
+	}
+}
+
+[data-style="glassmorphism"]
+	header.nb-chrome
+	> div
+	> a:first-child:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	margin-left: -0.35rem;
 	padding: 0.35rem 0.7rem;
 	border: 1px solid var(--glass-rim-soft);
@@ -68,14 +109,25 @@
 	box-shadow: inset 0 1px 0 var(--glass-rim);
 }
 
-[data-style="glassmorphism"] header.nb-chrome > div > a:first-child img {
+[data-style="glassmorphism"]
+	header.nb-chrome
+	> div
+	> a:first-child
+	img:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	border-radius: 999px;
 }
 
 /* --- navigation ---------------------------------------------------------- */
 /* One marker plate moves between active items. The plate is decorative; the
    link keeps its own accessible current state and text color. */
-[data-style="glassmorphism"] nav[aria-label="Primary"] {
+[data-style="glassmorphism"]
+nav[aria-label="Primary"]:not(
+	[data-style="glassmorphism"] [data-style]:not([data-style="glassmorphism"]) *
+) {
 	position: relative;
 	gap: 0.15rem;
 	padding: 0.25rem;
@@ -87,7 +139,12 @@
 		0 10px 26px -20px var(--glass-drop);
 }
 
-[data-style="glassmorphism"] .glass-marker {
+[data-style="glassmorphism"]
+	.glass-marker:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	position: absolute;
 	z-index: 0;
 	top: 0;
@@ -105,7 +162,13 @@
 		opacity var(--motion-quick) ease-out;
 }
 
-[data-style="glassmorphism"] nav[aria-label="Primary"] .glass-marker {
+[data-style="glassmorphism"]
+	nav[aria-label="Primary"]
+	.glass-marker:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	background-color: var(--panel-surface);
 	box-shadow:
 		inset 0 1px 0 var(--glass-rim),
@@ -114,16 +177,45 @@
 
 /* --- marker scope -------------------------------------------------------- */
 /* The blog filter row is a marker scope as well as a flex row. */
-[data-style="glassmorphism"] .glass-marker-scope {
+[data-style="glassmorphism"]
+.glass-marker-scope:not(
+	[data-style="glassmorphism"] [data-style]:not([data-style="glassmorphism"]) *
+) {
 	position: relative;
 }
 
-[data-style="glassmorphism"] .glass-marker-scope .filter-chip {
+[data-style="glassmorphism"]
+	.glass-marker-scope
+	.filter-chip:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	position: relative;
 	z-index: 1;
+	background-color: transparent;
+	background-image: none;
+	backdrop-filter: none;
+	color: var(--text);
 }
 
-[data-style="glassmorphism"] .nav-link {
+[data-style="glassmorphism"]
+	.glass-marker-scope
+	.filter-chip.nb-accent:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
+	background-color: transparent;
+	color: var(--chip-accent-ink);
+}
+
+[data-style="glassmorphism"]
+	.nav-link:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	position: relative;
 	z-index: 1;
 	min-height: 2.1rem;
@@ -132,32 +224,62 @@
 	text-decoration: none;
 }
 
-[data-style="glassmorphism"] .nav-link:hover {
+[data-style="glassmorphism"]
+	.nav-link:hover:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	background-color: var(--hover-fill);
 	color: var(--text);
 }
 
-[data-style="glassmorphism"] .nav-link[aria-current="page"] {
+[data-style="glassmorphism"]
+	.nav-link[aria-current="page"]:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	color: var(--text);
 }
 
-[data-style="glassmorphism"] .nav-link::after {
+[data-style="glassmorphism"]
+	.nav-link:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	)::after {
 	content: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	[data-style="glassmorphism"] .glass-marker {
+	[data-style="glassmorphism"]
+		.glass-marker:not(
+			[data-style="glassmorphism"]
+				[data-style]:not([data-style="glassmorphism"])
+				*
+		) {
 		transition: none;
 	}
 }
 
 @media (max-width: 39.99rem) {
-	[data-style="glassmorphism"] nav[aria-label="Primary"] {
+	[data-style="glassmorphism"]
+		nav[aria-label="Primary"]:not(
+			[data-style="glassmorphism"]
+				[data-style]:not([data-style="glassmorphism"])
+				*
+		) {
 		gap: 0;
 		padding: 4px;
 	}
 
-	[data-style="glassmorphism"] .nav-link {
+	[data-style="glassmorphism"]
+		.nav-link:not(
+			[data-style="glassmorphism"]
+				[data-style]:not([data-style="glassmorphism"])
+				*
+		) {
 		padding: 0.3rem 0.45rem;
 		font-size: 0.625rem;
 		letter-spacing: 0.04em;
@@ -167,7 +289,10 @@
 /* --- masthead ------------------------------------------------------------ */
 /* The masthead is the brightest pane on the page. Its light lives on the
    border and in a travelling specular line, never under the title. */
-[data-style="glassmorphism"] .page-window {
+[data-style="glassmorphism"]
+.page-window:not(
+	[data-style="glassmorphism"] [data-style]:not([data-style="glassmorphism"]) *
+) {
 	position: relative;
 	isolation: isolate;
 	border: var(--panel-edge);
@@ -179,11 +304,18 @@
 		color-mix(in srgb, var(--text) 5%, transparent),
 		transparent 16px
 	);
+	backdrop-filter: var(--backdrop);
+	-webkit-backdrop-filter: var(--backdrop);
 	box-shadow: var(--shadow-hard-lg);
 	padding: clamp(1.25rem, 3vw, 2.75rem);
 }
 
-[data-style="glassmorphism"] .page-window::before {
+[data-style="glassmorphism"]
+	.page-window:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	)::before {
 	content: "";
 	position: absolute;
 	top: 0;
@@ -200,7 +332,12 @@
 	pointer-events: none;
 }
 
-[data-style="glassmorphism"] .page-window::after {
+[data-style="glassmorphism"]
+	.page-window:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	)::after {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -238,41 +375,88 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	[data-style="glassmorphism"] .page-window::before {
+	[data-style="glassmorphism"]
+		.page-window:not(
+			[data-style="glassmorphism"]
+				[data-style]:not([data-style="glassmorphism"])
+				*
+		)::before {
 		animation: glass-sheen 12s ease-in-out infinite;
 	}
 }
 
-[data-style="glassmorphism"] .text-display {
+[data-style="glassmorphism"]
+	.text-display:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	font-size: clamp(2rem, 9vw, 6rem);
 	font-weight: 700;
 	line-height: 0.92;
 	letter-spacing: -0.06em;
 }
 
-[data-style="glassmorphism"] .text-page-title {
+[data-style="glassmorphism"]
+	.text-page-title:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	font-size: clamp(2rem, 5vw, 3.25rem);
 	font-weight: 700;
 	line-height: 1;
 	letter-spacing: -0.045em;
 }
 
-[data-style="glassmorphism"] .text-lead {
+[data-style="glassmorphism"]
+	.text-lead:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	max-width: 48ch;
 	font-size: clamp(1.0625rem, 1.5vw + 0.5rem, 1.375rem);
 	line-height: 1.55;
 }
 
-[data-style="glassmorphism"] :is(.text-label, .text-meta) {
-	font-size: 0.625rem;
+[data-style="glassmorphism"]
+	.text-label:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
+	font-size: 0.6875rem;
 	letter-spacing: 0.16em;
 }
 
-[data-style="glassmorphism"] .hero-step-4 .nb-button.nb-accent {
+[data-style="glassmorphism"]
+	.text-meta:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
+	font-size: 0.75rem;
+	letter-spacing: 0.16em;
+}
+
+[data-style="glassmorphism"]
+	.hero-step-4
+	.nb-button.nb-accent:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	padding-inline: 1.35rem;
 }
 
-[data-style="glassmorphism"] .hero-step-4 .nb-button:not(.nb-accent) {
+[data-style="glassmorphism"]
+	.hero-step-4
+	.nb-button:not(.nb-accent):not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	border-color: var(--glass-rim-soft);
 	box-shadow: inset 0 1px 0 var(--glass-rim-soft);
 }
@@ -280,16 +464,30 @@
 /* Section heads read as glass rail markers. The bead sits inside the label's
    space so it never clips at a panel or screen edge, and only free-standing
    labels keep a rule, since a rule inside a pane reads as a stray underline. */
-[data-style="glassmorphism"] .text-label.nb-line-b {
+[data-style="glassmorphism"]
+.text-label.nb-line-b:not(
+	[data-style="glassmorphism"] [data-style]:not([data-style="glassmorphism"]) *
+) {
 	position: relative;
 	padding-left: 0.9rem;
 }
 
-[data-style="glassmorphism"] :is(.nb-panel, .nb-panel *) .text-label.nb-line-b {
+[data-style="glassmorphism"]
+	:is(.nb-panel, .nb-panel *)
+	.text-label.nb-line-b:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	border-bottom: 0;
 }
 
-[data-style="glassmorphism"] .text-label.nb-line-b::before {
+[data-style="glassmorphism"]
+	.text-label.nb-line-b:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	)::before {
 	content: "";
 	position: absolute;
 	left: 0;
@@ -300,11 +498,21 @@
 	border-radius: 999px;
 	background: var(--accent-surface);
 }
-[data-style="glassmorphism"] .nb-panel {
+[data-style="glassmorphism"]
+	.nb-panel:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	position: relative;
 }
 
-[data-style="glassmorphism"] .nb-panel::before {
+[data-style="glassmorphism"]
+	.nb-panel:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	)::before {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -328,7 +536,12 @@
 	pointer-events: none;
 }
 
-[data-style="glassmorphism"] .nb-button {
+[data-style="glassmorphism"]
+	.nb-button:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	min-height: 2.25rem;
 	padding: 0.55rem 1.05rem;
 	border-radius: 999px;
@@ -337,42 +550,112 @@
 		inset 0 1px 0 var(--glass-rim);
 }
 
-[data-style="glassmorphism"] .nb-button.nb-accent {
+[data-style="glassmorphism"]
+	.nb-button.nb-accent:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	box-shadow:
 		0 10px 24px -14px color-mix(in srgb, var(--accent-surface) 75%, transparent),
 		inset 0 1px 0 color-mix(in srgb, var(--on-accent) 40%, transparent);
 }
 
-[data-style="glassmorphism"] .nb-chip {
+[data-style="glassmorphism"]
+	.nb-chip:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	padding: 0.25rem 0.6rem;
 	border-radius: 999px;
 	box-shadow: inset 0 1px 0 var(--glass-rim-soft);
 }
 
-[data-style="glassmorphism"] .nb-chip:not(.nb-accent):hover {
+[data-style="glassmorphism"]
+	.nb-chip:not(.nb-accent):hover:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	border-color: var(--accent-surface);
 }
 
-[data-style="glassmorphism"] .nb-input,
-[data-style="glassmorphism"] .search-field {
+/* Post kit: the pieces that carry their own inline accent keep only radius and
+   rim here. Their fills stay inline in the components. */
+[data-style="glassmorphism"]
+.nb-callout:not(
+	[data-style="glassmorphism"] [data-style]:not([data-style="glassmorphism"]) *
+) {
+	border-radius: var(--well-radius);
+	background-color: var(--plain-surface);
+	-webkit-backdrop-filter: var(--backdrop);
+	backdrop-filter: var(--backdrop);
+}
+
+[data-style="glassmorphism"]
+	[role="tab"][aria-selected="true"]
+	> span:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
+	box-shadow: inset 0 1px 0
+		color-mix(in srgb, var(--on-accent) 40%, transparent);
+}
+
+[data-style="glassmorphism"]
+	.nb-input:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	),
+[data-style="glassmorphism"]
+	.search-field:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	padding: 0.7rem 0.9rem;
 }
 
-[data-style="glassmorphism"] .search-field {
+[data-style="glassmorphism"]
+	.search-field:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	min-height: 2.9rem;
 }
 
-[data-style="glassmorphism"] .nb-panel h2:not(.text-label) {
+[data-style="glassmorphism"]
+	.nb-panel
+	h2:not(.text-label):not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	font-size: clamp(1.25rem, 2vw, 1.5rem);
 	line-height: 1.15;
 	letter-spacing: -0.035em;
 }
 
-[data-style="glassmorphism"] .nb-panel .nb-line-t {
+[data-style="glassmorphism"]
+	.nb-panel
+	.nb-line-t:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	border-top-color: var(--glass-rim-soft);
 }
 
-[data-style="glassmorphism"] .nb-lift:hover {
+[data-style="glassmorphism"]
+	.nb-lift:hover:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	box-shadow:
 		var(--shadow-hard-lg),
 		0 0 0 1px var(--glass-rim-soft);
@@ -380,22 +663,39 @@
 
 /* --- home ---------------------------------------------------------------- */
 /* The writing index becomes a stack of recessed trays on the home page. */
-[data-style="glassmorphism"] li.nb-line-b {
+[data-style="glassmorphism"]
+li.nb-line-b:not(
+	[data-style="glassmorphism"] [data-style]:not([data-style="glassmorphism"]) *
+) {
 	margin-bottom: 0.5rem;
 	padding: 0.35rem 0.75rem;
 	border: 1px solid var(--glass-rim-soft);
 	border-radius: 18px;
 	background-color: var(--panel-surface);
+	backdrop-filter: var(--backdrop);
+	-webkit-backdrop-filter: var(--backdrop);
 	box-shadow: var(--shadow-hard-sm);
 }
 
-[data-style="glassmorphism"] li.nb-line-b > a {
+[data-style="glassmorphism"]
+	li.nb-line-b
+	> a:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	padding-block: 0.75rem;
 }
 
 /* --- projects ------------------------------------------------------------ */
 /* A project tile carries a larger lens for its mark. */
-[data-style="glassmorphism"] .nb-spot .nb-line.nb-fill {
+[data-style="glassmorphism"]
+	.nb-spot
+	.nb-line.nb-fill:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	width: 3rem;
 	height: 3rem;
 	border-radius: 16px;
@@ -405,13 +705,29 @@
 
 /* --- contact ------------------------------------------------------------- */
 /* The first pane on contact and disclosure is primary; the second recedes. */
-[data-style="glassmorphism"] main > div > div > section.nb-panel:first-child {
+[data-style="glassmorphism"]
+	main
+	> div
+	> div
+	> section.nb-panel:first-child:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	box-shadow:
 		var(--shadow-hard-lg),
 		inset 0 1px 0 var(--glass-rim);
 }
 
-[data-style="glassmorphism"] main > div > div > section.nb-panel:nth-child(2) {
+[data-style="glassmorphism"]
+	main
+	> div
+	> div
+	> section.nb-panel:nth-child(2):not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	background-color: var(--well-surface);
 	box-shadow: var(--shadow-well);
 }
@@ -420,7 +736,11 @@
 	section.nb-panel
 	ul
 	> li
-	> span[aria-hidden="true"] {
+	> span[aria-hidden="true"]:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	border-radius: 999px;
 	box-shadow: 0 0 0 3px
 		color-mix(in srgb, var(--accent-surface) 18%, transparent);
@@ -428,11 +748,23 @@
 
 /* --- reading ------------------------------------------------------------- */
 /* Long-form reading keeps one calm pane per section, with a lit counter. */
-[data-style="glassmorphism"] .prose-dbm h2 {
+[data-style="glassmorphism"]
+	.prose-dbm
+	h2:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	border-top-color: var(--glass-rim-soft);
 }
 
-[data-style="glassmorphism"] .prose-dbm h2::before {
+[data-style="glassmorphism"]
+	.prose-dbm
+	h2:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	)::before {
 	padding: 4px 0.6em;
 	border-radius: 999px;
 	box-shadow:
@@ -441,11 +773,25 @@
 }
 
 [data-style="glassmorphism"]
-	:is(.prose-dbm .code-block, .prose-dbm .table-wrap, .prose-dbm blockquote) {
+	:is(
+		.prose-dbm .code-block,
+		.prose-dbm .table-wrap,
+		.prose-dbm blockquote
+	):not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	border-radius: 18px;
 }
 
-[data-style="glassmorphism"] .prose-dbm img {
+[data-style="glassmorphism"]
+	.prose-dbm
+	img:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	border-radius: 14px;
 	/* The caption and the text after a figure sit inside the outer shadow's
 	   reach, so the frame keeps only its glass rim. */
@@ -457,17 +803,30 @@
 /* --- selection ----------------------------------------------------------- */
 /* Selection states on the theme page read as raised glass, with the outline
    the picker already paints left in place. */
-[data-style="glassmorphism"] button[aria-pressed="true"].nb-panel {
+[data-style="glassmorphism"]
+button[aria-pressed="true"].nb-panel:not(
+	[data-style="glassmorphism"] [data-style]:not([data-style="glassmorphism"]) *
+) {
 	box-shadow:
 		0 26px 56px -28px var(--glass-drop),
 		inset 0 1px 0 var(--glass-rim);
 }
 
-[data-style="glassmorphism"] span[aria-hidden="true"].nb-line.h-9 {
+[data-style="glassmorphism"]
+	span[aria-hidden="true"].nb-line.h-9:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	border-radius: 999px;
 }
 
-[data-style="glassmorphism"] footer.nb-line-t {
+[data-style="glassmorphism"]
+	footer.nb-line-t:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
 	border-top-color: var(--glass-rim-soft);
 }
 

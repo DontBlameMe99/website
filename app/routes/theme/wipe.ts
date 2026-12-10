@@ -3,6 +3,17 @@ import type { SchemeChoice } from "~/lib/themes";
 import { wipeFrom } from "~/lib/wipe_lazy";
 
 let palettePickSeq = 0;
+let stylePickSeq = 0;
+
+/** Registers a style choice. Every style card click advances this, Custom
+ * included, so a delayed callback from an older choice can tell it is stale. */
+export function nextStylePick(): number {
+	return ++stylePickSeq;
+}
+
+export function isCurrentStylePick(seq: number): boolean {
+	return seq === stylePickSeq;
+}
 
 /**
  * Picking the palette of the other brightness only saves it for later, so there
@@ -15,6 +26,7 @@ export function pickPalette(
 	apply: () => void,
 	scheme?: SchemeChoice,
 ) {
+	const seq = ++palettePickSeq;
 	if (selected) return;
 	if (otherBrightness) {
 		apply();
@@ -23,7 +35,6 @@ export function pickPalette(
 	// Capture now: currentTarget is cleared once the handler returns.
 	const card = event.currentTarget;
 	const go = () => wipeFrom(card, apply);
-	const seq = ++palettePickSeq;
 	if (!scheme || schemeCssReady(scheme)) go();
 	else
 		void ensureSchemeCss(scheme).then((ok) => {

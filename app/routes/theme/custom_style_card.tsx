@@ -3,6 +3,7 @@ import { ChoiceCard } from "./choice_card";
 import { accentScope, customPreview } from "./preview_scope";
 import { StylePreview } from "./style_preview";
 import { wipeFrom } from "~/lib/wipe_lazy";
+import { nextStylePick } from "./wipe";
 
 /** The same preview the built-ins get, painted from the style in storage. */
 export function CustomStyleCard({ selected }: { selected: boolean }) {
@@ -15,6 +16,7 @@ export function CustomStyleCard({ selected }: { selected: boolean }) {
 		<ChoiceCard
 			selected={selected}
 			onClick={(event) => {
+				nextStylePick();
 				if (selected) return;
 				wipeFrom(event.currentTarget, () => setStyle("custom"));
 			}}

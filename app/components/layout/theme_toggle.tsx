@@ -34,7 +34,6 @@ export function ThemeToggle() {
 				setMode(paintedMode() === "dark" ? "light" : "dark"),
 			);
 		const scheme = targetScheme();
-		if (schemeCssReady(scheme)) go();
 		const seq = ++pickSeq.current;
 		if (schemeCssReady(scheme)) go();
 		else

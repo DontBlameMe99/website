@@ -136,6 +136,9 @@
 		--accent-hover-fill: Highlight !important;
 		--accent-press-fill: Highlight !important;
 		--on-accent: HighlightText !important;
+		/* A custom style can set the chip ink directly, bypassing the token
+		   above. Selected chips read this one instead. */
+		--chip-accent-ink: HighlightText !important;
 
 		/* Edges and the focus ring. */
 		--edge: ButtonBorder !important;
@@ -268,6 +271,17 @@
 	[data-style="xp"] .page-window > div:first-child::after {
 		background-image: none;
 		box-shadow: none;
+	}
+
+	/* A hot XP chip paints literal Luna colors, which the opt-out on hover
+	   links would let through unforced. Same selector as the hover rule in
+	   xp.css, so source order carries the system pairing. */
+	[data-style="xp"]
+	.nb-chip:not(.nb-accent):where(:not([aria-pressed="true"])):hover:where(
+		:not([data-style="xp"] [data-style]:not([data-style="xp"]) *)
+	) {
+		background-color: Highlight;
+		color: HighlightText;
 	}
 
 	/* Minecraft spells its chrome out in its own tokens. */

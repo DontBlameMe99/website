@@ -3,6 +3,13 @@
   "iconPath": "public/images/logo.svg",
   "scripts": [
     {
+      "name": "Set Up Dev Shell",
+      "command": "nix develop -c true",
+      "icon": "configure",
+      "runOnWorktreeCreate": true,
+      "async": false
+    },
+    {
       "name": "Setup Worktree",
       "command": "nix develop -c bash -c 'command -v bun biome >/dev/null && bun install --frozen-lockfile'",
       "icon": "configure",

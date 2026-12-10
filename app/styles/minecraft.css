@@ -6,7 +6,6 @@ html[data-style="minecraft"] body {
 	background-size: 64px 64px;
 	background-position: 0 0;
 	background-repeat: repeat;
-	background-attachment: fixed;
 	image-rendering: pixelated;
 }
 
@@ -261,7 +260,6 @@ html[data-style="minecraft"]
 	padding: 8px 12px;
 	border: 3px solid var(--mc-deep);
 	background-color: var(--mc-gui);
-	background-image: none;
 	font-size: 12px;
 	box-shadow:
 		inset 2px 2px 0 var(--mc-light),
@@ -323,7 +321,6 @@ html[data-style="minecraft"]
 	padding: 4px 8px;
 	border: 2px solid var(--mc-deep);
 	background-color: var(--mc-gui);
-	background-image: none;
 	font-size: 12px;
 	font-weight: 700;
 	box-shadow:
@@ -367,7 +364,6 @@ html[data-style="minecraft"] .nb-input:not(:where([data-style]:not(:root) *)),
 	padding: 8px 10px;
 	border: 2px solid var(--mc-deep);
 	background-color: var(--mc-gui);
-	background-image: none;
 	color: var(--mc-ink);
 	font-size: 12px;
 }
@@ -506,6 +502,15 @@ html[data-style="minecraft"] .text-label {
 	line-height: 1.4;
 }
 
+[data-style="minecraft"]
+	.text-lead:not(
+		[data-style="minecraft"] [data-style]:not([data-style="minecraft"]) *
+	) {
+	font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+	font-size: 1rem;
+	line-height: 1.75;
+}
+
 html[data-style="minecraft"] .nav-link::after {
 	content: none;
 }
@@ -592,6 +597,7 @@ html[data-style="minecraft"]
 	box-shadow:
 		inset 3px 3px 0 var(--mc-dark),
 		inset -3px -3px 0 var(--mc-light);
+	transition: background-color 90ms steps(1, end);
 }
 
 html[data-style="minecraft"] main ul > li > a.nb-panel.nb-spot {
@@ -647,6 +653,125 @@ html[data-style="minecraft"] .nb-lift:active {
 	box-shadow: var(--shadow-hard-sm);
 }
 
+/* --- reacting tiles -------------------------------------------------------- */
+html[data-style="minecraft"]
+	main
+	:is(
+		ul > li > a.nb-panel:not(.nb-spot),
+		nav[aria-label="More posts"] > a.nb-panel
+	):hover::before,
+html[data-style="minecraft"]
+	main
+	:is(
+		ul > li > a.nb-panel:not(.nb-spot),
+		nav[aria-label="More posts"] > a.nb-panel
+	):focus-visible::before {
+	background-color: color-mix(
+		in srgb,
+		var(--accent-surface) 18%,
+		var(--mantle)
+	);
+	background-image:
+		linear-gradient(
+			90deg,
+			transparent 0 15px,
+			var(--accent-surface) 15px 27px,
+			transparent 27px
+		),
+		linear-gradient(
+			transparent 0 15px,
+			var(--accent-surface) 15px 27px,
+			transparent 27px
+		);
+}
+
+/* --- post kit -------------------------------------------------------------- */
+/* Kit pieces that carry their own inline accent fill keep that fill. Their
+   edges and bevels take the GUI chrome instead of the palette edge. */
+[data-style="minecraft"]
+.nb-callout:not(
+	[data-style="minecraft"] [data-style]:not([data-style="minecraft"]) *
+) {
+	border-color: var(--mc-deep);
+	border-radius: 0;
+	background-color: var(--base);
+	box-shadow: var(--shadow-well);
+}
+
+[data-style="minecraft"]
+	.nb-callout
+	> div:first-child:not(
+		[data-style="minecraft"] [data-style]:not([data-style="minecraft"]) *
+	) {
+	margin: -0.75rem -0.75rem 0.375rem;
+	padding: 8px 10px;
+	border-bottom: 3px solid var(--mc-deep);
+	background-color: var(--mc-gui);
+	color: var(--mc-ink);
+	font-family: var(--font-sans);
+	font-size: 12px;
+}
+
+[data-style="minecraft"]
+	[role="tab"][aria-selected="true"]:not(
+		[data-style="minecraft"] [data-style]:not([data-style="minecraft"]) *
+	) {
+	border-radius: 0;
+	font-family: var(--font-sans);
+}
+
+[data-style="minecraft"]
+	[role="tab"][aria-selected="true"]
+	> span:not(
+		[data-style="minecraft"] [data-style]:not([data-style="minecraft"]) *
+	) {
+	border-radius: 0;
+	box-shadow: var(--shadow-well);
+}
+
+[data-style="minecraft"]
+	[role="switch"]:not(
+		[data-style="minecraft"] [data-style]:not([data-style="minecraft"]) *
+	) {
+	border-color: var(--mc-deep);
+	border-radius: 0;
+	box-shadow: var(--shadow-well);
+	font-family: var(--font-sans);
+}
+
+[data-style="minecraft"]
+	[role="switch"]
+	> span:not(
+		[data-style="minecraft"] [data-style]:not([data-style="minecraft"]) *
+	) {
+	border-color: var(--mc-deep);
+	border-radius: 0;
+	background-color: var(--mc-gui);
+	box-shadow: var(--shadow-hard-sm);
+}
+
+[data-style="minecraft"]
+	input[type="range"]:not(
+		[data-style="minecraft"] [data-style]:not([data-style="minecraft"]) *
+	) {
+	border-color: var(--mc-deep);
+	border-radius: 0;
+	font-family: var(--font-sans);
+}
+
+[data-style="minecraft"]
+	input[type="range"]:not(
+		[data-style="minecraft"] [data-style]:not([data-style="minecraft"]) *
+	)::-webkit-slider-thumb,
+[data-style="minecraft"]
+	input[type="range"]:not(
+		[data-style="minecraft"] [data-style]:not([data-style="minecraft"]) *
+	)::-moz-range-thumb {
+	border-color: var(--mc-deep);
+	border-radius: 0;
+	box-shadow: var(--shadow-hard-sm);
+}
+
 /* --- blog tools ---------------------------------------------------------- */
 /* Blog tools: a sunken search field, pressed filter slots and a count readout. */
 html[data-style="minecraft"] main:has(.search-field) [aria-live="polite"] {
@@ -691,12 +816,14 @@ html[data-style="minecraft"]
 /* Prose keeps the scheme's ink and reads like an item description panel. */
 html[data-style="minecraft"] .prose-dbm {
 	max-width: 68ch;
-	font-size: 14px;
-	line-height: 1.7;
+	font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+	font-size: 1rem;
+	line-height: 1.75;
 }
 
 html[data-style="minecraft"] .prose-dbm h2 {
 	border-top: 3px solid var(--mc-deep);
+	font-family: var(--font-sans);
 	font-size: 24px;
 	text-transform: uppercase;
 }
@@ -711,12 +838,22 @@ html[data-style="minecraft"] .prose-dbm h2::before {
 }
 
 html[data-style="minecraft"] .prose-dbm h3 {
+	font-family: var(--font-sans);
 	font-size: 18px;
 	text-transform: uppercase;
 }
 
 html[data-style="minecraft"] .prose-dbm h4 {
+	font-family: var(--font-sans);
 	font-size: 12px;
+}
+
+html[data-style="minecraft"] .prose-dbm h5 {
+	font-family: var(--font-sans);
+}
+
+html[data-style="minecraft"] .prose-dbm .not-prose {
+	font-family: var(--font-sans);
 }
 
 html[data-style="minecraft"] .prose-dbm a {
@@ -766,6 +903,7 @@ html[data-style="minecraft"] .prose-dbm .code-block__bar {
 	background-image: none;
 	color: var(--mc-ink);
 	font-size: 12px;
+	font-family: var(--font-sans);
 }
 
 html[data-style="minecraft"] .prose-dbm .code-block__copy {
@@ -807,6 +945,7 @@ html[data-style="minecraft"] .prose-dbm figcaption {
 	background-color: var(--mc-gui);
 	color: var(--mc-ink);
 	font-size: 12px;
+	font-family: var(--font-sans);
 }
 
 html[data-style="minecraft"] .prose-dbm .table-wrap {
@@ -822,6 +961,7 @@ html[data-style="minecraft"] .prose-dbm td {
 html[data-style="minecraft"] .prose-dbm th {
 	background: var(--mc-gui);
 	color: var(--mc-ink);
+	font-family: var(--font-sans);
 }
 
 html[data-style="minecraft"] .prose-dbm tbody tr:hover {

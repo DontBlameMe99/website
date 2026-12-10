@@ -5,8 +5,14 @@
    rules stop at a nested [data-style] border so the style previews on /theme
    keep their own shape. */
 
-[data-style="skeuomorphic"] .nb-panel:not([data-style] [data-style] *),
-[data-style="skeuomorphic"] .page-window:not([data-style] [data-style] *) {
+[data-style="skeuomorphic"]
+.nb-panel:not(
+	[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+),
+[data-style="skeuomorphic"]
+	.page-window:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	background-size:
 		100% 100%,
 		100% 14px;
@@ -16,7 +22,10 @@
 /* --- header rail --------------------------------------------------------- */
 /* The header rail. A fine grain lives in the rail's top lip, away from copy,
    and the reading bar sits in a channel cut through the lower edge. */
-[data-style="skeuomorphic"] header.nb-chrome:not([data-style] [data-style] *) {
+[data-style="skeuomorphic"]
+header.nb-chrome:not(
+	[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+) {
 	background-image:
 		linear-gradient(
 			180deg,
@@ -42,7 +51,9 @@
 [data-style="skeuomorphic"]
 	header.nb-chrome
 	> div
-	> a:first-child:not([data-style] [data-style] *) {
+	> a:first-child:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	margin-left: -0.45rem;
 	padding: 4px 0.45rem;
 	border: 1px solid var(--edge);
@@ -53,7 +64,11 @@
 	text-shadow: var(--label-shadow);
 }
 
-[data-style="skeuomorphic"] header.nb-chrome button.nb-button {
+[data-style="skeuomorphic"]
+	header.nb-chrome
+	button.nb-button:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	width: 2.25rem;
 	height: 2.25rem;
 	border-radius: 999px;
@@ -61,7 +76,11 @@
 
 /* The links are separate keys seated in one recessed strip. The active key is
    the one already pushed in, so navigation reads as a physical state. */
-[data-style="skeuomorphic"] header.nb-chrome nav {
+[data-style="skeuomorphic"]
+	header.nb-chrome
+	nav:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	gap: 4px;
 	padding: 4px;
 	border-radius: var(--well-radius);
@@ -70,7 +89,12 @@
 	box-shadow: var(--shadow-well);
 }
 
-[data-style="skeuomorphic"] header.nb-chrome nav a {
+[data-style="skeuomorphic"]
+	header.nb-chrome
+	nav
+	a:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	min-height: 1.875rem;
 	padding: 4px 0.5rem;
 	border: 1px solid var(--control-edge);
@@ -90,11 +114,20 @@
 		color 90ms ease-out;
 }
 
-[data-style="skeuomorphic"] header.nb-chrome .nav-link::after {
+[data-style="skeuomorphic"]
+	header.nb-chrome
+	.nav-link:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	)::after {
 	content: none;
 }
 
-[data-style="skeuomorphic"] header.nb-chrome nav a[aria-current="page"] {
+[data-style="skeuomorphic"]
+	header.nb-chrome
+	nav
+	a[aria-current="page"]:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	transform: translateY(1px);
 	background-color: var(--press-fill);
 	color: var(--text);
@@ -106,7 +139,11 @@
 	[data-style="skeuomorphic"]
 		header.nb-chrome
 		nav
-		a:not([aria-current="page"]):hover {
+		a:not([aria-current="page"]):not(
+			[data-style="skeuomorphic"]
+				[data-style]:not([data-style="skeuomorphic"])
+				*
+		):hover {
 		transform: translateY(-1px);
 		background-color: var(--hover-fill);
 		color: var(--text);
@@ -116,13 +153,21 @@
 	[data-style="skeuomorphic"]
 		header.nb-chrome
 		nav
-		a:not([aria-current="page"]):active {
+		a:not([aria-current="page"]):not(
+			[data-style="skeuomorphic"]
+				[data-style]:not([data-style="skeuomorphic"])
+				*
+		):active {
 		transform: translateY(1px);
 		box-shadow: var(--button-press-shadow);
 	}
 }
 
-[data-style="skeuomorphic"] header.nb-chrome > .relative {
+[data-style="skeuomorphic"]
+	header.nb-chrome
+	> .relative:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	overflow: hidden;
 	height: 5px;
 	background-color: var(--well-surface);
@@ -135,7 +180,12 @@
 /* The filled part has to stay a fixed-width strip inside a clipping groove.
    A scaled gradient would stretch its 5px pitch, changing the segment count
    with every scroll step. */
-[data-style="skeuomorphic"] header.nb-chrome > .relative .bg-accent {
+[data-style="skeuomorphic"]
+	header.nb-chrome
+	> .relative
+	.bg-accent:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	transform: none !important;
 	width: calc(var(--progress, 0) * 100%);
 	background-image: repeating-linear-gradient(
@@ -148,7 +198,10 @@
 /* --- nameplate ----------------------------------------------------------- */
 /* A bolted nameplate with a recessed label strip. The h1 sits proud of its
    face; the small row above it is the only recessed part of the plate. */
-[data-style="skeuomorphic"] .page-window:not([data-style] [data-style] *) {
+[data-style="skeuomorphic"]
+.page-window:not(
+	[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+) {
 	position: relative;
 	isolation: isolate;
 	padding: 1.15rem clamp(1rem, 2vw, 1.75rem) 1.9rem;
@@ -171,7 +224,9 @@
 }
 
 [data-style="skeuomorphic"]
-	.page-window:not([data-style] [data-style] *)::before {
+	.page-window:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	)::before {
 	content: "";
 	position: absolute;
 	z-index: -1;
@@ -207,7 +262,9 @@
 }
 
 [data-style="skeuomorphic"]
-	.page-window:not([data-style] [data-style] *)::after {
+	.page-window:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	)::after {
 	content: "";
 	position: absolute;
 	left: 1.5rem;
@@ -226,7 +283,9 @@
 }
 
 [data-style="skeuomorphic"]
-	.page-window:not([data-style] [data-style] *)
+	.page-window:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	)
 	> div:first-child {
 	margin: -0.35rem -0.5rem 0;
 	padding: 0.35rem 0.5rem;
@@ -236,25 +295,37 @@
 	box-shadow: var(--shadow-well);
 }
 
-[data-style="skeuomorphic"] .page-window:not([data-style] [data-style] *) h1 {
+[data-style="skeuomorphic"]
+	.page-window:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	)
+	h1 {
 	margin-top: 2.1rem;
 	letter-spacing: -0.055em;
 	text-shadow: var(--label-shadow);
 }
 
 [data-style="skeuomorphic"]
-	.page-window:not([data-style] [data-style] *)
+	.page-window:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	)
 	.text-lead {
 	margin-top: 1.35rem;
 }
 
-[data-style="skeuomorphic"] .text-display {
+[data-style="skeuomorphic"]
+	.text-display:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	font-size: clamp(2rem, 7vw, 4.75rem);
 	line-height: 0.94;
 }
 
 /* Small section labels are stamped plaques, not floating text. */
-[data-style="skeuomorphic"] :is(h2, p).nb-line-b {
+[data-style="skeuomorphic"]
+:is(h2, p).nb-line-b:not(
+	[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+) {
 	display: inline-flex;
 	align-items: center;
 	margin-bottom: 1rem;
@@ -268,21 +339,36 @@
 	letter-spacing: 0.16em;
 }
 
-[data-style="skeuomorphic"] .text-label {
+[data-style="skeuomorphic"]
+	.text-label:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	font-size: 0.625rem;
 	letter-spacing: 0.16em;
 }
 
 /* Light pages press the main ink toward black. Dark pages keep the palette
    values, where they already clear AAA. */
-[data-style="skeuomorphic"] .text-text:not(.nb-accent) {
+[data-style="skeuomorphic"]
+.text-text:not(.nb-accent):not(
+	[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+) {
 	color: light-dark(color-mix(in srgb, var(--text) 65%, #000), var(--text));
 }
 
 /* Accent-colored bullets and code keywords keep their hue on light pages;
    a deep mix keeps a glyph on a tinted slab above AAA. */
-[data-style="skeuomorphic"] .prose-dbm .tok-keyword,
-[data-style="skeuomorphic"] .prose-dbm ul > li::before {
+[data-style="skeuomorphic"]
+	.prose-dbm
+	.tok-keyword:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	),
+[data-style="skeuomorphic"]
+	.prose-dbm
+	ul
+	> li:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	)::before {
 	color: light-dark(
 		color-mix(in srgb, var(--accent-surface) 40%, #000),
 		var(--accent-surface)
@@ -293,17 +379,26 @@
    black on light pages so a shorter masthead cannot move it below AAA. */
 [data-style="skeuomorphic"]
 	main
-	:is(.text-overlay1, .prose-dbm :is(h3, strong, code, .tok-comment)) {
+	:is(.text-overlay1, .prose-dbm :is(h3, strong, code, .tok-comment)):not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	color: light-dark(color-mix(in srgb, var(--text) 80%, #000), var(--text));
 }
 
-[data-style="skeuomorphic"] .prose-dbm .tok-string {
+[data-style="skeuomorphic"]
+	.prose-dbm
+	.tok-string:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	color: light-dark(color-mix(in srgb, var(--green) 80%, #000), var(--green));
 }
 
 /* Post figures tint a translucent surface0 panel. In this style that panel
    lifts toward paper instead of sinking into the page. */
-[data-style="skeuomorphic"] [class~="bg-surface0/30"] {
+[data-style="skeuomorphic"]
+[class~="bg-surface0/30"]:not(
+	[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+) {
 	background-color: light-dark(
 		color-mix(in srgb, var(--surface0) 25%, #fff),
 		color-mix(in srgb, var(--surface0) 30%, transparent)
@@ -313,8 +408,15 @@
 /* A writing row is a key in a slot: the label presses into a fill on hover.
    Keep that fill inside the row, rather than letting the shared -mx-2 pill
    spill past the column edge. */
-[data-style="skeuomorphic"] main ul > li.nb-line-b {
+[data-style="skeuomorphic"]
+	main
+	ul
+	> li.nb-line-b:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	border-bottom-color: color-mix(in srgb, var(--ink) 18%, transparent);
+	box-shadow: 0 1px 0
+		light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.14));
 }
 
 [data-style="skeuomorphic"]
@@ -323,13 +425,19 @@
 	> li.nb-line-b
 	> a.group.grid
 	> span:first-child
-	> span:first-child {
+	> span:first-child:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	margin-inline: 0;
 	padding-inline: 0.35rem;
 	border-radius: var(--control-radius);
 }
 
-[data-style="skeuomorphic"] main .group.grid {
+[data-style="skeuomorphic"]
+	main
+	.group.grid:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	padding-inline: 0.35rem;
 	border-radius: var(--control-radius);
 	transition:
@@ -338,26 +446,55 @@
 }
 
 @media (hover: hover) {
-	[data-style="skeuomorphic"] main .group.grid:hover {
+	[data-style="skeuomorphic"]
+		main
+		.group.grid:not(
+			[data-style="skeuomorphic"]
+				[data-style]:not([data-style="skeuomorphic"])
+				*
+		):hover {
 		background-color: var(--hover-fill);
-		box-shadow: inset 0 1px 0
+		box-shadow:
+			inset 0 1px 0 light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.5)),
+			inset 0 -1px 0
 			light-dark(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.16));
 	}
 }
 
+[data-style="skeuomorphic"]
+	main
+	.group.grid:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	):focus-within {
+	background-color: var(--hover-fill);
+	box-shadow:
+		inset 0 1px 0 light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.5)),
+		inset 0 -1px 0
+		light-dark(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.16));
+}
+
 /* --- cards --------------------------------------------------------------- */
 /* Every card is a milled module with four recessed rivets in its corners. */
-[data-style="skeuomorphic"] .nb-panel:not([data-style] [data-style] *) {
+[data-style="skeuomorphic"]
+.nb-panel:not(
+	[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+) {
 	position: relative;
 	isolation: isolate;
 }
 
-[data-style="skeuomorphic"] .nb-panel.nb-lift:not([data-style] [data-style] *) {
+[data-style="skeuomorphic"]
+	.nb-panel.nb-lift:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	padding: 1.5rem;
 	transition-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1);
 }
 
-[data-style="skeuomorphic"] .nb-panel:not([data-style] [data-style] *)::before {
+[data-style="skeuomorphic"]
+	.nb-panel:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	)::before {
 	content: "";
 	position: absolute;
 	z-index: -1;
@@ -394,7 +531,10 @@
 
 /* The project cards already track the pointer. In this style that sheen is a
    narrow specular strip along the top bevel, not a wash over the copy. */
-[data-style="skeuomorphic"] .nb-spot:not([data-style] [data-style] *)::after {
+[data-style="skeuomorphic"]
+.nb-spot:not(
+	[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+)::after {
 	display: block;
 	background: linear-gradient(
 		180deg,
@@ -406,18 +546,24 @@
 /* --- controls ------------------------------------------------------------ */
 /* Controls: a bright edge at the top, a deep seat on press, and a quick,
    direct response so a click reads as a mechanism closing. */
-[data-style="skeuomorphic"] .nb-button:not([data-style] [data-style] *) {
+[data-style="skeuomorphic"]
+.nb-button:not(
+	[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+) {
 	position: relative;
 	padding: 0.5rem 0.9rem;
 	font-size: 0.75rem;
 	font-weight: 800;
 	letter-spacing: 0.035em;
+	text-shadow: none;
 	transition-duration: 90ms;
 	transition-timing-function: ease-out;
 }
 
 [data-style="skeuomorphic"]
-	.nb-button:not([data-style] [data-style] *)::before {
+	.nb-button:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	)::before {
 	content: "";
 	position: absolute;
 	top: 2px;
@@ -435,41 +581,168 @@
 }
 
 [data-style="skeuomorphic"]
-	.nb-button:not([data-style] [data-style] *):active::before {
+	.nb-button:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	):active::before {
 	opacity: 0.2;
 	transform: translateY(1px);
 }
 
-[data-style="skeuomorphic"] .nb-chip:not([data-style] [data-style] *) {
+/* A molded key travels on its seat, straight up and down. The shared lift
+   would slide it diagonally, so hover and press keep X at 0, like the nav. */
+@media (hover: hover) {
+	[data-style="skeuomorphic"]
+		.nb-button:not(
+			[data-style="skeuomorphic"]
+				[data-style]:not([data-style="skeuomorphic"])
+				*
+		):hover,
+	[data-style="skeuomorphic"]
+		.nb-lift:not(
+			[data-style="skeuomorphic"]
+				[data-style]:not([data-style="skeuomorphic"])
+				*
+		):hover {
+		transform: translateY(var(--lift));
+	}
+}
+
+[data-style="skeuomorphic"]
+	.nb-button:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	):active,
+[data-style="skeuomorphic"]
+	.nb-lift:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	):active {
+	transform: translateY(var(--press));
+}
+
+[data-style="skeuomorphic"]
+	.nb-chip:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
+	background-image: var(--button-image);
 	box-shadow:
 		inset 0 1px 0
 		light-dark(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.3)),
 		0 1px 0 light-dark(rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.55));
 	font-weight: 700;
 	letter-spacing: 0.08em;
+	text-shadow: none;
 }
 
 [data-style="skeuomorphic"]
-	.nb-chip.nb-accent:not([data-style] [data-style] *) {
+	.nb-chip.nb-accent:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	box-shadow:
 		inset 0 1px 0
 		light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.18)),
 		var(--shadow-hard-sm);
 }
 
-[data-style="skeuomorphic"] .nb-input:not([data-style] [data-style] *) {
+[data-style="skeuomorphic"]
+	.nb-input:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	min-height: 2.625rem;
 }
 
-[data-style="skeuomorphic"] .search-field:focus-within {
+[data-style="skeuomorphic"]
+	.search-field:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	):focus-within {
 	box-shadow:
 		var(--shadow-well),
 		0 0 0 1px var(--accent-surface);
 }
 
+/* --- kit --------------------------------------------------------------- */
+/* Post kit controls seat into the same hardware. Wells go recessed, the
+   active tab and the pressed filter chip read as keys pushed in, and the
+   range thumb carries the button specular. The kit's inline accent paint
+   stays in charge of its own fills. */
+[data-style="skeuomorphic"]
+	.prose-dbm
+	.table-wrap:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
+	background-color: var(--well-surface);
+	background-image: var(--well-image);
+	box-shadow: var(--shadow-well);
+}
+
+[data-style="skeuomorphic"]
+	.nb-callout:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
+	border-left-width: 3px;
+}
+
+[data-style="skeuomorphic"]
+	.nb-well
+	[role="tablist"]:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
+	background-color: var(--well-surface);
+	background-image: var(--well-image);
+	box-shadow: var(--shadow-well);
+}
+
+[data-style="skeuomorphic"]
+	[role="tab"][aria-selected="true"]
+	> span:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
+	border-radius: var(--control-radius);
+	box-shadow: var(--button-press-shadow);
+}
+
+[data-style="skeuomorphic"]
+	[role="switch"]:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
+	box-shadow: var(--shadow-well);
+}
+
+[data-style="skeuomorphic"]
+	[role="switch"]
+	> span:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
+	box-shadow: var(--shadow-hard-sm);
+}
+
+[data-style="skeuomorphic"]
+	input[type="range"]:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	)::-webkit-slider-thumb {
+	background-color: var(--plain-surface);
+	background-image: var(--button-image);
+}
+
+[data-style="skeuomorphic"]
+	input[type="range"]:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	)::-moz-range-thumb {
+	background-color: var(--plain-surface);
+	background-image: var(--button-image);
+}
+
+[data-style="skeuomorphic"]
+	.filter-chip[aria-pressed="true"]:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
+	transform: translateY(1px);
+	box-shadow: var(--button-press-shadow);
+}
 /* --- footer -------------------------------------------------------------- */
 /* The footer is the plinth the plates sit on. */
-[data-style="skeuomorphic"] footer.nb-line-t {
+[data-style="skeuomorphic"]
+footer.nb-line-t:not(
+	[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+) {
 	border-top: 0;
 	background-color: color-mix(in srgb, var(--crust) 50%, var(--page-surface));
 	background-image: repeating-linear-gradient(
@@ -488,64 +761,92 @@
 /* --- reading ------------------------------------------------------------- */
 /* Reading surface: the number badge is a stamped tag and code lives in a
    recessed bay with a machined toolbar. */
-[data-style="skeuomorphic"] .prose-dbm h2:not([data-style] [data-style] *) {
+[data-style="skeuomorphic"]
+	.prose-dbm
+	h2:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	border-top-color: color-mix(in srgb, var(--ink) 18%, transparent);
+	box-shadow: 0 1px 0
+		light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.14));
 }
 
-[data-style="skeuomorphic"] .prose-dbm h2::before {
+[data-style="skeuomorphic"]
+	.prose-dbm
+	hr:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
+	box-shadow: 0 1px 0
+		light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.14));
+}
+
+[data-style="skeuomorphic"]
+	.prose-dbm
+	h2:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	)::before {
 	border-radius: 4px;
 	text-shadow: var(--label-shadow);
 }
 
 [data-style="skeuomorphic"]
 	.prose-dbm
-	.code-block:not([data-style] [data-style] *) {
+	.code-block:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	border-radius: var(--panel-radius);
 	background-color: var(--well-surface);
 	background-image: var(--well-image);
-	box-shadow: var(--shadow-hard);
+	box-shadow: var(--shadow-well);
 	overflow: hidden;
 }
 
-[data-style="skeuomorphic"] .prose-dbm .code-block__bar {
+[data-style="skeuomorphic"]
+	.prose-dbm
+	.code-block__bar:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	padding: 0.55rem 0.8rem;
 	background-color: var(--plain-surface);
 	background-image: var(--plain-image);
 }
 
-[data-style="skeuomorphic"] .prose-dbm .code-block__copy {
+[data-style="skeuomorphic"]
+	.prose-dbm
+	.code-block__copy:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	border-radius: var(--control-radius);
 	box-shadow: var(--shadow-hard-sm);
 	font-size: 0.625rem;
 	letter-spacing: 0.12em;
 }
 
-[data-style="skeuomorphic"] .prose-dbm figure img {
+[data-style="skeuomorphic"]
+	.prose-dbm
+	figure
+	img:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	border-radius: 6px;
 }
 
-[data-style="skeuomorphic"] .prose-dbm figcaption {
+[data-style="skeuomorphic"]
+	.prose-dbm
+	figcaption:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	padding-left: 0.75rem;
 	border-left: 3px solid var(--edge);
 }
 
-/* --- preview ------------------------------------------------------------- */
-/* The style option's own preview is nested beneath a second data-style, so it
-   gets the same milled details spelled out here. */
-[data-style="skeuomorphic"].nb-well > .nb-panel {
-	padding: 0.5rem;
-	border-radius: var(--panel-radius);
-	box-shadow: var(--shadow-hard-sm);
-}
-
-[data-style="skeuomorphic"].nb-well .nb-button,
-[data-style="skeuomorphic"].nb-well .nb-chip {
-	border-radius: var(--control-radius);
-}
-
 /* A figure img keeps the frame bevel and seam, and gives up the outer shadow
    prose.css paints, so its caption reads against the panel fill. */
-[data-style="skeuomorphic"] .prose-dbm img {
+[data-style="skeuomorphic"]
+	.prose-dbm
+	img:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	) {
 	box-shadow:
 		inset 0 2px 0 light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.5)),
 		inset 0 -2px 0 light-dark(rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.55));

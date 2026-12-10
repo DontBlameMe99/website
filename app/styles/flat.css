@@ -36,7 +36,7 @@
 /* The masthead is a running head: a numbered eyebrow, one heavy rule, and a
    title that owns the page instead of sitting inside a card. */
 [data-style="flat"] .page-window {
-	border-top: 2px solid var(--ink);
+	border-top: 4px double var(--ink);
 	border-radius: 0;
 	padding-top: 2rem;
 	padding-bottom: 4rem;
@@ -128,13 +128,19 @@
 
 [data-style="flat"] header.nb-chrome .nav-link {
 	padding: 0.3rem 0 0.45rem;
-	font-size: 0.625rem;
+	font-size: 0.75rem;
 	letter-spacing: 0.16em;
 }
 
 [data-style="flat"] header.nb-chrome .nav-link[aria-current="page"] {
 	text-decoration: none;
 	font-weight: 800;
+}
+
+[data-style="flat"] header.nb-chrome .nav-link[aria-current="page"]::after {
+	content: "";
+	background: var(--ink);
+	transform: scaleX(1);
 }
 
 [data-style="flat"] header.nb-chrome .nav-link::after {
@@ -175,6 +181,8 @@
 	)
 ) {
 	background-color: transparent;
+	border: 0;
+	border-bottom: 2px solid var(--ink);
 	padding: 0.7rem 1rem;
 	font-size: 0.6875rem;
 	font-weight: 800;
@@ -209,7 +217,7 @@
 			body [data-style]:not([data-style="flat"]) *
 		)
 	) {
-	border-color: var(--accent-surface);
+	border: 1px solid var(--accent-surface);
 	background-color: var(--accent-surface) !important;
 	background-image: var(--accent-image) !important;
 	color: var(--on-accent) !important;
@@ -298,6 +306,49 @@
 	background-color: var(--card-hover-fill);
 	box-shadow: none;
 	transform: none;
+}
+
+:where(html[data-style="flat"], [data-style="flat"])
+	.nb-panel:not(
+		:is(
+			body [data-style]:not([data-style="flat"]),
+			body [data-style]:not([data-style="flat"]) *
+		)
+	) {
+	border: 0;
+	border-top: 2px solid var(--ink);
+	border-radius: 0;
+	background-color: transparent;
+	background-image: none;
+	box-shadow: none;
+}
+
+:where(html[data-style="flat"], [data-style="flat"])
+	.prose-dbm
+	.nb-well:not(
+		:is(
+			body [data-style]:not([data-style="flat"]),
+			body [data-style]:not([data-style="flat"]) *
+		)
+	) {
+	border: 0;
+	border-top: 2px solid var(--ink);
+	border-radius: 0;
+	background-color: transparent;
+	background-image: none;
+	box-shadow: none;
+}
+
+:where(html[data-style="flat"], [data-style="flat"])
+	.nb-callout:not(
+		:is(
+			body [data-style]:not([data-style="flat"]),
+			body [data-style]:not([data-style="flat"]) *
+		)
+	) {
+	border: 0;
+	border-left: 2px solid var(--ink);
+	background: transparent;
 }
 
 /* --- home ---------------------------------------------------------------- */
@@ -476,14 +527,25 @@
 
 [data-style="flat"] .prose-dbm {
 	max-width: 64ch;
-	font-size: 1.0625rem;
-	line-height: 1.85;
+	font-family:
+		Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+		"Times New Roman", serif;
+	font-size: 1.125rem;
+	line-height: 1.8;
+}
+
+[data-style="flat"] .prose-dbm :is(h1, h2, h3, h4, h5) {
+	font-family: var(--font-sans);
+}
+
+[data-style="flat"] .prose-dbm .not-prose {
+	font-family: var(--font-sans);
 }
 
 [data-style="flat"] .prose-dbm h2 {
 	margin-top: 3.5em;
 	padding-top: 1.2em;
-	border-top: 2px solid var(--ink);
+	border-top: 4px double var(--ink);
 	font-size: clamp(1.5rem, 2.6vw, 2rem);
 	letter-spacing: -0.04em;
 }
@@ -514,6 +576,40 @@
 
 [data-style="flat"] .prose-dbm .code-block__bar {
 	border-bottom: 2px solid var(--ink);
+}
+
+[data-style="flat"] .prose-dbm .table-wrap {
+	border: 0;
+	border-top: 2px solid var(--ink);
+	box-shadow: none;
+}
+
+[data-style="flat"] .prose-dbm > p:first-of-type::first-letter {
+	float: left;
+	font-size: 3.4em;
+	line-height: 0.78;
+	color: var(--text);
+}
+
+[data-style="flat"] .prose-dbm hr {
+	position: relative;
+	width: 7rem;
+	margin: 2.5em auto;
+	border: 0;
+	border-top: 2px solid var(--ink);
+	overflow: visible;
+}
+
+[data-style="flat"] .prose-dbm hr::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 0;
+	width: 0.45rem;
+	height: 0.45rem;
+	transform: translate(-50%, -50%);
+	background: var(--accent-surface);
+	box-shadow: 0 0 0 4px var(--page-surface);
 }
 
 [data-style="flat"] .prose-dbm figcaption {
@@ -601,7 +697,7 @@
    text rather than a row of pills. */
 [data-style="flat"] footer.nb-line-t {
 	margin-top: 7rem;
-	border-top: 2px solid var(--ink);
+	border-top: 4px double var(--ink);
 }
 
 [data-style="flat"] footer > div {
@@ -612,8 +708,12 @@
 /* --- motion -------------------------------------------------------------- */
 /* Flat's motion is the tab line and the title underline. Nothing arrives. */
 [data-style="flat"] main > div,
-[data-style="flat"] .hero-step {
+[data-style="flat"] .hero-step,
+[data-style="flat"] .count-in,
+[data-style="flat"] .list-in,
+[data-style="flat"] .toc-marker {
 	animation: none;
+	transform: none;
 }
 
 @media (min-width: 40rem) {
@@ -637,7 +737,7 @@
 	}
 
 	[data-style="flat"] header.nb-chrome .nav-link {
-		font-size: 0.6875rem;
+		font-size: 0.75rem;
 	}
 
 	[data-style="flat"] footer > div {

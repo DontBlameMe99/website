@@ -483,7 +483,7 @@ button.nb-panel[aria-pressed="true"]:not(
 	margin: 0 0.75em 0 0;
 	vertical-align: middle;
 	border: var(--bw) solid var(--fut-frame);
-	background: color-mix(in srgb, var(--accent-surface) 18%, transparent);
+	background: color-mix(in srgb, light-dark(#fff, #000) 18%, transparent);
 	color: var(--text);
 }
 

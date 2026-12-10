@@ -51,6 +51,10 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--well-radius": "0px",
 		"--lift": "0px",
 		"--press": "0px",
+		"--subtext1": "color-mix(in srgb, var(--subtext1-base) 82%, var(--ink))",
+		"--subtext0": "color-mix(in srgb, var(--subtext0-base) 82%, var(--ink))",
+		"--overlay2": "color-mix(in srgb, var(--overlay2-base) 82%, var(--ink))",
+		"--overlay1": "color-mix(in srgb, var(--overlay1-base) 82%, var(--ink))",
 		"--shadow-hard": "none",
 		"--shadow-hard-lg": "none",
 		"--shadow-hard-sm": "none",
@@ -215,7 +219,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--well-edge": "1px solid var(--edge)",
 		"--button-edge": "1px solid var(--edge)",
 		"--hover-edge": "var(--accent-surface)",
-		"--hover-fill": "var(--ink)",
+		"--hover-fill": "color-mix(in srgb, var(--ink) 82%, #000)",
 		"--press-fill": "color-mix(in srgb, var(--ink) 82%, var(--accent-surface))",
 		"--accent-hover-fill":
 			"color-mix(in srgb, var(--ink) 14%, var(--accent-surface))",
@@ -287,7 +291,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--button-edge": "3px solid var(--mc-deep)",
 		"--button-surface": "var(--mc-gui)",
 		"--button-image": "var(--mc-grain)",
-		"--plain-image": "var(--mc-grain)",
+		"--plain-image": "none",
 		"--panel-image": "none",
 		"--accent-image": "var(--mc-grain)",
 		"--button-ink": "var(--mc-ink)",
@@ -344,7 +348,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--plain-surface":
 			"light-dark( color-mix(in srgb, var(--accent-surface) 5%, var(--base)), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
 		"--well-surface":
-			"light-dark( color-mix(in srgb, var(--accent-surface) 6%, var(--base)), color-mix(in srgb, var(--accent-surface) 4%, var(--base)) )",
+			"light-dark( color-mix(in srgb, var(--accent-surface) 6%, var(--base)), color-mix(in srgb, var(--accent-surface) 2%, var(--base)) )",
 		"--mat-pole": "light-dark(#000, #fff)",
 		"--mat-ink-lift": "color-mix(in srgb, var(--text) 80%, var(--mat-pole))",
 		"--subtext1":
@@ -459,8 +463,6 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--plain-image": "linear-gradient(transparent, transparent)",
 		"--button-image":
 			"linear-gradient(180deg, var(--fut-strip), transparent), var(--fut-ticks)",
-		"--accent-image":
-			"repeating-linear-gradient( 90deg, transparent 0 4px, color-mix(in srgb, var(--on-accent) 25%, transparent) 4px 5px, transparent 5px 10px )",
 		"--edge": "color-mix(in srgb, var(--ink) 58%, var(--accent-surface))",
 		"--control-edge": "var(--fut-frame)",
 		"--panel-edge": "var(--bw) solid var(--fut-frame)",

@@ -12,6 +12,7 @@ export { STYLE_TOKENS_BY_ID } from "./theme_catalog/style_tokens";
 export {
 	SCHEME_TOKENS,
 	coreThemeTokenBlocks,
+	schemeTokenBlocks,
 	styleTokenBlocks,
 	themeTokenBlocks,
 } from "./theme_catalog/token_blocks";

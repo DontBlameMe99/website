@@ -118,6 +118,10 @@ export const DEFAULT_PREFS = {
 export const STYLE_CSS_URLS: Partial<Record<StyleId, string>> =
 	import.meta.env?.DB_STYLE_CSS_URLS ?? {};
 
+/** Per-scheme stylesheet URLs for the 15 non-mocha schemes. Mocha stays core. */
+export const SCHEME_CSS_URLS: Partial<Record<SchemeId, string>> =
+	import.meta.env?.DB_SCHEME_CSS_URLS ?? {};
+
 /**
  * Cascade slots from app.css: these five sheets sit before shared_controls.css
  * and lose ties to it, so their links go before the core sheet. The other three
@@ -286,9 +290,11 @@ export const fontPreloadScript = `
  * palette, and accent. Duplicates resolvePrefs and the custom-token validation
  * in plain JS on purpose: it may not import a module, and a flash of the wrong
  * theme is worse than one short copy.
+ * Exposed as window.__dbmBoot so the static-page toggle script can re-run it.
  */
 export const themeBootScript = `
 	(function () {
+		var boot = function () {
 		var ids = {
 			style: ${JSON.stringify(STYLES.map((style) => style.id))},
 			dark: ${JSON.stringify(DARK_SCHEMES.map((scheme) => scheme.id))},
@@ -405,9 +411,24 @@ export const themeBootScript = `
 		   link now, while the parser is blocked here, so it lands before first
 		   paint. The slot matches app.css: styles before shared_controls.css
 		   insert before the core sheet, the rest append to the head. */
+		var schemeUrls = ${JSON.stringify(SCHEME_CSS_URLS)};
+		var coreSheet = document.querySelector('link[rel="stylesheet"]');
+		var loadSchemeSheet = function (id) {
+			var href = schemeUrls[id];
+			if (!href) return;
+			if (document.querySelector('link[data-scheme-css="' + id + '"]')) return;
+			var link = document.createElement('link');
+			link.rel = 'stylesheet';
+			link.href = href;
+			link.dataset.schemeCss = id;
+			if (coreSheet && coreSheet.parentNode) {
+				coreSheet.parentNode.insertBefore(link, coreSheet);
+			} else {
+				document.head.appendChild(link);
+			}
+		};
 		var styleUrls = ${JSON.stringify(STYLE_CSS_URLS)};
 		var beforeShared = ${JSON.stringify(STYLES_BEFORE_SHARED)};
-		var coreSheet = document.querySelector('link[rel="stylesheet"]');
 		var loadStyleSheet = function (id) {
 			var href = styleUrls[id];
 			if (!href) return;
@@ -423,10 +444,16 @@ export const themeBootScript = `
 			}
 		};
 		if (window.location.pathname === '/theme' || window.location.pathname === '/theme/') {
+			var allSchemes = Object.keys(schemeUrls);
+			for (var s = 0; s < allSchemes.length; s++) loadSchemeSheet(allSchemes[s]);
 			var allStyles = ${JSON.stringify(LAZY_STYLES)};
 			for (var i = 0; i < allStyles.length; i++) loadStyleSheet(allStyles[i]);
 		} else {
+			loadSchemeSheet(scheme);
 			loadStyleSheet(style);
 		}
+		};
+		window.__dbmBoot = boot;
+		boot();
 	})();
 `;

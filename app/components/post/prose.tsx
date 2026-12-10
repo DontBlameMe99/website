@@ -1,4 +1,7 @@
 import { cn } from "~/lib/utils";
+// Post-only reading styles. Imported here so Vite ships them with the post
+// route chunks instead of in the core sheet every page downloads.
+import "~/styles/prose.css";
 
 /** The one wrapper every post body uses, so prose styles stay in one place. */
 export function Prose({

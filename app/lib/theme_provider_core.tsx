@@ -7,7 +7,7 @@ import {
 	paintedByBootScript,
 	syncChromeColor,
 } from "~/lib/theme_dom";
-import { ensureStyleCss, styleCssReady } from "~/lib/style_css";
+import { ensureThemeCss, themeCssReady } from "~/lib/style_css";
 import {
 	discardQueue,
 	jobFor,
@@ -46,9 +46,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		if (paintedByBootScript(next)) {
 			syncChromeColor();
 			// The boot script already inserted the saved style's sheet.
-			void ensureStyleCss(next.prefs.style);
+			void ensureThemeCss(next);
 		} else {
-			void ensureStyleCss(next.prefs.style).then(() => {
+			void ensureThemeCss(next).then(() => {
 				if (latest.current === next) applyTheme(next);
 			});
 		}
@@ -61,7 +61,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		const adoptStored = () => {
 			const next = storedState();
 			latest.current = next;
-			void ensureStyleCss(next.prefs.style).then(() => {
+			void ensureThemeCss(next).then(() => {
 				// A newer change may have landed while the sheet loaded.
 				if (latest.current !== next) return;
 				applyTheme(next);
@@ -123,9 +123,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 					// A style whose sheet is still loading waits for it, so the
 					// flip never paints without its rules. Loaded styles stay
 					// synchronous inside the view transition.
-					if (styleCssReady(next.prefs.style)) apply();
+					if (themeCssReady(next)) apply();
 					else
-						void ensureStyleCss(next.prefs.style).then(() => {
+						void ensureThemeCss(next).then(() => {
 							// A newer click may have landed while the sheet loaded.
 							if (latest.current === next) apply();
 						});

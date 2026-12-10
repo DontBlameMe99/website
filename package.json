@@ -4,7 +4,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "react-router dev",
-		"build": "NODE_ENV=production react-router build",
+		"build": "NODE_ENV=production react-router build && bun scripts/strip-static-js.ts",
 		"typecheck": "react-router typegen && tsc",
 		"test": "bun test",
 		"verify": "bun test && bun run typecheck && bun run build",

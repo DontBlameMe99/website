@@ -56,8 +56,7 @@
 /* --- site layers ---------------------------------------------------------
  *
  * The sheets below belong to the site rather than to a style: element defaults,
- * the utility vocabulary, prose, then motion and the reading bar.
- */
+ * the utility vocabulary, then motion and the reading bar. */
 
 /* Element defaults and the focus ring. It targets the `base` layer Tailwind has
    already declared, so its position here does not move it in the cascade, and it
@@ -66,8 +65,8 @@
 
 /* The nb-* utilities and the type scale every surface is built from. */
 @import "./styles/utilities.css";
-/* Long-form reading: the same utility vocabulary at a narrower measure. */
-@import "./styles/prose.css";
+/* Long-form reading lives in app/styles/prose.css, imported by
+   app/components/post/prose.tsx so non-post pages never download it. */
 /* Icon motion, the reading bar, and the one place form controls are set: a
    base layer rule, for the same reason as base.css. */
 @import "./styles/interactions.css";

@@ -61,14 +61,27 @@ export function styleTokenBlocks(styleId: string): ThemeTokenBlock[] {
 	);
 }
 
-/** Every block except the lazy style blocks, for the core stylesheet. */
+/** The block one lazy scheme ships in its own sheet. Mocha stays in core. */
+export function schemeTokenBlocks(schemeId: string): ThemeTokenBlock[] {
+	return themeTokenBlocks().filter(
+		(block) => block.selector === `[data-scheme="${schemeId}"]`,
+	);
+}
+
+/** Every block except the lazy style and scheme blocks, for the core sheet. */
 export function coreThemeTokenBlocks(coreStyleId: string): ThemeTokenBlock[] {
-	const lazy = new Set(
+	const lazyStyles = new Set(
 		STYLE_META.map((style) => style.id).filter((id) => id !== coreStyleId),
+	);
+	const lazySchemes = new Set(
+		SCHEME_META.map((scheme) => scheme.id).filter((id) => id !== "mocha"),
 	);
 	return themeTokenBlocks().filter(
 		(block) =>
-			![...lazy].some((id) => block.selector === LAZY_STYLE_BLOCK(id)) &&
-			(block.selector !== '.dark[data-style="xp"]' || !lazy.has("xp")),
+			![...lazyStyles].some((id) => block.selector === LAZY_STYLE_BLOCK(id)) &&
+			(block.selector !== '.dark[data-style="xp"]' || !lazyStyles.has("xp")) &&
+			![...lazySchemes].some(
+				(id) => block.selector === `[data-scheme="${id}"]`,
+			),
 	);
 }

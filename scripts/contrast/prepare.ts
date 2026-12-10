@@ -114,7 +114,12 @@ export async function prepareJob(
 			root.classList.contains(want.mode);
 		const hydrated = () => {
 			const main = document.querySelector("#main-content");
-			return !!main && Object.keys(main).some((key) => key.startsWith("__reactFiber$"));
+			if (!main) return false;
+			if (Object.keys(main).some((key) => key.startsWith("__reactFiber$"))) return true;
+			// Static pages ship no module entry (scripts/strip-static-js.ts), so
+			// there is nothing to hydrate: main present with no module script
+			// means the boot script alone painted the theme.
+			return !document.querySelector('script[type="module"]');
 		};
 		for (let i = 0; i < ${HYDRATION_POLLS}; i++) {
 			if (applied() && hydrated()) return true;

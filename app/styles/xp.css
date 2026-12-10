@@ -393,8 +393,7 @@
 }
 
 [data-style="xp"]
-	[role="tab"][aria-selected="true"]
-	> span:not([data-style="xp"] [data-style]:not([data-style="xp"]) *) {
+	.tab-pill:not([data-style="xp"] [data-style]:not([data-style="xp"]) *) {
 	background: var(--xp-selected) !important;
 	box-shadow: var(--xp-raised);
 }

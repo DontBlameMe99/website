@@ -91,7 +91,7 @@ export function Tabs({
 				{pill ? (
 					<span
 						aria-hidden="true"
-						className="nb-line absolute left-0 top-0 transition-[transform,width,height] duration-200 ease-out"
+						className="tab-pill nb-line absolute left-0 top-0 transition-[transform,width,height] duration-200 ease-out"
 						style={{
 							background: accent,
 							height: pill.h,

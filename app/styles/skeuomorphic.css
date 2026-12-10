@@ -701,6 +701,10 @@ header.nb-chrome:not(
 	[role="tab"][aria-selected="true"]
 	> span:not(
 		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
+	),
+[data-style="skeuomorphic"]
+	.tab-pill:not(
+		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
 	) {
 	border-radius: var(--control-radius);
 	box-shadow: var(--button-press-shadow);

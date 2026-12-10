@@ -602,6 +602,12 @@ nav[aria-label="Primary"]:not(
 		[data-style="glassmorphism"]
 			[data-style]:not([data-style="glassmorphism"])
 			*
+	),
+[data-style="glassmorphism"]
+	.tab-pill:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
 	) {
 	box-shadow: inset 0 1px 0
 		color-mix(in srgb, var(--on-accent) 40%, transparent);

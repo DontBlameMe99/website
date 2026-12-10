@@ -759,6 +759,10 @@ html[data-style="material"] footer.nb-line-t .text-label {
 	[role="tab"][aria-selected="true"]
 	> span:not(
 		[data-style="material"] [data-style]:not([data-style="material"]) *
+	),
+[data-style="material"]
+	.tab-pill:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
 	) {
 	border-radius: 999px;
 }

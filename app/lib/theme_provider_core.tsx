@@ -34,7 +34,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 	const [state, setState] = useState<ThemeState>(defaultState);
 	const latest = useRef(state);
 	const active = useRef(true);
-	const persistOwed = useRef(false);
+	const owedFor = useRef<ThemeState | null>(null);
+	const pendingCommits = useRef<Set<ThemeState>>(new Set());
 
 	/**
 	 * The one gate every theme change passes: paint only once the style and
@@ -49,25 +50,41 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 			opts: { owed: "set" | "clear" | "keep"; revertTo?: ThemeState },
 		) => {
 			latest.current = next;
-			if (opts.owed === "set") persistOwed.current = true;
-			if (opts.owed === "clear") persistOwed.current = false;
+			latest.current = next;
+			if (opts.owed === "set") {
+				owedFor.current = next;
+				pendingCommits.current.add(next);
+			}
+			if (opts.owed === "clear") {
+				owedFor.current = null;
+				pendingCommits.current.clear();
+			}
 			const applyLatest = () => {
 				const current = latest.current;
 				applyTheme(current);
-				if (persistOwed.current) {
+				if (owedFor.current) {
 					writeState(current);
-					persistOwed.current = false;
+					owedFor.current = null;
 				}
 				setState(current);
 			};
 			if (themeCssReady(next)) {
 				applyLatest();
+				pendingCommits.current.delete(next);
 				return;
 			}
 			void ensureThemeCss(next).then((ok) => {
+				pendingCommits.current.delete(next);
 				if (!ok) {
 					if (opts.revertTo) {
-						if (latest.current === next) latest.current = opts.revertTo;
+						if (latest.current === next) {
+							latest.current = opts.revertTo;
+							// The failed click no longer owes a write. An earlier
+							// click still in flight keeps its debt.
+							owedFor.current = pendingCommits.current.has(opts.revertTo)
+								? opts.revertTo
+								: null;
+						}
 					} else {
 						applyLatest();
 					}

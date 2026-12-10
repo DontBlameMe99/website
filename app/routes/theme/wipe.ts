@@ -18,7 +18,12 @@ export function pickPalette(
 		apply();
 		return;
 	}
-	const go = () => wipeFrom(event.currentTarget, apply);
+	// Capture now: currentTarget is cleared once the handler returns.
+	const card = event.currentTarget;
+	const go = () => wipeFrom(card, apply);
 	if (!scheme || schemeCssReady(scheme)) go();
-	else void ensureSchemeCss(scheme).then(go);
+	else
+		void ensureSchemeCss(scheme).then((ok) => {
+			if (ok) go();
+		});
 }

@@ -19,10 +19,15 @@ function StyleOption({ option }: { option: Style }) {
 			onIntent={() => void ensureStyleCss(option.id)}
 			onClick={(event) => {
 				if (active) return;
-				const go = () =>
-					wipeFrom(event.currentTarget, () => setStyle(option.id));
+				// Capture now: currentTarget is cleared once the handler returns,
+				// and the delayed path reads this after the sheet loads.
+				const card = event.currentTarget;
+				const go = () => wipeFrom(card, () => setStyle(option.id));
 				if (styleCssReady(option.id)) go();
-				else void ensureStyleCss(option.id).then(go);
+				else
+					void ensureStyleCss(option.id).then((ok) => {
+						if (ok) go();
+					});
 			}}
 			preview={
 				<StylePreview

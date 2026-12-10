@@ -34,7 +34,10 @@ export function ThemeToggle() {
 			);
 		const scheme = targetScheme();
 		if (schemeCssReady(scheme)) go();
-		else void ensureSchemeCss(scheme).then(go);
+		else
+			void ensureSchemeCss(scheme).then((ok) => {
+				if (ok) go();
+			});
 	};
 	return (
 		<button

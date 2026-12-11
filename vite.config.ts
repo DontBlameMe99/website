@@ -79,7 +79,7 @@ const styleCss = (): Plugin => ({
 		server.watcher.on("change", (file) => {
 			const normalized = file.split("\\").join("/");
 			const lazySheet =
-				/\/app\/styles\/(futuristic|flat|glassmorphism|xp|skeuomorphic|material|msdos|minecraft)\.css$/.test(
+				/\/app\/styles\/(futuristic|flat|glassmorphism|xp|skeuomorphic|material|msdos|minecraft|paper)\.css$/.test(
 					normalized,
 				);
 			const lazyTokens =

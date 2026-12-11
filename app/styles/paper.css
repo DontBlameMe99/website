@@ -1,0 +1,702 @@
+/* Paper is a printed sheet: the serif reading face runs the whole interface,
+   panels are boxed in hairlines on warm opaque paper, and labels read as
+   ordinary sentence-case words. Flat keeps the same stack only in post prose,
+   so everything below a flat rule would be a duplicate is restated here for
+   headings, chrome, controls, and the post kit.
+
+   Guards follow the Material pattern: a rule answers to a paper page or a
+   paper preview, and `:not([data-style="paper"] [data-style]:not([data-style="paper"]) *)`
+   keeps it out of another style's preview nested on a paper page. */
+
+/* --- type ------------------------------------------------------------------ */
+/* The face is the --font-sans token; this sheet only sets its manners. Every
+   label the site ships, utility-sized or utility-cased in the markup, reads
+   at text size in sentence case with no wide tracking under Paper. */
+[data-style="paper"]
+:is(h1, h2, h3, h4, h5):not(
+	[data-style="paper"] [data-style]:not([data-style="paper"]) *
+) {
+	font-family: var(--font-sans);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+}
+
+[data-style="paper"]
+	.text-display:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	font-size: clamp(2.25rem, 6vw, 4.5rem);
+	font-weight: 700;
+	line-height: 1.02;
+	letter-spacing: -0.02em;
+}
+
+[data-style="paper"]
+	.text-page-title:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	font-size: clamp(2rem, 4.5vw, 3.25rem);
+	font-weight: 700;
+	line-height: 1.08;
+	letter-spacing: -0.015em;
+}
+
+[data-style="paper"]
+	.text-lead:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	max-width: 60ch;
+	font-size: 1.125rem;
+	line-height: 1.7;
+}
+
+[data-style="paper"]
+	:is(.text-label, .text-meta):not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.5;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+[data-style="paper"]
+	.text-label.nb-line-b:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	border-bottom: 1px solid var(--ink);
+	padding-bottom: 0.5rem;
+}
+
+[data-style="paper"]
+	[class~="uppercase"]:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+[data-style="paper"]
+	:is([class~="text-[10px]"], [class~="text-[11px]"]):not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	font-size: 0.875rem;
+}
+
+/* Accent ink on tinted paper sits under AAA in the dimmest palettes, so it
+   leans toward the polarity pole the way Material sets it. */
+[data-style="paper"]
+.text-accent:not(
+	[data-style="paper"] [data-style]:not([data-style="paper"]) *
+) {
+	color: color-mix(in srgb, var(--accent-surface) 55%, light-dark(#000, #fff));
+}
+
+/* --- masthead -------------------------------------------------------------- */
+/* The head is a plate on the sheet: a hairline box instead of Flat's open
+   column with a double rule. */
+[data-style="paper"]
+.page-window:not(
+	[data-style="paper"] [data-style]:not([data-style="paper"]) *
+) {
+	border: 1px solid var(--edge);
+	border-radius: 2px;
+	background-color: var(--panel-surface);
+	background-image: none;
+	box-shadow: none;
+	padding: 1.75rem 1.5rem 2rem;
+}
+
+[data-style="paper"]
+	.page-window
+	> div:first-child:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	border-bottom: 1px solid var(--edge);
+	padding-bottom: 1rem;
+}
+
+[data-style="paper"]
+	.page-window
+	h1:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	margin-top: 2.5rem;
+}
+
+/* --- header ---------------------------------------------------------------- */
+[data-style="paper"]
+header.site-header:not(
+	[data-style="paper"] [data-style]:not([data-style="paper"]) *
+) {
+	background-color: var(--page-surface);
+	background-image: none;
+	border-bottom: 1px solid var(--ink);
+}
+
+[data-style="paper"]
+	header.site-header
+	> div:first-child
+	> a:first-child:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	font-size: 1.0625rem;
+	font-weight: 700;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+[data-style="paper"]
+	.nav-link:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	padding: 0.35rem 0.1rem;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+[data-style="paper"]
+	.nav-link:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	)::after {
+	height: 1px;
+	background: var(--ink);
+}
+
+@media (hover: hover) {
+	[data-style="paper"]
+		.nav-link:hover:not(
+			[data-style="paper"] [data-style]:not([data-style="paper"]) *
+		) {
+		color: var(--text);
+	}
+}
+
+[data-style="paper"]
+	.nav-link[aria-current="page"]:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	font-weight: 700;
+	text-decoration: none;
+}
+
+/* --- controls -------------------------------------------------------------- */
+/* Words on the sheet: hairline boxes, opaque fills, no lift and no shadow.
+   Accent fills keep theirs, so the fill rules below skip .nb-accent. */
+[data-style="paper"]
+.nb-button:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	padding: 0.55rem 1rem;
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	border-radius: 2px;
+	box-shadow: none;
+	text-shadow: none;
+}
+
+[data-style="paper"]
+	.nb-button:not(.nb-accent):not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	background-color: var(--plain-surface);
+	background-image: none;
+	border: 1px solid var(--ink);
+	color: var(--text);
+}
+
+@media (hover: hover) {
+	[data-style="paper"]
+		.nb-button:not(.nb-accent):hover:not(
+			[data-style="paper"] [data-style]:not([data-style="paper"]) *
+		) {
+		background-color: var(--hover-fill);
+		box-shadow: none;
+		transform: none;
+	}
+
+	[data-style="paper"]
+		.nb-chip:not(.nb-accent):hover:not(
+			[data-style="paper"] [data-style]:not([data-style="paper"]) *
+		) {
+		background-color: var(--hover-fill);
+		color: var(--text);
+	}
+}
+
+[data-style="paper"]
+	.nb-button:not(.nb-accent):active:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	background-color: var(--press-fill);
+	box-shadow: none;
+	transform: none;
+}
+
+[data-style="paper"]
+	.nb-chip:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	border-radius: 2px;
+	box-shadow: none;
+	text-shadow: none;
+}
+
+[data-style="paper"]
+	.nb-input:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	font-family: var(--font-sans);
+	font-size: 0.9375rem;
+	border-radius: 2px;
+	background-image: none;
+}
+
+[data-style="paper"]
+	.search-field.nb-input:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	border: 1px solid var(--control-edge);
+	border-radius: 2px;
+	background-color: var(--plain-surface);
+	box-shadow: none;
+}
+
+[data-style="paper"]
+	:focus-visible:not(:where(#main-content)):not(
+		:where([data-style="paper"] [data-style]:not([data-style="paper"]) *)
+	) {
+	outline: 3px solid var(--ink);
+	outline-offset: 2px;
+}
+
+[data-style="paper"]
+	.search-field:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	):has(input:focus-visible) {
+	outline: 3px solid var(--ink);
+	outline-offset: 2px;
+}
+
+/* --- cards ----------------------------------------------------------------- */
+[data-style="paper"]
+.nb-panel:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	border-radius: 2px;
+	box-shadow: none;
+}
+
+[data-style="paper"]
+	.nb-lift:hover:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	box-shadow: none;
+	transform: none;
+}
+
+/* --- reading --------------------------------------------------------------- */
+[data-style="paper"]
+main:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	max-width: 1180px;
+	padding: 3.5rem 1.5rem 7rem;
+}
+
+[data-style="paper"]
+	.prose-dbm:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	max-width: 64ch;
+	background-color: var(--page-surface);
+	font-family: var(--font-sans);
+	font-size: 1.1875rem;
+	line-height: 1.8;
+}
+
+/* Section numbers stay, set as plain folio figures on the sheet. */
+[data-style="paper"]
+	.prose-dbm
+	h2:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	margin-top: 3em;
+	padding-top: 1em;
+	border-top: 1px solid var(--ink);
+	font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+	line-height: 1.2;
+}
+
+[data-style="paper"]
+	.prose-dbm
+	h2:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	)::before {
+	border: 1px solid var(--edge);
+	background: transparent;
+	padding: 4px 0.5em;
+	font-size: 0.875rem;
+	letter-spacing: 0;
+	color: var(--text);
+	box-shadow: none;
+}
+
+[data-style="paper"]
+	.prose-dbm
+	h3:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	font-size: 1.3125rem;
+}
+
+[data-style="paper"]
+	.prose-dbm
+	h4:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--subtext0);
+}
+
+[data-style="paper"]
+	.prose-dbm
+	h5:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	font-size: 1rem;
+}
+
+@media (hover: hover) {
+	[data-style="paper"]
+		.prose-dbm
+		a:hover:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+		background: transparent;
+		color: var(--text);
+		text-decoration-color: var(--accent-surface);
+	}
+}
+
+[data-style="paper"]
+	.prose-dbm
+	blockquote:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	border: 0;
+	border-left: 2px solid var(--ink);
+	background: transparent;
+	padding: 0.25em 0 0.25em 1.25em;
+}
+
+[data-style="paper"]
+	.prose-dbm
+	ul
+	> li:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	)::before {
+	color: var(--ink);
+}
+
+[data-style="paper"]
+	.prose-dbm
+	ol
+	> li:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	)::marker {
+	color: var(--ink);
+}
+
+[data-style="paper"]
+	.prose-dbm
+	hr:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	width: auto;
+	margin: 2.5em 0;
+	border-top: 1px solid var(--edge);
+}
+
+[data-style="paper"]
+	.prose-dbm
+	figcaption:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	font-size: 0.875rem;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--subtext0);
+}
+
+[data-style="paper"]
+	.prose-dbm
+	img:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	border-radius: 2px;
+	box-shadow: none;
+}
+
+/* --- code and tables ------------------------------------------------------- */
+[data-style="paper"]
+	.prose-dbm
+	.code-block:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	border: 1px solid var(--edge);
+	border-radius: 2px;
+	background-color: var(--mantle);
+	box-shadow: none;
+}
+
+[data-style="paper"]
+	.prose-dbm
+	.code-block__bar:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	border-bottom: 1px solid var(--edge);
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--subtext0);
+}
+
+[data-style="paper"]
+	.prose-dbm
+	.code-block__copy:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
+	letter-spacing: 0;
+	text-transform: none;
+	border-radius: 2px;
+	box-shadow: none;
+}
+
+[data-style="paper"]
+	.prose-dbm
+	.table-wrap:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	border: 1px solid var(--edge);
+	border-radius: 2px;
+	background-color: var(--panel-surface);
+	box-shadow: none;
+}
+
+[data-style="paper"]
+	.prose-dbm
+	th:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	background-color: var(--well-surface);
+	font-size: 0.875rem;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--text);
+}
+
+[data-style="paper"]
+	.prose-dbm
+	:is(th, td):not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	border-color: var(--edge);
+}
+
+/* --- contents -------------------------------------------------------------- */
+[data-style="paper"]
+	nav[aria-label="On this page"]
+	a:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	padding-block: 0.5rem;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+[data-style="paper"]
+	.toc-marker:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	width: 2px;
+	background: var(--ink);
+}
+
+/* --- post kit -------------------------------------------------------------- */
+[data-style="paper"]
+.nb-callout:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	border: 1px solid var(--edge);
+	border-left: 3px solid;
+	border-radius: 2px;
+	background-color: var(--well-surface);
+	background-image: none;
+	box-shadow: none;
+}
+
+[data-style="paper"]
+	.nb-callout
+	> div:first-child:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+[data-style="paper"]
+	.kit-titlebar:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	border-bottom-color: var(--edge);
+}
+
+[data-style="paper"]
+	.kit-titlebar
+	> span:last-child:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--subtext0);
+}
+
+[data-style="paper"]
+	.nb-well
+	> div.nb-line-t:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	border-top-color: var(--edge);
+	font-size: 0.875rem;
+	color: var(--subtext0);
+}
+
+[data-style="paper"]
+	[role="tablist"]:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	border-bottom-color: var(--edge);
+}
+
+[data-style="paper"]
+	[role="tab"]:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
+	letter-spacing: 0;
+	text-transform: none;
+	border-radius: 2px;
+}
+
+[data-style="paper"]
+	[role="tab"][aria-selected="true"]
+	> span:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	border-radius: 2px;
+	box-shadow: none;
+}
+
+@media (hover: hover) {
+	[data-style="paper"]
+		[role="tab"]:not([aria-selected="true"]):hover:not(
+			[data-style="paper"] [data-style]:not([data-style="paper"]) *
+		) {
+		background-color: var(--hover-fill);
+	}
+}
+
+[data-style="paper"]
+	.nb-well
+	> div:first-child:has(> button[role="switch"])
+	> span:first-child:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	font-weight: 600;
+	color: var(--subtext0);
+}
+
+[data-style="paper"]
+	[role="switch"]:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	border-radius: 2px;
+	box-shadow: none;
+}
+
+[data-style="paper"]
+	[role="switch"]
+	> span:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	border-radius: 1px;
+	box-shadow: none;
+}
+
+[data-style="paper"]
+	input[type="range"]:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	) {
+	border-radius: 2px;
+	box-shadow: none;
+}
+
+[data-style="paper"]
+	input[type="range"]:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	)::-webkit-slider-thumb {
+	border: 1px solid var(--ink);
+	border-radius: 2px;
+	box-shadow: none;
+}
+
+[data-style="paper"]
+	input[type="range"]:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	)::-moz-range-thumb {
+	border: 1px solid var(--ink);
+	border-radius: 2px;
+	box-shadow: none;
+}
+
+/* --- theme previews -------------------------------------------------------- */
+/* The preview well is the data-style element itself, so it names its own
+   fill instead of waiting for a descendant rule. */
+.nb-well[aria-hidden="true"][data-style="paper"] {
+	border: 1px solid var(--edge);
+	border-radius: 2px;
+	background-color: var(--well-surface);
+	box-shadow: var(--shadow-well);
+}
+
+.nb-well[aria-hidden="true"][data-style="paper"] .nb-panel {
+	background-color: var(--panel-surface);
+}
+
+/* --- footer ---------------------------------------------------------------- */
+[data-style="paper"]
+footer.nb-line-t:not(
+	[data-style="paper"] [data-style]:not([data-style="paper"]) *
+) {
+	margin-top: 6rem;
+	border-top: 1px solid var(--ink);
+}
+
+[data-style="paper"]
+	footer
+	> div:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	max-width: 1180px;
+	padding: 2.5rem 1.5rem 3.5rem;
+}
+
+/* --- motion ---------------------------------------------------------------- */
+/* Printed matter does not arrive. Hover feedback stays where the shared
+   sheets already gate it, and the lift tokens are zero, so no rule here
+   needs a transition of its own. */
+[data-style="paper"]
+	main
+	> div:not([data-style="paper"] [data-style]:not([data-style="paper"]) *),
+[data-style="paper"]
+	.hero-step:not([data-style="paper"] [data-style]:not([data-style="paper"]) *),
+[data-style="paper"]
+	.count-in:not([data-style="paper"] [data-style]:not([data-style="paper"]) *),
+[data-style="paper"]
+	.list-in:not([data-style="paper"] [data-style]:not([data-style="paper"]) *),
+[data-style="paper"]
+	.toc-marker:not(
+		[data-style="paper"] [data-style]:not([data-style="paper"]) *
+	),
+[data-style="paper"]
+	.chip-in:not([data-style="paper"] [data-style]:not([data-style="paper"]) *) {
+	animation: none;
+	transform: none;
+}

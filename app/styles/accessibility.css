@@ -1,0 +1,419 @@
+/* --- accessibility media ---------------------------------------------------
+ *
+ * Higher contrast, reduced transparency, and forced colors, in that cascade
+ * order: a later block wins where two media features match at once, so forced
+ * colors override both of the others.
+ *
+ * This sheet is unlayered and imported last, which is what lets it win. The
+ * token blocks the catalog plugin emits live in the base layer, so these
+ * unlayered declarations beat them whatever their specificity, and the late
+ * import breaks ties against the style sheets' own unlayered rules.
+ *
+ * Token declarations carry `!important` for one reason: a custom palette,
+ * a custom style, and a hex accent are written as inline properties on the
+ * root element, and only an important declaration beats those.
+ *
+ * Tokens are declared on `:root` and on `[data-style]`, never on `:root`
+ * alone. A preview on /theme scopes its own tokens on its `[data-style]`
+ * element, and a declaration on that element beats one inherited from the
+ * page, so a root-only block would leave every preview painting its palette.
+ * The one exception is the contrast focus ring below, which follows base.css
+ * and resolves on `:root` only.
+ *
+ * Nothing here runs in normal rendering: every block is gated on a media
+ * feature the contrast audit does not emulate, so the audit sees none of it.
+ */
+
+/* --- higher contrast ---------------------------------------------------------
+ *
+ * The mid ramp collapses onto the text color. `more` only: there is no
+ * `less` branch, because nothing here may paint below the audited contrast.
+ */
+@media (prefers-contrast: more) {
+	:root,
+	[data-style] {
+		--subtext1: var(--text) !important;
+		--subtext0: var(--text) !important;
+		--overlay2: var(--text) !important;
+		--overlay1: var(--text) !important;
+		--overlay0: var(--text) !important;
+	}
+
+	/* As in base.css: declared on `:root` only, so `var(--ink)` resolves to
+	   the page ink there and is inherited as a concrete color. */
+	:root {
+		--focus-ring: var(--ink) !important;
+	}
+}
+
+/* --- reduced transparency ----------------------------------------------------
+ *
+ * Glassmorphism is the only style that paints translucency, so it is the only
+ * one that changes here. Surfaces go opaque on the same light-dark pairing
+ * their translucent versions use. */
+@media (prefers-reduced-transparency: reduce) {
+	[data-style="glassmorphism"] {
+		--backdrop: none !important;
+		--page-image: none !important;
+		--panel-image: none !important;
+		--well-image: none !important;
+		--plain-image: none !important;
+		--button-image: none !important;
+		--accent-image: none !important;
+		--panel-surface: light-dark(var(--base), var(--mantle)) !important;
+		--well-surface: light-dark(var(--mantle), var(--crust)) !important;
+		--plain-surface: light-dark(var(--base), var(--mantle)) !important;
+		--button-surface: light-dark(var(--base), var(--mantle)) !important;
+	}
+
+	/* The aurora field behind the content. */
+	[data-style="glassmorphism"] body::before {
+		display: none;
+	}
+
+	/* The sticky chrome filters with a literal blur, not the token. */
+	[data-style="glassmorphism"]
+	.site-header:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
+		background-color: var(--page-surface);
+		background-image: none;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	/* The masthead's specular wash is a literal gradient, not a token. */
+	[data-style="glassmorphism"]
+	.page-window:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	) {
+		background-image: none;
+	}
+}
+
+/* --- forced colors -----------------------------------------------------------
+ *
+ * Every core token maps to a system color, every image and shadow slot goes
+ * away, and only non-color structure (widths, radii, layout) survives. Edge
+ * tokens that are shorthand strings keep their width because only the color
+ * tokens inside them are remapped, except where a style spells its edge out
+ * in its own tokens, which the per-style blocks below remap instead.
+ */
+@media (forced-colors: active) {
+	:root,
+	[data-style] {
+		/* The ink ramp. */
+		--text: CanvasText !important;
+		--subtext1: CanvasText !important;
+		--subtext0: CanvasText !important;
+		--overlay2: CanvasText !important;
+		--overlay1: CanvasText !important;
+		--overlay0: CanvasText !important;
+		--ink: CanvasText !important;
+
+		/* The raw palette surfaces, for utilities that read them directly. */
+		--crust: Canvas !important;
+		--mantle: Canvas !important;
+		--base: Canvas !important;
+		--surface2: Canvas !important;
+		--surface1: Canvas !important;
+		--surface0: Canvas !important;
+
+		/* The themed surfaces and their state fills. */
+		--page-surface: Canvas !important;
+		--panel-surface: Canvas !important;
+		--well-surface: Canvas !important;
+		--plain-surface: Canvas !important;
+		--button-surface: Canvas !important;
+		--hover-fill: Canvas !important;
+		--press-fill: Canvas !important;
+		--card-hover-fill: Canvas !important;
+		--accent-surface: Highlight !important;
+		--accent-hover-fill: Highlight !important;
+		--accent-press-fill: Highlight !important;
+		--on-accent: HighlightText !important;
+		/* A custom style can set the chip ink directly, bypassing the token
+		   above. Selected chips read this one instead. */
+		--chip-accent-ink: HighlightText !important;
+
+		/* Edges and the focus ring. */
+		--edge: ButtonBorder !important;
+		--control-edge: ButtonBorder !important;
+		--hover-edge: ButtonBorder !important;
+		--color-border: ButtonBorder !important;
+		--focus-ring: Highlight !important;
+
+		/* Images and backdrop filtering. */
+		--page-image: none !important;
+		--panel-image: none !important;
+		--well-image: none !important;
+		--plain-image: none !important;
+		--button-image: none !important;
+		--accent-image: none !important;
+		--scrollbar-thumb-image: none !important;
+		--backdrop: none !important;
+
+		/* Every shadow slot. */
+		--shadow-hard: none !important;
+		--shadow-hard-lg: none !important;
+		--shadow-hard-sm: none !important;
+		--shadow-well: none !important;
+		--label-shadow: none !important;
+		--input-shadow: none !important;
+		--button-hover-shadow: none !important;
+		--button-press-shadow: none !important;
+		--scrollbar-thumb-shadow: none !important;
+		--scrollbar-track-shadow: none !important;
+
+		--scrollbar-track: Canvas !important;
+		--scrollbar-thumb: CanvasText !important;
+		--spot-color: transparent !important;
+	}
+
+	/* XP spells its chrome out in its own tokens and literal gradients. The
+	   title bars and taskbar become Highlight surfaces carrying
+	   HighlightText, which is what their ink token now resolves to. */
+	[data-style="xp"] {
+		--xp-desktop-top: Canvas !important;
+		--xp-frame: ButtonBorder !important;
+		--xp-frame-light: ButtonBorder !important;
+		--xp-frame-dark: ButtonBorder !important;
+		--xp-silver: Canvas !important;
+		--xp-border: ButtonBorder !important;
+		--xp-field: ButtonBorder !important;
+		--xp-select: Highlight !important;
+		--xp-title-ink: HighlightText !important;
+		--xp-link: LinkText !important;
+		--xp-success-ink: CanvasText !important;
+		--button-ink: CanvasText !important;
+		--xp-title: none !important;
+		--xp-title-shadow: none !important;
+		--xp-taskbar: none !important;
+		--xp-btn-face: none !important;
+		--xp-btn-hot: none !important;
+		--xp-selected: none !important;
+		--xp-raised: none !important;
+		--xp-recessed: none !important;
+		--scrollbar-thumb: ButtonBorder !important;
+		--scrollbar-thumb-line: 1px solid ButtonBorder !important;
+	}
+
+	[data-style="xp"] body {
+		background-color: Canvas;
+		background-image: none;
+	}
+
+	[data-style="xp"]
+		header.nb-chrome:not(
+			[data-style="xp"] [data-style]:not([data-style="xp"]) *
+		),
+	[data-style="xp"]
+		.page-window
+		> div:first-child:not(
+			[data-style="xp"] [data-style]:not([data-style="xp"]) *
+		),
+	[data-style="xp"]
+		footer.nb-line-t:not(
+			[data-style="xp"] [data-style]:not([data-style="xp"]) *
+		) {
+		background-color: Highlight;
+		background-image: none;
+		box-shadow: none;
+		color: HighlightText;
+		/* The bars carry the pairing themselves, so they paint it directly
+		   instead of letting adjustment repaint a run background behind the
+		   text. See the accent rule at the end of this block. */
+		forced-color-adjust: none;
+	}
+
+	/* The footer paints literal Luna colors, which the opt-out above would
+	   now let through unforced. Restate them as the system pairing. */
+	[data-style="xp"] footer.nb-line-t {
+		border-top-color: ButtonBorder;
+	}
+
+	[data-style="xp"] footer :is(p, span, a, .text-label) {
+		color: HighlightText;
+	}
+
+	[data-style="xp"] footer a {
+		text-decoration-color: currentColor;
+	}
+
+	[data-style="xp"] footer .nb-chip,
+	[data-style="xp"] footer .nb-chip.nb-chip:hover {
+		border-color: ButtonBorder;
+		background-color: Highlight;
+		background-image: none;
+		box-shadow: none;
+		color: HighlightText;
+	}
+
+	/* The XP accent button is a silver command button with a literal black
+	   label and glow. On Canvas it takes the remapped button ink, flat. */
+	[data-style="xp"]
+	.nb-button.nb-accent:not(
+		[data-style="xp"] [data-style]:not([data-style="xp"]) *
+	) {
+		border-color: ButtonBorder;
+		background-color: Canvas;
+		background-image: none;
+		box-shadow: none;
+		color: var(--button-ink);
+	}
+
+	/* The caption buttons are shapes painted by a literal gradient and
+	   shadow copies. Forced colors strip both. */
+	[data-style="xp"] .page-window > div:first-child::after {
+		background-image: none;
+		box-shadow: none;
+	}
+
+	/* A hot XP chip paints literal Luna colors, which the opt-out on hover
+	   links would let through unforced. Same selector as the hover rule in
+	   xp.css, so source order carries the system pairing. */
+	[data-style="xp"]
+	.nb-chip:not(.nb-accent):where(:not([aria-pressed="true"])):hover:where(
+		:not([data-style="xp"] [data-style]:not([data-style="xp"]) *)
+	) {
+		background-color: Highlight;
+		color: HighlightText;
+	}
+
+	/* Minecraft spells its chrome out in its own tokens. */
+	[data-style="minecraft"] {
+		--mc-gui: Canvas !important;
+		--mc-light: ButtonBorder !important;
+		--mc-dark: ButtonBorder !important;
+		--mc-deep: ButtonBorder !important;
+		--mc-hover: Canvas !important;
+		--mc-press: Canvas !important;
+		--mc-ink: CanvasText !important;
+		--mc-dirt: Canvas !important;
+		--mc-grain: none !important;
+	}
+
+	/* Glassmorphism spells its rims out in its own tokens, and its sticky
+	   chrome filters with a literal blur over a translucent fill. */
+	[data-style="glassmorphism"] {
+		--glass-rim: ButtonBorder !important;
+		--glass-rim-soft: ButtonBorder !important;
+		--glass-shade: ButtonBorder !important;
+		--glass-drop: ButtonBorder !important;
+		/* These three spell the mix out instead of reading a token above, so
+		   the composite itself has to name the system color. The top edge
+		   reads --glass-rim and already follows. */
+		--panel-edge: 1px solid ButtonBorder !important;
+		--well-edge: 1px solid ButtonBorder !important;
+		--button-edge: 1px solid ButtonBorder !important;
+	}
+
+	[data-style="glassmorphism"] body::before {
+		background-image: none;
+	}
+
+	[data-style="glassmorphism"]
+		.site-header:not(
+			[data-style="glassmorphism"]
+				[data-style]:not([data-style="glassmorphism"])
+				*
+		) {
+		background-color: Canvas;
+		background-image: none;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		box-shadow: none;
+	}
+
+	/* The remaining styles name their edge and chrome colors in their own
+	   tokens. The rest read the core tokens above. */
+	[data-style="material"] {
+		--mat-bar: Canvas !important;
+		--mat-track: Canvas !important;
+		--mat-state: Canvas !important;
+		--mat-line: ButtonBorder !important;
+	}
+
+	[data-style="futuristic"] {
+		--fut-frame: ButtonBorder !important;
+		--fut-line: ButtonBorder !important;
+	}
+
+	[data-style="msdos"] {
+		--dos-chrome: Canvas !important;
+		--dos-scan: transparent !important;
+		--dos-chrome-image: none !important;
+	}
+
+	/* The pointer sheen is a gradient on the pseudo element itself, so the
+	   token on the style element cannot reach it. */
+	[data-style] .nb-spot::after {
+		--spot-color: transparent !important;
+	}
+
+	/* The guarded material and futuristic spot rules out-specify the generic
+	   rule above, and the skeuomorphic spot paints a literal gradient that
+	   never reads the token. Restate each at its own specificity. */
+	[data-style="material"]
+	.nb-spot:not(
+		[data-style="material"] [data-style]:not([data-style="material"]) *
+	)::after,
+	[data-style="futuristic"]
+		.nb-spot:not(
+			[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
+		)::after {
+		--spot-color: transparent !important;
+	}
+
+	[data-style="skeuomorphic"]
+		.nb-spot:not(
+			[data-style="skeuomorphic"]
+				[data-style]:not([data-style="skeuomorphic"])
+				*
+		)::after {
+		background: none;
+		--spot-color: transparent !important;
+	}
+
+	a {
+		color: LinkText;
+	}
+
+	.prose-dbm a {
+		color: LinkText;
+		text-decoration-color: LinkText;
+	}
+
+	/* Links filled with the accent carry HighlightText for the same reason:
+	   LinkText on a Highlight fill is the unreadable pairing. The projects
+	   links invert on hover to a text-token fill, which is Canvas here. */
+	a.bg-accent {
+		color: HighlightText;
+	}
+
+	a.bg-accent:hover {
+		color: Canvas;
+	}
+
+	a.hover\:bg-accent:hover,
+	a.focus\:bg-accent:focus {
+		color: HighlightText;
+	}
+
+	/* Chromium paints a Canvas background behind text in block and flex
+	   containers over a Highlight fill, which buries HighlightText glyphs
+	   under their own run background. Inline elements are exempt, containers
+	   are not, so accent buttons and chips would read as blank bars. These
+	   elements already carry the Highlight and HighlightText pairing from the
+	   tokens above, so they opt out of adjustment and paint it directly. */
+	.nb-accent,
+	a.bg-accent,
+	a.hover\:bg-accent,
+	a.focus\:bg-accent {
+		forced-color-adjust: none;
+	}
+}

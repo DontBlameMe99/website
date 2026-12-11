@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { useInViewOnce } from "~/hooks/use_inview_once";
 import { DEFAULT_ACCENT } from "./accent";
 
 /** Share of the tallest bar, as the width CSS wants. */
@@ -20,35 +20,29 @@ export function Bars({
 	max,
 	format = (value: number) => String(value),
 }: BarsProps) {
-	const reduced = useReducedMotion();
+	const { ref, inView } = useInViewOnce<HTMLDivElement>();
 	const ceiling = max ?? Math.max(...data.map((entry) => entry.value), 1);
 	return (
-		<div className="not-prose space-y-2.5">
+		<div ref={ref} className="not-prose space-y-2.5">
 			{data.map((entry, index) => (
 				<div
 					key={entry.label}
 					className="grid grid-cols-[minmax(0,6rem)_1fr_auto] items-center gap-2 sm:grid-cols-[7.5rem_1fr_auto] sm:gap-3"
 				>
-					<span className="truncate  text-[11px] text-subtext0">
+					<span className="truncate text-[11px] text-subtext0">
 						{entry.label}
 					</span>
 					<div className="h-3 overflow-hidden nb-line bg-surface0">
-						<motion.div
-							className="h-full"
+						<div
+							className="h-full transition-transform ease-out"
 							style={{
 								background: accent,
 								opacity: 1 - index * 0.1,
-								width: reduced ? barWidth(entry.value, ceiling) : undefined,
-							}}
-							initial={reduced ? false : { width: 0 }}
-							whileInView={
-								reduced ? undefined : { width: barWidth(entry.value, ceiling) }
-							}
-							viewport={{ once: true }}
-							transition={{
-								duration: 0.8,
-								delay: index * 0.06,
-								ease: [0.22, 1, 0.36, 1],
+								transform: inView ? "scaleX(1)" : "scaleX(0)",
+								transformOrigin: "left",
+								transitionDelay: `${index * 60}ms`,
+								transitionDuration: "800ms",
+								width: barWidth(entry.value, ceiling),
 							}}
 						/>
 					</div>
@@ -65,7 +59,7 @@ const SPARKLINE_WIDTH = 320;
 
 /** An SVG path through the points, scaled to the box. */
 function sparklinePath(points: number[], height: number): string {
-	const max = Math.max(...points, 1);
+	const max = Math.max(...points, 0);
 	const min = Math.min(...points, 0);
 	const range = max - min || 1;
 	return points
@@ -91,11 +85,12 @@ export function Sparkline({
 	height = 64,
 	label,
 }: SparklineProps) {
-	const reduced = useReducedMotion();
+	const { ref, inView } = useInViewOnce<SVGSVGElement>();
 
 	return (
 		<figure className="not-prose my-6 space-y-1.5">
 			<svg
+				ref={ref}
 				viewBox={`0 0 ${SPARKLINE_WIDTH} ${height}`}
 				className="w-full"
 				role="img"
@@ -103,16 +98,18 @@ export function Sparkline({
 				preserveAspectRatio="none"
 				style={{ height }}
 			>
-				<motion.path
+				<path
 					d={sparklinePath(points, height)}
 					fill="none"
 					stroke={accent}
 					strokeWidth={2}
 					strokeLinecap="round"
-					initial={reduced ? undefined : { pathLength: 0 }}
-					whileInView={reduced ? undefined : { pathLength: 1 }}
-					viewport={{ once: true }}
-					transition={{ duration: 1.2, ease: "easeInOut" }}
+					pathLength={1}
+					style={{
+						strokeDasharray: 1,
+						strokeDashoffset: inView ? 0 : 1,
+						transition: "stroke-dashoffset 1200ms ease-out",
+					}}
 				/>
 			</svg>
 			{label ? (

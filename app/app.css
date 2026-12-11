@@ -35,39 +35,28 @@
  * and why this order acts as a tie-breaker.
  */
 
-/* Instrument readout: mono labels, corner brackets, a segmented ruler. */
-@import "./styles/futuristic.css";
-/* Printed sheet: heavy rules, hard ink offsets, stamp controls. */
+/* Printed sheet: heavy rules, hard ink offsets, stamp controls. This is the
+   default style, so its sheet and token block ship in the core bundle. The
+   other eight styles ship as separate hashed sheets that vite.config.ts emits
+   from app/styles/<style>.css plus their token blocks. The boot script in
+   app/lib/themes.ts inserts the saved visitor's sheet before first paint, and
+   app/lib/style_css.ts mirrors its cascade slot for later switches: the five
+   styles that sat above shared_controls.css below (futuristic, flat,
+   glassmorphism, xp, skeuomorphic) insert before this core sheet and keep
+   losing ties to it, and the three that sat below it (material, msdos,
+   minecraft) append after the core sheet and keep winning. */
 @import "./styles/neobrutalist.css";
-/* One reading column, ruled rather than boxed, with no arrival motion. */
-@import "./styles/flat.css";
-/* Light on glass: a fixed field behind the content, panes, a moving marker. */
-@import "./styles/glassmorphism.css";
-/* Windows XP Luna chrome over a palette body. */
-@import "./styles/xp.css";
-/* One assembled instrument: rails, bolted plates, milled modules. */
-@import "./styles/skeuomorphic.css";
 
 /* Shared control shapes, deliberately between the style sheets: these rules
    answer to `[data-style]` rather than to one style, so they are the default
-   every style inherits, and they tie on specificity with the six sheets above,
-   which they beat on source order. Material, MS-DOS and Minecraft follow
-   because they publish their own control shape; moving this import either way
-   changes which style keeps its radius. */
+   every style inherits, and they tie on specificity with the six sheets that
+   preceded it in the old import order, which they beat on source order. The
+   slot logic above is what keeps that outcome with split sheets. */
 @import "./styles/shared_controls.css";
-
-/* Tonal planes: the app bar, pills that slide between destinations. */
-@import "./styles/material.css";
-/* A character-mode program: action bar, titled panels, bracketed controls. */
-@import "./styles/msdos.css";
-/* An inventory screen: fixed GUI chrome, palette window bodies, pixel steps. */
-@import "./styles/minecraft.css";
-
 /* --- site layers ---------------------------------------------------------
  *
  * The sheets below belong to the site rather than to a style: element defaults,
- * the utility vocabulary, prose, then motion and the reading bar.
- */
+ * the utility vocabulary, then motion and the reading bar. */
 
 /* Element defaults and the focus ring. It targets the `base` layer Tailwind has
    already declared, so its position here does not move it in the cascade, and it
@@ -76,8 +65,8 @@
 
 /* The nb-* utilities and the type scale every surface is built from. */
 @import "./styles/utilities.css";
-/* Long-form reading: the same utility vocabulary at a narrower measure. */
-@import "./styles/prose.css";
+/* Long-form reading lives in app/styles/prose.css, imported by
+   app/components/post/prose.tsx so non-post pages never download it. */
 /* Icon motion, the reading bar, and the one place form controls are set: a
    base layer rule, for the same reason as base.css. */
 @import "./styles/interactions.css";
@@ -86,8 +75,8 @@
    registers a custom property with @property and animates it. */
 @import "./styles/scroll_progress.css";
 
-/* The catalog plugin: emits the palette and style token blocks into the base
-   layer from app/lib/theme_catalog.ts. It is a directive, not an import, so it
+/* The catalog plugin: emits the palette blocks and the default style's token
+   block into the base layer from app/lib/theme_catalog.ts. It is a directive, not an import, so it
    adds no rules at this position; its blocks are what every `var(--…)` above
    resolves against. Keeping it last leaves the import list alone as the thing
    that decides cascade order. */

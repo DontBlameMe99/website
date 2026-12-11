@@ -32,12 +32,12 @@ export function ThemeShare() {
 		}
 	};
 
-	const apply = () => {
+	const apply = async () => {
 		if (!text.trim()) {
 			setNotice({ text: "Paste a theme file first.", error: true });
 			return;
 		}
-		const error = importTheme(text);
+		const error = await importTheme(text);
 		setNotice(
 			error ? { text: error, error: true } : { text: "Theme applied." },
 		);

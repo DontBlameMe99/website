@@ -110,6 +110,40 @@ export const DEFAULT_PREFS = {
 	accent: { kind: "hue", hue: "mauve" },
 } as const satisfies ThemePrefs;
 
+/**
+ * Per-style stylesheet URLs for the 8 non-default styles, injected by the build
+ * (vite.config.ts). Empty outside a Vite build, where the core sheet is all
+ * there is. The default style, neobrutalist, ships in the core sheet.
+ */
+export const STYLE_CSS_URLS: Partial<Record<StyleId, string>> =
+	import.meta.env?.DB_STYLE_CSS_URLS ?? {};
+
+/** Per-scheme stylesheet URLs for the 15 non-mocha schemes. Mocha stays core. */
+export const SCHEME_CSS_URLS: Partial<Record<SchemeId, string>> =
+	import.meta.env?.DB_SCHEME_CSS_URLS ?? {};
+
+/**
+ * Cascade slots from app.css: these five sheets sit before shared_controls.css
+ * and lose ties to it, so their links go before the core sheet. The other three
+ * sit after it and win ties, so their links append to the head instead.
+ */
+export const STYLES_BEFORE_SHARED: StyleId[] = [
+	"futuristic",
+	"flat",
+	"glassmorphism",
+	"xp",
+	"skeuomorphic",
+];
+export const STYLES_AFTER_SHARED: StyleId[] = [
+	"material",
+	"msdos",
+	"minecraft",
+];
+export const LAZY_STYLES: StyleId[] = [
+	...STYLES_BEFORE_SHARED,
+	...STYLES_AFTER_SHARED,
+];
+
 const isMode = (value: unknown): value is Mode =>
 	value === "dark" || value === "light";
 
@@ -256,9 +290,11 @@ export const fontPreloadScript = `
  * palette, and accent. Duplicates resolvePrefs and the custom-token validation
  * in plain JS on purpose: it may not import a module, and a flash of the wrong
  * theme is worse than one short copy.
+ * Exposed as window.__dbmBoot so the static-page toggle script can re-run it.
  */
 export const themeBootScript = `
 	(function () {
+		var boot = function () {
 		var ids = {
 			style: ${JSON.stringify(STYLES.map((style) => style.id))},
 			dark: ${JSON.stringify(DARK_SCHEMES.map((scheme) => scheme.id))},
@@ -318,7 +354,7 @@ export const themeBootScript = `
 		};
 
 		var root = document.documentElement;
-		var mode = read(keys.mode);
+		var mode = window.__dbmModeOverride || read(keys.mode);
 		if (mode !== 'light' && mode !== 'dark') {
 			mode = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 		}
@@ -358,6 +394,16 @@ export const themeBootScript = `
 				}
 			}
 		};
+		/* A re-run (the static-page toggle) must not let the previous mode's
+		   custom tokens override this mode's palette. Mirrors CUSTOM_KEYS
+		   cleanup in theme_dom.ts. */
+		for (var pi = 0; pi < palette.length; pi++) {
+			root.style.removeProperty('--' + palette[pi]);
+		}
+		for (var si = 0; si < styles.length; si++) {
+			root.style.removeProperty('--' + styles[si]);
+		}
+		root.style.removeProperty('--accent-surface');
 		if (scheme === 'custom') write(custom[mode]);
 		if (style === 'custom') write(custom.style);
 
@@ -371,5 +417,63 @@ export const themeBootScript = `
 					: "mauve",
 			)};
 		}
+		/* The saved style's sheet is split out of the core bundle. Insert its
+		   link now, while the parser is blocked here, so it lands before first
+		   paint. The slot matches app.css: styles before shared_controls.css
+		   insert before the core sheet, the rest append to the head. */
+		var schemeUrls = ${JSON.stringify(SCHEME_CSS_URLS)};
+		var coreSheet = document.querySelector(
+			'link[rel="stylesheet"]:not([data-scheme-css]):not([data-style-css])',
+		);
+		var loadSchemeSheet = function (id, block) {
+			var href = schemeUrls[id];
+			if (!href) return;
+			var existingScheme = document.querySelector('link[data-scheme-css="' + id + '"]');
+			if (existingScheme && existingScheme.sheet) return;
+			// A sheetless reused link already failed (or is stale); replace it
+			// so this run requests the sheet again.
+			if (existingScheme) existingScheme.remove();
+			var link = document.createElement('link');
+			link.rel = 'stylesheet';
+			link.href = href;
+			link.dataset.schemeCss = id;
+			if (block) link.setAttribute('blocking', 'render');
+			if (coreSheet && coreSheet.parentNode) {
+				coreSheet.parentNode.insertBefore(link, coreSheet);
+			} else {
+				document.head.appendChild(link);
+			}
+		};
+		var styleUrls = ${JSON.stringify(STYLE_CSS_URLS)};
+		var beforeShared = ${JSON.stringify(STYLES_BEFORE_SHARED)};
+		var loadStyleSheet = function (id, block) {
+			var href = styleUrls[id];
+			if (!href) return;
+			var existingStyle = document.querySelector('link[data-style-css="' + id + '"]');
+			if (existingStyle && existingStyle.sheet) return;
+			if (existingStyle) existingStyle.remove();
+			var link = document.createElement('link');
+			link.rel = 'stylesheet';
+			link.href = href;
+			link.dataset.styleCss = id;
+			if (block) link.setAttribute('blocking', 'render');
+			if (beforeShared.indexOf(id) !== -1 && coreSheet && coreSheet.parentNode) {
+				coreSheet.parentNode.insertBefore(link, coreSheet);
+			} else {
+				document.head.appendChild(link);
+			}
+		};
+		if (window.location.pathname === '/theme' || window.location.pathname === '/theme/') {
+			var allSchemes = Object.keys(schemeUrls);
+			for (var s = 0; s < allSchemes.length; s++) loadSchemeSheet(allSchemes[s]);
+			var allStyles = ${JSON.stringify(LAZY_STYLES)};
+			for (var i = 0; i < allStyles.length; i++) loadStyleSheet(allStyles[i]);
+		} else {
+			loadSchemeSheet(scheme, true);
+			loadStyleSheet(style, true);
+		}
+		};
+		window.__dbmBoot = boot;
+		boot();
 	})();
 `;

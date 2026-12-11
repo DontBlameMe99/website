@@ -24,7 +24,6 @@ import {
 	ThumbsUp,
 	UserPlus,
 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Callout, Chip, Panel, Stat, Switch } from "~/components/post/kit";
 
@@ -130,7 +129,6 @@ const REEL_COLORS = [
 ];
 
 export function SlotMachine() {
-	const reduced = useReducedMotion();
 	const [reels, setReels] = useState([1, 3, 0]);
 	const [spinning, setSpinning] = useState(false);
 	const [spin, setSpin] = useState(0);
@@ -184,10 +182,11 @@ export function SlotMachine() {
 			footer="odds fixed at 1 in 4. every miss is a near miss on purpose. nothing leaves this page."
 		>
 			<div className="flex items-center justify-between gap-2">
-				<motion.div
-					className="flex items-center gap-1.5"
-					animate={reduced ? undefined : { y: outcome === "hit" ? -3 : 0 }}
-					transition={{ type: "spring", stiffness: 420, damping: 14 }}
+				<div
+					className="flex items-center gap-1.5 transition-transform duration-200 ease-out"
+					style={{
+						transform: outcome === "hit" ? "translateY(-3px)" : "translateY(0)",
+					}}
 				>
 					{reels.map((value, index) => (
 						<div
@@ -200,23 +199,17 @@ export function SlotMachine() {
 										: "var(--color-border)",
 							}}
 						>
-							<AnimatePresence initial={false}>
-								<motion.span
-									key={`${spin}-${value}`}
-									className="absolute inset-0 grid place-items-center"
-									initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-									animate={{ opacity: 1, y: 0 }}
-									exit={reduced ? { opacity: 0 } : { opacity: 0, y: -20 }}
-									transition={{ type: "spring", stiffness: 320, damping: 26 }}
-								>
-									<span style={{ color: REEL_COLORS[value] }}>
-										{REEL_ICONS[value]}
-									</span>
-								</motion.span>
-							</AnimatePresence>
+							<span
+								key={`${spin}-${value}`}
+								className="absolute inset-0 grid place-items-center animate-[enter_300ms_ease-out_both] [--anim-from:translateY(20px)]"
+							>
+								<span style={{ color: REEL_COLORS[value] }}>
+									{REEL_ICONS[value]}
+								</span>
+							</span>
 						</div>
 					))}
-				</motion.div>
+				</div>
 
 				<button
 					type="button"
@@ -225,15 +218,16 @@ export function SlotMachine() {
 					aria-label="Pull the lever"
 					className="group grid h-16 w-10 place-items-end justify-center border border-border bg-surface0/40 pb-1 transition-colors hover:border-accent/50 disabled:opacity-60"
 				>
-					<motion.span
-						className="flex flex-col items-center"
-						style={{ transformOrigin: "bottom center" }}
-						animate={reduced ? undefined : { rotate: spinning ? 24 : 0 }}
-						transition={{ type: "spring", stiffness: 320, damping: 16 }}
+					<span
+						className="flex flex-col items-center transition-transform duration-200 ease-out"
+						style={{
+							transform: spinning ? "rotate(24deg)" : "rotate(0deg)",
+							transformOrigin: "bottom center",
+						}}
 					>
 						<span className="size-3 bg-accent" />
 						<span className="h-9 w-1 bg-surface2 group-hover:bg-overlay0" />
-					</motion.span>
+					</span>
 				</button>
 			</div>
 
@@ -241,18 +235,12 @@ export function SlotMachine() {
 				className="mt-3 flex min-h-[1.25rem] items-center  text-[11px]"
 				aria-live="polite"
 			>
-				<AnimatePresence mode="wait" initial={false}>
-					<motion.span
-						key={`${spin}-${outcome}`}
-						initial={reduced ? false : { opacity: 0, y: 4 }}
-						animate={{ opacity: 1, y: 0 }}
-						exit={reduced ? undefined : { opacity: 0, y: -4 }}
-						transition={{ duration: 0.16 }}
-						className={outcome === "hit" ? "text-accent" : "text-overlay1"}
-					>
-						{status}
-					</motion.span>
-				</AnimatePresence>
+				<span
+					key={`${spin}-${outcome}`}
+					className={`${outcome === "hit" ? "text-accent" : "text-overlay1"} animate-[enter_160ms_ease-out_both] [--anim-from:translateY(4px)]`}
+				>
+					{status}
+				</span>
 			</div>
 
 			<div className="mt-3 grid grid-cols-2 gap-2">
@@ -294,8 +282,6 @@ const MINIMAL_APPS = [
 ];
 
 export function MinimalPhone() {
-	const reduced = useReducedMotion();
-
 	return (
 		<Switch
 			on="minimal phone"
@@ -321,38 +307,25 @@ export function MinimalPhone() {
 									</span>
 								</div>
 								<div className="grid grid-cols-3 gap-1.5">
-									<AnimatePresence initial={false} mode="popLayout">
-										{apps.map((app) => (
-											<motion.div
-												key={app.name}
-												layout={!reduced}
-												initial={reduced ? false : { opacity: 0, scale: 0.7 }}
-												animate={{ opacity: 1, scale: 1 }}
-												exit={
-													reduced ? { opacity: 0 } : { opacity: 0, scale: 0.6 }
-												}
-												transition={{
-													type: "spring",
-													stiffness: 420,
-													damping: 32,
+									{apps.map((app) => (
+										<div
+											key={app.name}
+											className="flex flex-col items-center gap-1 border border-border/60 bg-surface0/20 px-1 py-1.5 animate-[enter_200ms_ease-out_both] [--anim-from:scale(0.7)]"
+										>
+											<span
+												style={{
+													color: minimal
+														? "var(--accent-surface)"
+														: "var(--overlay1)",
 												}}
-												className="flex flex-col items-center gap-1 border border-border/60 bg-surface0/20 px-1 py-1.5"
 											>
-												<span
-													style={{
-														color: minimal
-															? "var(--accent-surface)"
-															: "var(--overlay1)",
-													}}
-												>
-													{app.icon}
-												</span>
-												<span className="max-w-full truncate  text-[8px] text-overlay1">
-													{app.name}
-												</span>
-											</motion.div>
-										))}
-									</AnimatePresence>
+												{app.icon}
+											</span>
+											<span className="max-w-full truncate  text-[8px] text-overlay1">
+												{app.name}
+											</span>
+										</div>
+									))}
 								</div>
 							</div>
 							<div className="mx-auto mt-1.5 h-1 w-8 bg-surface1" aria-hidden />

@@ -10,7 +10,6 @@ import {
 	ShieldCheck,
 	Unplug,
 } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { Bars, Chip, Panel, WindowDots } from "~/components/post/kit";
 import { cn } from "~/lib/utils";
@@ -142,7 +141,6 @@ const CHAIN: ChainLink[] = [
 ];
 
 export function RecoveryChain() {
-	const reduced = useReducedMotion();
 	const [broken, setBroken] = useState<string[]>([]);
 
 	const toggle = (id: string) =>
@@ -173,12 +171,11 @@ export function RecoveryChain() {
 
 					return (
 						<div key={link.id}>
-							<motion.button
+							<button
 								type="button"
 								onClick={() => toggle(link.id)}
 								aria-pressed={cut}
-								whileTap={reduced ? undefined : { scale: 0.985 }}
-								className="flex w-full items-center gap-2 border px-2 py-1.5 text-left transition-colors"
+								className="flex w-full items-center gap-2 border px-2 py-1.5 text-left transition-[transform,border-color] duration-150 ease-out active:scale-[0.985]"
 								style={{
 									borderColor: mix(tint, cut ? 50 : 30),
 									background: mix(tint, cut ? 3 : 2),
@@ -210,7 +207,7 @@ export function RecoveryChain() {
 											? "blocked"
 											: "intact"}
 								</Chip>
-							</motion.button>
+							</button>
 
 							{index < CHAIN.length - 1 ? (
 								<div className="flex justify-center py-0.5">

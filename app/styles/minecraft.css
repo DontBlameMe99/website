@@ -727,6 +727,10 @@ html[data-style="minecraft"]
 	[role="tab"][aria-selected="true"]
 	> span:not(
 		[data-style="minecraft"] [data-style]:not([data-style="minecraft"]) *
+	),
+[data-style="minecraft"]
+	.tab-pill:not(
+		[data-style="minecraft"] [data-style]:not([data-style="minecraft"]) *
 	) {
 	border-radius: 0;
 	box-shadow: var(--shadow-well);

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { useInViewOnce } from "~/hooks/use_inview_once";
 import { Panel } from "~/components/post/kit";
 
 /* The whole system as one static flow, built from the post's own parts:
@@ -53,7 +53,7 @@ const LINKS = [
 ] as const;
 
 export function SystemFlow() {
-	const reduced = useReducedMotion();
+	const { ref: figRef, inView } = useInViewOnce<SVGSVGElement>();
 
 	return (
 		<Panel
@@ -62,6 +62,7 @@ export function SystemFlow() {
 			footer="the dashed arrow is one week of not thinking about it."
 		>
 			<svg
+				ref={figRef}
 				viewBox="0 0 420 196"
 				className="w-full"
 				role="img"
@@ -70,7 +71,7 @@ export function SystemFlow() {
 				{LINKS.map((d, index) => {
 					const dashed = index === LINKS.length - 1;
 					return (
-						<motion.path
+						<path
 							key={d}
 							d={d}
 							fill="none"
@@ -78,26 +79,19 @@ export function SystemFlow() {
 							strokeWidth={1.5}
 							strokeLinecap="round"
 							strokeDasharray={dashed ? "4 5" : undefined}
-							initial={
-								reduced
-									? undefined
-									: dashed
-										? { opacity: 0 }
-										: { opacity: 0, pathLength: 0 }
+							pathLength={dashed ? undefined : 1}
+							style={
+								dashed
+									? {
+											opacity: inView ? 1 : 0,
+											transition: `opacity 500ms ease-in-out ${150 + index * 100}ms`,
+										}
+									: {
+											strokeDasharray: 1,
+											strokeDashoffset: inView ? 0 : 1,
+											transition: `stroke-dashoffset 500ms ease-in-out ${150 + index * 100}ms`,
+										}
 							}
-							whileInView={
-								reduced
-									? undefined
-									: dashed
-										? { opacity: 1 }
-										: { opacity: 1, pathLength: 1 }
-							}
-							viewport={{ once: true }}
-							transition={{
-								duration: 0.5,
-								delay: 0.15 + index * 0.1,
-								ease: "easeInOut",
-							}}
 						/>
 					);
 				})}
@@ -105,12 +99,13 @@ export function SystemFlow() {
 				{NODES.map((node, index) => {
 					const part = SYSTEM_PARTS[index];
 					return (
-						<motion.g
+						<g
 							key={part.label}
-							initial={reduced ? undefined : { opacity: 0, y: 8 }}
-							whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-							viewport={{ once: true }}
-							transition={{ duration: 0.35, delay: 0.25 + index * 0.08 }}
+							style={{
+								opacity: inView ? 1 : 0,
+								transform: inView ? "translateY(0)" : "translateY(8px)",
+								transition: `opacity 350ms ease-out ${250 + index * 80}ms, transform 350ms ease-out ${250 + index * 80}ms`,
+							}}
 						>
 							<rect
 								x={node.x}
@@ -141,7 +136,7 @@ export function SystemFlow() {
 							>
 								{part.label}
 							</text>
-						</motion.g>
+						</g>
 					);
 				})}
 			</svg>

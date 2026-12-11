@@ -20,7 +20,7 @@ import {
 } from "~/lib/theme_update_core";
 
 export const createThemeCommands = (
-	commit: (update: ThemeUpdate) => void,
+	commit: (update: ThemeUpdate) => Promise<boolean>,
 	read: () => ThemeState,
 ): ThemeCommands => ({
 	setMode: (mode) => commit({ now: (current) => setMode(current, mode) }),
@@ -56,10 +56,12 @@ export const createThemeCommands = (
 		commit({ now: (current) => setStyleToken(current, token, value) }),
 	resetCustom: () => commit({ now: resetCustom }),
 	exportTheme: () => themeFile(read()),
-	importTheme: (text) => {
+	importTheme: async (text) => {
 		const result = readThemeFile(text);
 		if ("error" in result) return result.error;
-		commit({ now: () => result.state });
-		return null;
+		const applied = await commit({ now: () => result.state });
+		return applied
+			? null
+			: "Could not load that theme's stylesheets. Check your connection and try again.";
 	},
 });

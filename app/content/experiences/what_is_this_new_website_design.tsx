@@ -1,13 +1,7 @@
 import { Waypoints } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useInViewOnce } from "~/hooks/use_inview_once";
 import { useState } from "react";
 import { Chip, Panel } from "~/components/post/kit";
-
-const SPRING = { type: "spring" as const, stiffness: 340, damping: 30 };
-
-function springFor(reduced: boolean) {
-	return reduced ? { duration: 0 } : SPRING;
-}
 
 /* --------------------------------------------------------------- graph ---- */
 
@@ -60,7 +54,7 @@ const hexId = (index: number) =>
 const edgeKey = ([a, b]: Edge) => `${a}-${b}`;
 
 export function NoteGraphFigure() {
-	const reduced = useReducedMotion();
+	const { ref: graphRef, inView } = useInViewOnce<SVGSVGElement>();
 	const [active, setActive] = useState<number | null>(null);
 
 	const neighbours = new Set<number>();
@@ -81,6 +75,7 @@ export function NoteGraphFigure() {
 			footer="Hover or focus a note to light its links."
 		>
 			<svg
+				ref={graphRef}
 				viewBox="0 0 320 230"
 				className="block w-full select-none"
 				role="group"
@@ -91,7 +86,7 @@ export function NoteGraphFigure() {
 					const key = edgeKey(edge);
 					const touched = active !== null && (a === active || b === active);
 					return (
-						<motion.line
+						<line
 							key={key}
 							x1={NODES[a][0]}
 							y1={NODES[a][1]}
@@ -99,15 +94,13 @@ export function NoteGraphFigure() {
 							y2={NODES[b][1]}
 							stroke={touched ? "var(--mauve)" : "var(--overlay0)"}
 							strokeLinecap="round"
-							initial={reduced ? undefined : { pathLength: 0, opacity: 0 }}
-							animate={{
-								pathLength: 1,
-								opacity: lit(a, b) ? 0.85 : 0.16,
-								strokeWidth: touched ? 1.6 : 1,
-							}}
-							transition={{
-								duration: reduced ? 0 : 0.35,
-								delay: !reduced ? index * 0.03 : 0,
+							opacity={lit(a, b) ? 0.85 : 0.16}
+							strokeWidth={touched ? 1.6 : 1}
+							pathLength={1}
+							style={{
+								strokeDasharray: 1,
+								strokeDashoffset: inView ? 0 : 1,
+								transition: `stroke-dashoffset 350ms ease-out ${index * 30}ms, opacity 150ms ease-out, stroke-width 150ms ease-out`,
 							}}
 						/>
 					);
@@ -117,7 +110,7 @@ export function NoteGraphFigure() {
 					const isNeighbour = neighbours.has(index);
 					const dim = active !== null && !isActive && !isNeighbour;
 					return (
-						<motion.g
+						<g
 							key={hexId(index)}
 							role="button"
 							tabIndex={0}
@@ -141,13 +134,16 @@ export function NoteGraphFigure() {
 									focused ? Number(focused.getAttribute("data-note")) : null,
 								);
 							}}
-							animate={{ opacity: dim ? 0.35 : 1 }}
-							transition={{ duration: 0.15 }}
+							style={{
+								opacity: dim ? 0.35 : 1,
+								transition: "opacity 150ms ease-out",
+							}}
 						>
 							<circle cx={x} cy={y} r={12} fill="transparent" />
-							<motion.circle
+							<circle
 								cx={x}
 								cy={y}
+								r={isActive ? 7 : 4.5}
 								fill={
 									isActive
 										? "var(--mauve)"
@@ -157,23 +153,21 @@ export function NoteGraphFigure() {
 								}
 								stroke="var(--base)"
 								strokeWidth={1.5}
-								animate={{ r: isActive ? 7 : 4.5 }}
-								transition={springFor(!!reduced)}
+								style={{ transition: "r 200ms ease-out" }}
 							/>
 							{isActive ? (
-								<motion.text
+								<text
 									x={x + 10}
 									y={y - 8}
 									fill="var(--mauve)"
 									fontSize={8}
 									fontFamily="var(--font-sans)"
-									initial={reduced ? undefined : { opacity: 0 }}
-									animate={{ opacity: 1 }}
+									className="animate-[enter_200ms_ease-out_both]"
 								>
 									{hexId(index)}
-								</motion.text>
+								</text>
 							) : null}
-						</motion.g>
+						</g>
 					);
 				})}
 			</svg>
@@ -181,28 +175,22 @@ export function NoteGraphFigure() {
 				aria-live="polite"
 				className="mt-2 flex min-h-6 flex-wrap items-center gap-x-2 gap-y-1  text-[11px] text-overlay1"
 			>
-				<AnimatePresence initial={false}>
-					<motion.span
-						key={active ?? "idle"}
-						className="inline-flex items-center gap-2"
-						initial={reduced ? { opacity: 0 } : { opacity: 0, y: 4 }}
-						animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-						exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
-						transition={{ duration: 0.14 }}
-					>
-						{active === null ? (
-							<span className="text-overlay1">hover or focus a note</span>
-						) : (
-							<>
-								<Chip>{hexId(active)}</Chip>
-								<span className="text-subtext0">
-									note {String(active + 1).padStart(2, "0")}
-								</span>
-								<span className="text-overlay1">links {neighbours.size}</span>
-							</>
-						)}
-					</motion.span>
-				</AnimatePresence>
+				<span
+					key={active ?? "idle"}
+					className="inline-flex items-center gap-2 animate-[enter_140ms_ease-out_both] [--anim-from:translateY(4px)]"
+				>
+					{active === null ? (
+						<span className="text-overlay1">hover or focus a note</span>
+					) : (
+						<>
+							<Chip>{hexId(active)}</Chip>
+							<span className="text-subtext0">
+								note {String(active + 1).padStart(2, "0")}
+							</span>
+							<span className="text-overlay1">links {neighbours.size}</span>
+						</>
+					)}
+				</span>
 				<span className="ml-auto tabular-nums text-overlay1">
 					{BASE_EDGES.length} edges
 				</span>

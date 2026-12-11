@@ -18,8 +18,8 @@ const HEIGHT_POLLS = 20;
 const HEIGHT_POLL_MS = 80;
 /** Late layout and animations still need a frame to land. */
 const ANIMATION_SETTLE_MS = 100;
-/** The page hydrates, reads storage, and only then applies the theme. */
-const HYDRATION_POLLS = 160;
+/** The page hydrates, reads storage, loads any lazy sheets, and only then applies the theme. */
+const HYDRATION_POLLS = 320;
 const HYDRATION_POLL_MS = 25;
 
 /**
@@ -107,6 +107,10 @@ export async function prepareJob(
 			mode: ${scriptLiteral(prefs.mode)},
 			accent: ${scriptLiteral(accent)},
 		};
+		const sheetsReady = () =>
+			[...document.querySelectorAll("link[data-style-css],link[data-scheme-css]")].every(
+				(link) => link.sheet,
+			);
 		const applied = () =>
 			root.dataset.style === want.style &&
 			root.dataset.scheme === want.scheme &&
@@ -114,13 +118,18 @@ export async function prepareJob(
 			root.classList.contains(want.mode);
 		const hydrated = () => {
 			const main = document.querySelector("#main-content");
-			return !!main && Object.keys(main).some((key) => key.startsWith("__reactFiber$"));
+			if (!main) return false;
+			if (Object.keys(main).some((key) => key.startsWith("__reactFiber$"))) return true;
+			// Static pages ship no module entry (scripts/strip-static-js.ts), so
+			// there is nothing to hydrate: main present with no module script
+			// means the boot script alone painted the theme.
+			return !document.querySelector('script[type="module"]');
 		};
 		for (let i = 0; i < ${HYDRATION_POLLS}; i++) {
-			if (applied() && hydrated()) return true;
+			if (applied() && sheetsReady() && hydrated()) return true;
 			await new Promise((resolve) => setTimeout(resolve, ${HYDRATION_POLL_MS}));
 		}
-		if (applied()) return true;
+		if (applied() && sheetsReady()) return true;
 		throw new Error("the page never applied the requested theme");
 	})()`);
 	await settle(chrome);

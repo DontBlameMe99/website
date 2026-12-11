@@ -35,6 +35,8 @@ export function ProjectCard({ project }: { project: Project }) {
 								alt=""
 								width={40}
 								height={40}
+								loading="lazy"
+								decoding="async"
 								className="size-full object-cover transition-transform duration-[var(--motion-base)] ease-out group-hover:scale-[1.06]"
 							/>
 						</span>

@@ -151,13 +151,16 @@
 	position: relative;
 }
 
+/* A drawn square, not a glyph: font fallback renders ■ at different
+   sizes and weights per platform, a box is the same everywhere. */
 .prose-dbm ul > li::before {
-	content: "■";
+	content: "";
 	position: absolute;
-	left: -1.25em;
-	font-size: 0.6em;
-	line-height: 2.4;
-	color: var(--accent-surface);
+	left: -0.75em;
+	top: 0.72em;
+	width: 0.32em;
+	height: 0.32em;
+	background: var(--accent-surface);
 }
 
 .prose-dbm ol {
@@ -468,13 +471,5 @@
 @keyframes ade-rainbow-slide {
 	to {
 		background-position: -200% 0;
-	}
-}
-
-@utility scrollbar-none {
-	scrollbar-width: none;
-
-	&::-webkit-scrollbar {
-		display: none;
 	}
 }

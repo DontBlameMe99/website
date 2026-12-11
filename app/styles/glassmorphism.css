@@ -24,7 +24,10 @@
 		[data-style="glassmorphism"]
 			[data-style]:not([data-style="glassmorphism"])
 			*
-	)::before,
+	)::before {
+	background: var(--ink);
+}
+
 [data-style="glassmorphism"]
 	.prose-dbm
 	ol
@@ -596,6 +599,12 @@ nav[aria-label="Primary"]:not(
 [data-style="glassmorphism"]
 	[role="tab"][aria-selected="true"]
 	> span:not(
+		[data-style="glassmorphism"]
+			[data-style]:not([data-style="glassmorphism"])
+			*
+	),
+[data-style="glassmorphism"]
+	.tab-pill:not(
 		[data-style="glassmorphism"]
 			[data-style]:not([data-style="glassmorphism"])
 			*

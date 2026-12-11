@@ -1,4 +1,7 @@
 import { cn } from "~/lib/utils";
+// Post-only reading styles. Imported here so Vite ships them with the post
+// route chunks instead of in the core sheet every page downloads.
+import "~/styles/prose.css";
 
 /** The one wrapper every post body uses, so prose styles stay in one place. */
 export function Prose({
@@ -80,7 +83,7 @@ export function PostImage({
 					<picture>
 						<source
 							srcSet={avifSrcSet}
-							sizes="(max-width: 768px) calc(100vw - 64px), 700px"
+							sizes="(max-width: 768px) calc(100vw - 40px), 700px"
 							type="image/avif"
 						/>
 						{image}

@@ -1,5 +1,5 @@
 import { ArrowLeftRight, Keyboard } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useInViewOnce } from "~/hooks/use_inview_once";
 import { useState } from "react";
 import { Chip, Panel, Range, Switch } from "~/components/post/kit";
 import { cn } from "~/lib/utils";
@@ -41,9 +41,8 @@ function Half({ side }: { side: "left" | "right" }) {
 }
 
 export function Stance() {
-	const reduced = useReducedMotion();
+	const { ref: stageRef, inView: seen } = useInViewOnce<HTMLDivElement>();
 	const [stance, setStance] = useState(78);
-	const [seen, setSeen] = useState(false);
 
 	const t = stance / 100;
 	const drift = t * 36;
@@ -56,11 +55,10 @@ export function Stance() {
 			icon={<Keyboard className="size-3.5" />}
 			footer="drag the stance"
 		>
-			<motion.div
+			<div
+				ref={stageRef}
 				aria-hidden="true"
 				className="relative flex items-center justify-center overflow-hidden border border-border/60 bg-base/60 px-2 py-7"
-				onViewportEnter={() => setSeen(true)}
-				viewport={{ once: true, margin: "-40px" }}
 			>
 				<div className="absolute left-2 top-2">
 					<Chip accent={ACCENT}>{label}</Chip>
@@ -69,23 +67,21 @@ export function Stance() {
 					{(["left", "right"] as const).map((side) => {
 						const dir = side === "left" ? -1 : 1;
 						return (
-							<motion.div
+							<div
 								key={side}
-								className="w-[40%]"
-								initial={false}
-								animate={seen ? { x: `${dir * drift}%` } : { x: "0%" }}
-								transition={
-									reduced
-										? { duration: 0 }
-										: { type: "spring", stiffness: 90, damping: 14 }
-								}
+								className="w-[40%] transition-transform duration-500 ease-out"
+								style={{
+									transform: seen
+										? `translateX(${dir * drift}%)`
+										: "translateX(0%)",
+								}}
 							>
 								<Half side={side} />
-							</motion.div>
+							</div>
 						);
 					})}
 				</div>
-			</motion.div>
+			</div>
 
 			<div className="mt-3 flex items-center gap-2">
 				<ArrowLeftRight className="size-3.5 shrink-0 text-overlay1" />
@@ -142,8 +138,6 @@ const RAISE_KEYCAPS = [
 ];
 
 export function LayersFigure() {
-	const reduced = useReducedMotion();
-
 	return (
 		<Switch
 			on="layer: raise"
@@ -161,28 +155,21 @@ export function LayersFigure() {
 									key={index}
 									className="relative grid aspect-square place-items-center overflow-hidden border border-border bg-surface0/40"
 								>
-									<AnimatePresence mode="popLayout" initial={false}>
-										<motion.span
-											key={cap}
-											initial={reduced ? false : { opacity: 0, scale: 0.85 }}
-											animate={{ opacity: 1, scale: 1 }}
-											exit={reduced ? undefined : { opacity: 0, scale: 0.85 }}
-											transition={{ duration: 0.14 }}
-											className="text-[11px] text-subtext1"
-										>
-											{cap}
-										</motion.span>
-									</AnimatePresence>
+									<span
+										key={cap}
+										className="text-[11px] text-subtext1 animate-[enter_140ms_ease-out_both] [--anim-from:scale(0.85)]"
+									>
+										{cap}
+									</span>
 								</div>
 							))}
 						</div>
 
 						<div className="flex items-center gap-1.5">
 							<div className="relative grid h-7 w-16 place-items-center overflow-hidden border border-accent/40 bg-accent/2">
-								<motion.span
-									className="absolute inset-0 bg-accent/2"
-									animate={{ opacity: raised ? 1 : 0 }}
-									transition={{ duration: reduced ? 0 : 0.18 }}
+								<span
+									className="absolute inset-0 bg-accent/2 transition-opacity duration-180"
+									style={{ opacity: raised ? 1 : 0 }}
 								/>
 								<span className="relative  text-[11px] text-text">layer</span>
 							</div>

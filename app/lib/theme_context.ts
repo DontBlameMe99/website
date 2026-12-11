@@ -30,7 +30,7 @@ export type ThemeCommands = {
 	resetCustom: () => void;
 	exportTheme: () => string;
 	/** Applies a pasted theme file. Returns an error message, or null. */
-	importTheme: (text: string) => string | null;
+	importTheme: (text: string) => Promise<string | null>;
 };
 
 export type ThemeContextValue = ThemePrefs & {

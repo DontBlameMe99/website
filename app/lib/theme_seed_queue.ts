@@ -59,10 +59,12 @@ const runUpdate = (
  */
 export type SeedJob = {
 	needsSeeds: () => boolean;
-	withSeeds: (seeds: SeedActions) => void;
-	withoutSeeds: () => void;
+	withSeeds: (seeds: SeedActions) => Promise<boolean>;
+	withoutSeeds: () => Promise<boolean>;
+	/** Settles when the job runs: true when its change applied, false when dropped or failed. */
+	result: Promise<boolean>;
+	drop: () => void;
 };
-
 /**
  * Wraps a change as a queue job. Every path reads the newest state, because a
  * view transition can run the change after a later one has landed.
@@ -70,12 +72,27 @@ export type SeedJob = {
 export const jobFor = (
 	update: ThemeUpdate,
 	read: () => ThemeState,
-	commit: (next: ThemeState) => void,
-): SeedJob => ({
-	needsSeeds: () => needsSeeds(update, read()),
-	withSeeds: (seeds) => commit(runUpdate(update, read(), seeds)),
-	withoutSeeds: () => commit(runUpdate(update, read(), null)),
-});
+	commit: (next: ThemeState) => boolean | Promise<boolean>,
+): SeedJob => {
+	let settle!: (applied: boolean) => void;
+	const result = new Promise<boolean>((resolve) => {
+		settle = resolve;
+	});
+	const run = (seeds: SeedActions | null) => {
+		Promise.resolve(commit(runUpdate(update, read(), seeds))).then(
+			(applied) => settle(applied !== false),
+			() => settle(false),
+		);
+		return result;
+	};
+	return {
+		needsSeeds: () => needsSeeds(update, read()),
+		withSeeds: (seeds) => run(seeds),
+		withoutSeeds: () => run(null),
+		result,
+		drop: () => settle(false),
+	};
+};
 
 let seeds: SeedActions | null = null;
 let loading: Promise<SeedActions> | null = null;
@@ -96,12 +113,15 @@ const flushWithoutSeeds = () => {
 
 /** Drops the queue for a provider that is going away, so its jobs never run. */
 export const discardQueue = () => {
-	queue.length = 0;
+	for (const job of queue.splice(0)) job.drop();
 };
 
 /** Drops the queue after a failed load, running what never needed the chunk. */
 const failQueue = () => {
-	for (const job of queue.splice(0)) if (!job.needsSeeds()) job.withoutSeeds();
+	for (const job of queue.splice(0)) {
+		if (job.needsSeeds()) job.drop();
+		else job.withoutSeeds();
+	}
 };
 
 /** Importing theme_update.ts registers its actions as a side effect. */
@@ -127,11 +147,13 @@ const loadSeeds = (): Promise<SeedActions> => {
  * Runs `job` now, or queues it behind the seeded transitions. `isLive` gates
  * the flush: a chunk that lands after the provider unmounts paints nothing.
  */
-export const submit = (job: SeedJob, isLive: () => boolean) => {
+export const submit = (
+	job: SeedJob,
+	isLive: () => boolean,
+): Promise<boolean> => {
 	if (seeds) {
 		if (queue.length) flushWithSeeds(seeds);
-		job.withSeeds(seeds);
-		return;
+		return job.withSeeds(seeds);
 	}
 
 	// A change that needs the chunk, and one that arrives while a load is in
@@ -141,14 +163,16 @@ export const submit = (job: SeedJob, isLive: () => boolean) => {
 		void loadSeeds().then(
 			(actions) => {
 				if (isLive()) flushWithSeeds(actions);
+				else job.drop();
 			},
 			() => {
 				if (isLive()) failQueue();
+				else job.drop();
 			},
 		);
-		return;
+		return job.result;
 	}
 
 	if (queue.length) flushWithoutSeeds();
-	job.withoutSeeds();
+	return job.withoutSeeds();
 };

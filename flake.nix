@@ -62,7 +62,7 @@
           dontFixup = true;
           outputHashMode = "recursive";
           outputHashAlgo = "sha256";
-          outputHash = "sha256-nvSnPukJTDbXQhss0QUS57Q8RVtrbvucu55VqzNq3/c=";
+          outputHash = "sha256-xuLo+N1ASRQ5ohbiDWxEVNpkHBwl/h9YQEQA7cVs73U=";
         };
 
         installDeps = ''

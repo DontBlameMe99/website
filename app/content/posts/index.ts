@@ -17,6 +17,13 @@ export type Section = {
  * never download article bodies or their heading lists.
  */
 export const postEntries = {
+	powerful_kotlin_features_you_should_know: {
+		title: "Powerful Kotlin features you should know",
+		date: "2023-06-20",
+		tags: ["kotlin", "programming"],
+		minutes: 7,
+		words: 1310,
+	},
 	programming_with_just_vibes: {
 		title: "Programming with just vibes",
 		date: "2026-11-19",
@@ -51,6 +58,20 @@ export const postEntries = {
 		tags: ["privacy"],
 		minutes: 6,
 		words: 1354,
+	},
+	supercharging_linux_productivity: {
+		title: "Supercharging Linux productivity",
+		date: "2023-06-27",
+		tags: ["linux", "productivity"],
+		minutes: 11,
+		words: 2280,
+	},
+	secret_linux_cli_tools_you_should_know: {
+		title: "Secret Linux CLI tools you should know",
+		date: "2023-06-29",
+		tags: ["linux", "cli", "tools"],
+		minutes: 13,
+		words: 2591,
 	},
 	replacing_obsidian_with_neovim_and_typst: {
 		title: "Replacing Obsidian with Neovim and Typst",
@@ -93,6 +114,20 @@ export const postEntries = {
 		tags: ["notes"],
 		minutes: 7,
 		words: 1663,
+	},
+	different_packaging_formats: {
+		title: "Different packaging formats",
+		date: "2023-08-20",
+		tags: ["linux", "packages"],
+		minutes: 3,
+		words: 551,
+	},
+	comparing_mobile_os: {
+		title: "Comparing mobile OS",
+		date: "2023-07-14",
+		tags: ["privacy", "mobile"],
+		minutes: 7,
+		words: 1364,
 	},
 	becoming_private_online: {
 		title: "Becoming private online",

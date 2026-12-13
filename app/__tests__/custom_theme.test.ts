@@ -1,9 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import {
+	EMPTY_CUSTOM,
 	resolveCustomTheme,
 	resolveSelection,
+	type ThemeState,
 } from "../lib/custom_theme_state";
-import { contrastFailures } from "../lib/theme_contrast";
+import { createThemeCommands } from "../lib/theme_commands";
+import { contrastFailures, contrastWarning } from "../lib/theme_contrast";
 import { readThemeFile, themeFile } from "../lib/theme_file";
 import { expandStyleRefs } from "../lib/theme_seeds";
 import { DEFAULT_PREFS, PALETTE_TOKENS } from "../lib/themes";
@@ -130,9 +133,64 @@ describe("contrast", () => {
 
 		const inkFailures = contrastFailures(complete({ text: "#e0e0e0" }));
 		expect(inkFailures.length).toBeGreaterThan(0);
+		expect(inkFailures.some((f) => f.ratio < 4.5)).toBe(true);
 
 		const accentFailures = contrastFailures(complete({ sky: "#ffffff" }));
 		expect(accentFailures.length).toBeGreaterThan(0);
+	});
+
+	// A failing palette warns on import and in the editor. It never rejects.
+	// Rejecting would break the promise that an exported theme imports back.
+	test("warns without rejecting a failing palette, stays quiet for a passing one", () => {
+		const passing = complete();
+		const failing = complete({ text: "#e0e0e0" });
+		expect(
+			contrastWarning({ dark: passing, light: passing, style: null }),
+		).toBeNull();
+
+		const warning = contrastWarning({
+			dark: failing,
+			light: null,
+			style: null,
+		});
+		expect(warning).toContain("dark palette");
+		expect(warning).toContain("below AAA (7:1)");
+		expect(warning).toContain(`large-text floor (4.5:1)`);
+		expect(warning).toContain("saved anyway");
+	});
+});
+
+describe("importTheme", () => {
+	// The warning must ride the success result, not the error one, and the
+	// commit must still receive the imported state.
+	test("applies a failing palette and returns the warning, passes a passing one quietly", async () => {
+		const current: ThemeState = { prefs: DEFAULT_PREFS, custom: EMPTY_CUSTOM };
+		let committed: ThemeState | null = null;
+		const commands = createThemeCommands(
+			async (update) => {
+				committed = update.now(current);
+				return true;
+			},
+			() => current,
+		);
+		const failing = {
+			prefs: { ...DEFAULT_PREFS, darkScheme: "custom" as const },
+			custom: { dark: complete({ text: "#e0e0e0" }), light: null, style: null },
+		};
+		const result = await commands.importTheme(themeFile(failing));
+		expect(committed).toEqual(failing);
+		expect(result).toEqual({
+			warning: expect.stringContaining("below AAA (7:1)"),
+		});
+
+		const passing = {
+			...failing,
+			custom: { dark: complete(), light: null, style: null },
+		};
+		expect(await commands.importTheme(themeFile(passing))).toEqual({
+			warning: null,
+		});
+		expect(committed).toEqual(passing);
 	});
 });
 

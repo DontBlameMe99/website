@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTheme } from "~/lib/theme_context";
 import { cn } from "~/lib/utils";
 
-type Notice = { text: string; error?: boolean };
+type Notice = { text: string; error?: boolean; warning?: boolean };
 
 /** What to say when the clipboard rejects the write. */
 function clipboardBlockedNotice(hasText: boolean): Notice {
@@ -37,9 +37,13 @@ export function ThemeShare() {
 			setNotice({ text: "Paste a theme file first.", error: true });
 			return;
 		}
-		const error = await importTheme(text);
+		const result = await importTheme(text);
 		setNotice(
-			error ? { text: error, error: true } : { text: "Theme applied." },
+			"error" in result
+				? { text: result.error, error: true }
+				: result.warning
+					? { text: result.warning, warning: true }
+					: { text: "Theme applied." },
 		);
 	};
 
@@ -93,7 +97,9 @@ export function ThemeShare() {
 					role="status"
 					className={cn(
 						"mt-3 text-[12px]",
-						notice.error ? "text-red" : "text-subtext0",
+						notice.error || notice.warning
+							? "font-bold text-red"
+							: "text-subtext0",
 					)}
 				>
 					{notice.text}

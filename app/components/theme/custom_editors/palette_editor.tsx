@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { CustomPalette } from "~/lib/custom_theme_state";
-import { AAA, contrastFailures } from "~/lib/theme_contrast";
+import { AAA, AAA_LARGE, contrastFailures } from "~/lib/theme_contrast";
 import { PALETTE_FIELDS } from "~/lib/theme_labels";
 import { useTheme } from "~/lib/theme_context";
 import {
@@ -27,11 +27,13 @@ function ContrastNote({ palette }: { palette: CustomPalette }) {
 	}
 
 	const worst = failures.slice(0, 5);
+	const belowLarge = failures.filter((f) => f.ratio < AAA_LARGE).length;
 
 	return (
 		<div className="mt-6 border-t border-rule pt-4">
 			<p className="text-[12px] font-bold text-red">
-				{failures.length} pairs fall below AAA ({AAA}:1).
+				{failures.length} pairs fall below AAA ({AAA}:1) for normal text. The
+				palette still saves.
 			</p>
 			<ul className="mt-2 flex flex-col gap-1">
 				{worst.map((failure) => (
@@ -46,6 +48,12 @@ function ContrastNote({ palette }: { palette: CustomPalette }) {
 			{failures.length > worst.length ? (
 				<p className="mt-1 text-[11px] text-overlay0">
 					And {failures.length - worst.length} more.
+				</p>
+			) : null}
+			{belowLarge ? (
+				<p className="mt-1 text-[11px] text-overlay0">
+					{belowLarge} of them also fall below AAA for large text ({AAA_LARGE}
+					:1).
 				</p>
 			) : null}
 		</div>

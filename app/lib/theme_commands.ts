@@ -67,7 +67,7 @@ export const createThemeCommands = (
 					"Could not load that theme's stylesheets. Check your connection and try again.",
 			};
 		}
-		// AAA misses warn here and still save. Rejecting them would break the
+		// AAA misses warn here and still apply. Rejecting them would break the
 		// promise that an exported theme imports unchanged.
 		return { warning: contrastWarning(result.state.custom) };
 	},

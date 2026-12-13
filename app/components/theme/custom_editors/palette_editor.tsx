@@ -20,9 +20,11 @@ function ContrastNote({ palette }: { palette: CustomPalette }) {
 
 	if (!failures.length) {
 		return (
-			<p className="mt-6 border-t border-rule pt-4 text-[12px] text-subtext0">
-				Every text pair clears AAA ({AAA}:1).
-			</p>
+			<div role="status">
+				<p className="mt-6 border-t border-rule pt-4 text-[12px] text-subtext0">
+					Every text pair clears AAA ({AAA}:1).
+				</p>
+			</div>
 		);
 	}
 
@@ -30,10 +32,10 @@ function ContrastNote({ palette }: { palette: CustomPalette }) {
 	const belowLarge = failures.filter((f) => f.ratio < AAA_LARGE).length;
 
 	return (
-		<div className="mt-6 border-t border-rule pt-4">
+		<div role="status" className="mt-6 border-t border-rule pt-4">
 			<p className="text-[12px] font-bold text-red">
 				{failures.length} pairs fall below AAA ({AAA}:1) for normal text. The
-				palette still saves.
+				palette still applies.
 			</p>
 			<ul className="mt-2 flex flex-col gap-1">
 				{worst.map((failure) => (

@@ -77,7 +77,7 @@ export const contrastFailures = (palette: CustomPalette): ContrastFailure[] => {
 
 /**
  * The warning import shows after applying a custom theme, or null when every
- * saved palette clears AAA. Import still applies and stores the palettes.
+ * saved palette clears AAA. Import still applies the palettes.
  * The text says so, because a warning that reads like a rejection would push
  * people to fix a palette they were allowed to keep.
  */
@@ -100,5 +100,5 @@ export const contrastWarning = (custom: CustomTheme): string | null => {
 		);
 	}
 	if (!parts.length) return null;
-	return `Theme applied and saved anyway. Warning: ${parts.join(", ")}. Open the palette editor to see which pairs fail.`;
+	return `Theme applied anyway. Warning: ${parts.join(", ")}. Open the palette editor to see which pairs fail.`;
 };

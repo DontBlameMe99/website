@@ -156,7 +156,7 @@ describe("contrast", () => {
 		expect(warning).toContain("dark palette");
 		expect(warning).toContain("below AAA (7:1)");
 		expect(warning).toContain(`large-text floor (4.5:1)`);
-		expect(warning).toContain("saved anyway");
+		expect(warning).toContain("applied anyway");
 	});
 });
 

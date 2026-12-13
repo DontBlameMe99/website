@@ -52,7 +52,7 @@ export async function worker(
 		for (const job of assigned) {
 			const started = performance.now();
 			let failed = false;
-			try {
+			const runJob = async () => {
 				await prepareJob(chrome, job.combo, job.page, job.accent);
 
 				const baseScan = await chrome.evaluate<Scan>(callInPage(scanPage));
@@ -95,34 +95,49 @@ export async function worker(
 				entry.pages += 1;
 				entry.runs += measured;
 				coverage[job.combo.label] = entry;
-			} catch (error) {
-				failed = true;
-				errors.push(
-					`${job.combo.label} ${job.page}: ${error instanceof Error ? error.message : String(error)}`,
-				);
-			} finally {
+			};
+			// A CDP timeout on a slow render is transient under load, so that job
+			// gets one retry on a fresh page. Every other error records at once.
+			for (let attempt = 0; attempt < 2; attempt++) {
+				const errorCount = errors.length;
+				const noteCount = notes.length;
 				try {
-					await chrome.evaluate(callInPage(setHover, false));
-				} catch {
-					// the browser may already be gone
+					await runJob();
+					failed = false;
+					break;
+				} catch (error) {
+					failed = true;
+					const message =
+						error instanceof Error ? error.message : String(error);
+					if (attempt === 1 || !message.includes("timed out")) {
+						errors.push(`${job.combo.label} ${job.page}: ${message}`);
+					} else {
+						errors.length = errorCount;
+						notes.length = noteCount;
+					}
 				}
-				try {
-					await chrome.evaluate(callInPage(restorePinned));
-				} catch {
-					// the browser may already be gone
-				}
-				progress.done++;
-				const seconds = ((performance.now() - started) / 1000).toFixed(1);
-				const below = findings.filter(
-					(item) =>
-						item.page === job.page &&
-						item.combo === job.combo.label &&
-						item.ratio < item.aaa,
-				).length;
-				console.log(
-					`[${String(progress.done).padStart(PROGRESS_WIDTH)}/${progress.total}] ${job.combo.label} ${job.page} ${seconds}s${below ? ` (${below} below AAA)` : ""}${failed ? " (error)" : ""}`,
-				);
 			}
+			try {
+				await chrome.evaluate(callInPage(setHover, false));
+			} catch {
+				// the browser may already be gone
+			}
+			try {
+				await chrome.evaluate(callInPage(restorePinned));
+			} catch {
+				// the browser may already be gone
+			}
+			progress.done++;
+			const seconds = ((performance.now() - started) / 1000).toFixed(1);
+			const below = findings.filter(
+				(item) =>
+					item.page === job.page &&
+					item.combo === job.combo.label &&
+					item.ratio < item.aaa,
+			).length;
+			console.log(
+				`[${String(progress.done).padStart(PROGRESS_WIDTH)}/${progress.total}] ${job.combo.label} ${job.page} ${seconds}s${below ? ` (${below} below AAA)` : ""}${failed ? " (error)" : ""}`,
+			);
 		}
 	} finally {
 		await chrome.close();

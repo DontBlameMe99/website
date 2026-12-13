@@ -1,5 +1,5 @@
 /** A CDP command with no answer in this long is stuck, not merely slow. */
-const COMMAND_TIMEOUT_MS = 60_000;
+const COMMAND_TIMEOUT_MS = 30_000;
 
 type Pending = {
 	resolve: (value: unknown) => void;

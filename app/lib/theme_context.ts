@@ -14,6 +14,9 @@ import type {
 	ThemePrefs,
 } from "~/lib/themes";
 
+/** Import outcome: a rejection, or an applied theme with an optional AAA warning. */
+export type ImportThemeResult = { error: string } | { warning: string | null };
+
 export type ThemeCommands = {
 	setMode: (mode: Mode) => void;
 	setStyle: (style: StyleChoice) => void;
@@ -29,8 +32,12 @@ export type ThemeCommands = {
 	setStyleToken: (token: string, value: string) => void;
 	resetCustom: () => void;
 	exportTheme: () => string;
-	/** Applies a pasted theme file. Returns an error message, or null. */
-	importTheme: (text: string) => Promise<string | null>;
+	/**
+	 * Applies a pasted theme file. An unusable file returns its error. A usable
+	 * one applies even when a custom palette misses AAA, and returns that fact
+	 * as a warning instead of an error.
+	 */
+	importTheme: (text: string) => Promise<ImportThemeResult>;
 };
 
 export type ThemeContextValue = ThemePrefs & {

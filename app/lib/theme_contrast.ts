@@ -3,7 +3,7 @@
  * ratio, and the report the editor shows for the pairs the site's own audit
  * checks.
  */
-import type { CustomPalette } from "~/lib/custom_theme_state";
+import type { CustomPalette, CustomTheme } from "~/lib/custom_theme_state";
 import { PALETTE_LABELS } from "~/lib/theme_labels";
 import { ACCENT_HUES, isHex, luminance, type PaletteToken } from "~/lib/themes";
 
@@ -15,8 +15,15 @@ export const contrastRatio = (a: string, b: string): number => {
 	return (lighter + 0.05) / (darker + 0.05);
 };
 
-/** The floor the built-in catalogs have to clear, in both modes and both states. */
+/**
+ * The floors the built-in catalogs have to clear, matching scripts/contrast:
+ * 7:1 for normal text and 4.5:1 for large text. The audit picks per rendered
+ * run by font size, but a palette pair has no font size and every pair below
+ * renders normal text somewhere, so the palette check holds each pair to 7:1
+ * and also counts the ones under the 4.5:1 large-text floor.
+ */
 export const AAA = 7;
+export const AAA_LARGE = 4.5;
 
 /** The ink ramp, in the order the palette lists it. */
 const INK_TOKENS: PaletteToken[] = [
@@ -39,9 +46,12 @@ export type ContrastFailure = {
 };
 
 /**
- * The pairs the site's own audit checks: the ink ramp on each surface it
- * renders on, and the fill text on every accent. A custom palette is not
- * audited, so the editor reports the same pairs instead.
+ * The pairs checked, all drawn from PALETTE_TOKENS: the ink ramp (text through
+ * ink) on each text surface (base, mantle, crust, surface0), plus the fill
+ * text (on-accent) on every accent hue. These are the pairs the site audit
+ * checks. A custom palette is not audited, so the editor and import report
+ * the same pairs instead. A failure is a warning only. Nothing here rejects
+ * a palette.
  */
 export const contrastFailures = (palette: CustomPalette): ContrastFailure[] => {
 	const failures: ContrastFailure[] = [];
@@ -63,4 +73,32 @@ export const contrastFailures = (palette: CustomPalette): ContrastFailure[] => {
 	for (const hue of ACCENT_HUES) pair("on-accent", hue);
 
 	return failures.sort((a, b) => a.ratio - b.ratio);
+};
+
+/**
+ * The warning import shows after applying a custom theme, or null when every
+ * saved palette clears AAA. Import still applies the palettes.
+ * The text says so, because a warning that reads like a rejection would push
+ * people to fix a palette they were allowed to keep.
+ */
+export const contrastWarning = (custom: CustomTheme): string | null => {
+	const parts: string[] = [];
+	for (const mode of ["dark", "light"] as const) {
+		const palette = custom[mode];
+		if (!palette) continue;
+		const failures = contrastFailures(palette);
+		if (!failures.length) continue;
+		const belowLarge = failures.filter(
+			(failure) => failure.ratio < AAA_LARGE,
+		).length;
+		parts.push(
+			`the ${mode} palette has ${failures.length} pair${failures.length === 1 ? "" : "s"} below AAA (${AAA}:1) for normal text${
+				belowLarge
+					? `, and ${belowLarge} of them below the large-text floor (${AAA_LARGE}:1)`
+					: ""
+			}`,
+		);
+	}
+	if (!parts.length) return null;
+	return `Theme applied anyway. Warning: ${parts.join(", ")}. Open the palette editor to see which pairs fail.`;
 };

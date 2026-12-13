@@ -5,6 +5,7 @@
  */
 import type { ThemeState } from "~/lib/custom_theme_state";
 import type { ThemeCommands } from "~/lib/theme_context";
+import { contrastWarning } from "~/lib/theme_contrast";
 import { readThemeFile, themeFile } from "~/lib/theme_file";
 import { onlySeeded, type ThemeUpdate } from "~/lib/theme_seed_queue";
 import {
@@ -58,10 +59,16 @@ export const createThemeCommands = (
 	exportTheme: () => themeFile(read()),
 	importTheme: async (text) => {
 		const result = readThemeFile(text);
-		if ("error" in result) return result.error;
+		if ("error" in result) return { error: result.error };
 		const applied = await commit({ now: () => result.state });
-		return applied
-			? null
-			: "Could not load that theme's stylesheets. Check your connection and try again.";
+		if (!applied) {
+			return {
+				error:
+					"Could not load that theme's stylesheets. Check your connection and try again.",
+			};
+		}
+		// AAA misses warn here and still apply. Rejecting them would break the
+		// promise that an exported theme imports unchanged.
+		return { warning: contrastWarning(result.state.custom) };
 	},
 });

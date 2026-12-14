@@ -106,10 +106,9 @@ export const postEntries = {
 			"Learning Colemak DH from absolute zero: why I switched layouts, about 20 hours of practice, typing speed on Monkeytype, and pain that finally eased.",
 		date: "2023-06-11",
 		image: "/og/learning_colemak_dh.png",
-		updated: "2026-12-14",
 		tags: ["keyboard", "health"],
-		minutes: 4,
-		words: 1190,
+		minutes: 3,
+		words: 898,
 	},
 	is_nixos_the_perfect_linux_distribution_for_you: {
 		title: "Is NixOS the Perfect Linux Distribution for You",

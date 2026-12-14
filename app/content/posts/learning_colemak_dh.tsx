@@ -163,51 +163,6 @@ export default function Post() {
 				However, the choice of typing site may vary based on personal
 				preference.
 			</p>
-			<PostHeading level={2} id="colemak-dh-faq">
-				Colemak DH FAQ
-			</PostHeading>
-			<PostHeading level={3} id="how-long-until-typing-felt-normal">
-				How Long Until Typing Felt Normal?
-			</PostHeading>
-			<p>
-				In my experience, it did not feel normal quickly. Learning Colemak DH
-				felt like relearning typing entirely, because I had never typed with all
-				ten fingers before. After around 20 hours of practice I was still slower
-				than my old QWERTY speed, so budget for a slow first stretch rather than
-				a weekend.
-			</p>
-			<PostHeading level={3} id="what-did-my-typing-speed-look-like-over-time">
-				What Did My Typing Speed Look Like Over Time?
-			</PostHeading>
-			<p>
-				Before switching, I typed at around 100 WPM. After about 20 hours of
-				practice, first in daily sessions of around an hour and later 2 to 4
-				hours once a week, I reached around 65 to 70 WPM on Monkeytype using 50
-				words, all lowercase, and no punctuation. I had not caught up with my
-				previous speed at that point, and how fast you progress will depend on
-				how often you practice.
-			</p>
-			<PostHeading level={3} id="can-i-still-type-on-shared-or-public-machines">
-				Can I Still Type on Shared or Public Machines?
-			</PostHeading>
-			<p>
-				Yes, with a short warm-up. While learning, I kept using QWERTY on other
-				computers, which kept that muscle memory alive. My QWERTY speed had
-				dropped since switching to Colemak DH, but after a few minutes of
-				practice I could regain my old speed. I cannot say how it would feel if
-				I had used only Colemak DH and never touched QWERTY at all.
-			</p>
-			<PostHeading level={3} id="where-am-i-years-later">
-				Where Am I Years Later?
-			</PostHeading>
-			<p>
-				I wrote this post in 2023, after about 20 hours of practice, and at that
-				point I had not reached my previous typing speed yet. In 2023 I also
-				wrote that typing on Colemak DH felt amazing, my arm pain had
-				disappeared, and QWERTY on other machines took a few minutes to feel
-				normal again. Updating this post in 2026, I still type on Colemak DH on
-				my own machines.
-			</p>
 			<PostHeading level={2} id="conclusion">
 				Conclusion
 			</PostHeading>
@@ -260,27 +215,6 @@ export const sections: Section[] = [
 		id: "which-typing-sites-did-i-use",
 		text: "Which Typing Sites Did I Use?",
 		level: 2,
-	},
-	{ id: "colemak-dh-faq", text: "Colemak DH FAQ", level: 2 },
-	{
-		id: "how-long-until-typing-felt-normal",
-		text: "How Long Until Typing Felt Normal?",
-		level: 3,
-	},
-	{
-		id: "what-did-my-typing-speed-look-like-over-time",
-		text: "What Did My Typing Speed Look Like Over Time?",
-		level: 3,
-	},
-	{
-		id: "can-i-still-type-on-shared-or-public-machines",
-		text: "Can I Still Type on Shared or Public Machines?",
-		level: 3,
-	},
-	{
-		id: "where-am-i-years-later",
-		text: "Where Am I Years Later?",
-		level: 3,
 	},
 	{ id: "conclusion", text: "Conclusion", level: 2 },
 ];

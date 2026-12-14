@@ -8,7 +8,8 @@
 		"typecheck": "react-router typegen && tsc",
 		"test": "bun test",
 		"verify": "bun test && bun run typecheck && bun run build",
-		"contrast": "bun scripts/contrast.ts"
+		"contrast": "bun scripts/contrast.ts",
+		"og": "bun scripts/generate-og.ts"
 	},
 	"dependencies": {
 		"@react-router/node": "^8.5.4",

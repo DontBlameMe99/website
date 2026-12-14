@@ -259,12 +259,17 @@
 	color: var(--text);
 }
 
-/* A card's first row becomes its title bar, using only existing content. */
+/* A card's first row becomes its title bar, using only existing content.
+   A first row that stacks absolute layers is a media composite, not a
+   title row. Title bar padding would offset those layers from the media
+   they cover. */
 [data-style="msdos"]
 	.nb-panel
 	> :first-child:not([data-style]):not(.nb-line):not(summary):not(
 		.text-label
-	):not(:where([data-style]:not([data-style="msdos"]) *)) {
+	):not(:has(> .absolute.inset-0)):not(
+		:where([data-style]:not([data-style="msdos"]) *)
+	) {
 	margin: -1px -1px 1.25rem;
 	padding: 0.35rem 1ch;
 	border-bottom: 1px solid var(--edge);

@@ -22,7 +22,7 @@ describe("post registry", () => {
 		for (const { meta } of loaded) {
 			expect(meta.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 			expect(Number.isNaN(Date.parse(meta.date))).toBe(false);
-			if (meta.updated) {
+			if (meta.updated !== undefined) {
 				expect(meta.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 				expect(Number.isNaN(Date.parse(meta.updated))).toBe(false);
 			}

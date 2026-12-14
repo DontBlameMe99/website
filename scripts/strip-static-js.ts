@@ -4,7 +4,8 @@
  * interactive controls are the header theme toggle and, on contact, the email
  * copy button. Serving them the React entry means downloading ~138kB gzipped
  * of framework code to hydrate a static page. This script removes the
- * modulepreload links and every script from those five HTML files, reinserts
+ * modulepreload links and every script except ld+json blocks from those five
+ * HTML files, reinserts
  * the generated font preload and theme boot scripts exactly as Vite emitted
  * them (their stylesheet URL maps only exist after Vite's define replacement,
  * so regenerating them here would lose the maps), and appends small vanilla
@@ -336,6 +337,14 @@ for (const page of PAGES) {
 		const element = html.slice(start, closeEnd + 1);
 		if (element.includes(keeperMark)) keepers.push(element);
 		stripped += html.slice(cursor, start);
+		if (
+			html
+				.slice(start, openEnd + 1)
+				.toLowerCase()
+				.includes('type="application/ld+json"')
+		) {
+			stripped += element;
+		}
 		cursor = closeEnd + 1;
 	}
 	if (keepers.length !== 2) {

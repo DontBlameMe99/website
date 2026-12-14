@@ -22,6 +22,10 @@ describe("post registry", () => {
 		for (const { meta } of loaded) {
 			expect(meta.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 			expect(Number.isNaN(Date.parse(meta.date))).toBe(false);
+			if (meta.updated) {
+				expect(meta.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+				expect(Number.isNaN(Date.parse(meta.updated))).toBe(false);
+			}
 		}
 	});
 
@@ -68,6 +72,15 @@ describe("post sources", () => {
 		expect(sources.length).toBeGreaterThan(0);
 		expect(candidates.length).toBeGreaterThan(0);
 		for (const src of [...sources, ...candidates]) {
+			const file = Bun.file(
+				join(import.meta.dir, "../..", "public", decodeURIComponent(src)),
+			);
+			expect(file.size).toBeGreaterThan(0);
+		}
+		const metaImages = Object.values(postEntries).flatMap((meta) =>
+			meta.image && !/^https?:\/\//.test(meta.image) ? [meta.image] : [],
+		);
+		for (const src of metaImages) {
 			const file = Bun.file(
 				join(import.meta.dir, "../..", "public", decodeURIComponent(src)),
 			);

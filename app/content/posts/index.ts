@@ -7,6 +7,9 @@ export type PostMeta = {
 	tags: string[];
 	minutes: number;
 	words: number;
+	description?: string;
+	image?: string;
+	updated?: string;
 };
 
 export type Section = {

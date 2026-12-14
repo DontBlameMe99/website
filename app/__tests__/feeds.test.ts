@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { atom, rss, sitemap } from "../lib/feeds";
 import { posts } from "../lib/posts";
-import { PAGES } from "../lib/site";
+import { absoluteUrl } from "../lib/seo";
+import { PAGES, SITE } from "../lib/site";
 import { loader } from "../routes/feeds";
 
 // The build prerenders both feeds without validating them, so an unescaped
@@ -40,5 +41,53 @@ describe("feeds", () => {
 		expect(sitemapRes.headers.get("Content-Type")).toContain("application/xml");
 		expect(await sitemapRes.text()).toContain("<urlset");
 		expect(load("/nope.xml").status).toBe(404);
+	});
+
+	test("every item carries its description and dates, and the sitemap stamps lastmod", () => {
+		const escaped = (value: string) =>
+			value
+				.replace(/&/g, "&amp;")
+				.replace(/</g, "&lt;")
+				.replace(/>/g, "&gt;")
+				.replace(/"/g, "&quot;")
+				.replace(/'/g, "&apos;");
+
+		const rssXml = rss();
+		const atomXml = atom();
+		const sitemapXml = sitemap();
+		expect(sitemapXml).toContain(
+			'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
+		);
+
+		for (const post of posts) {
+			const text = post.description ?? SITE.description;
+			expect(rssXml).toContain(`<description>${escaped(text)}</description>`);
+			expect(atomXml).toContain(`<summary>${escaped(text)}</summary>`);
+			expect(atomXml).toContain(
+				`<published>${post.date}T12:00:00Z</published>`,
+			);
+			expect(sitemapXml).toContain(
+				`<loc>${SITE.url}/blog/${post.slug}</loc><lastmod>${post.updated ?? post.date}</lastmod>`,
+			);
+			if (post.image) {
+				expect(sitemapXml).toContain(
+					`<image:loc>${escaped(absoluteUrl(post.image))}</image:loc>`,
+				);
+			}
+		}
+
+		const newest = posts.reduce(
+			(latest, post) =>
+				(post.updated ?? post.date) > latest
+					? (post.updated ?? post.date)
+					: latest,
+			"1970-01-01",
+		);
+		expect(sitemapXml).toContain(
+			`<loc>${SITE.url}</loc><lastmod>${newest}</lastmod>`,
+		);
+		expect(sitemapXml).toContain(
+			`<loc>${SITE.url}/blog</loc><lastmod>${newest}</lastmod>`,
+		);
 	});
 });

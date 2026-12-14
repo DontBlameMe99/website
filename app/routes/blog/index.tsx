@@ -12,6 +12,7 @@ export const meta = () =>
 		title: "Writing",
 		description:
 			"Everything DontBlameMe has written down: privacy, Linux, NixOS, note taking, keyboards, and the psychology of the feed.",
+		url: "/blog",
 	});
 
 export default function BlogIndexPage() {

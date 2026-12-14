@@ -6,6 +6,7 @@ import {
 	Mail,
 	Rss,
 	Smartphone,
+	Snowflake,
 	SquareTerminal,
 } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
@@ -97,6 +98,7 @@ const PROJECT_ICONS: Record<string, Icon> = {
 	noctalia: Blocks,
 	source: GitFork,
 	tool: SquareTerminal,
+	config: Snowflake,
 };
 
 export function projectIcon(kind: string): Icon {

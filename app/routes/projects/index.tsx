@@ -8,7 +8,7 @@ export const meta = () =>
 	seo({
 		title: "Projects",
 		description:
-			"Selvage, Minecraft plugins, Typo, and the rest of what DontBlameMe builds and keeps running.",
+			"Nix dotfiles, Typo, Ranki, Selvage, Minecraft plugins, and the rest of what DontBlameMe builds and keeps running.",
 	});
 
 export default function ProjectsPage() {

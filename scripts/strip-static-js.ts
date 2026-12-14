@@ -1,15 +1,16 @@
 /**
  * Post-build pass for the pages that need no client framework on first load:
- * home, projects, contact, disclosure, and the 404 page are fully prerendered
- * HTML whose only interactive controls are the header theme toggle and, on
- * contact, the email copy button. Serving them the React entry means
+ * home, projects, contact, disclosure, the blog index, and the 404 page are
+ * fully prerendered HTML whose interactive controls are the header theme
+ * toggle, the email copy button on contact, and the post filter on the blog
+ * index. Serving them the React entry means
  * downloading ~138kB gzipped of framework code to hydrate a static page. This
  * script removes the modulepreload links and every script except ld+json
- * blocks from those five HTML files, reinserts the generated font preload
+ * blocks from those HTML files, reinserts the generated font preload
  * and boot scripts exactly as Vite emitted them (their stylesheet URL maps
  * only exist after Vite's define replacement, so regenerating them here
  * would lose the maps), and appends small vanilla scripts for the toggle
- * and, on contact, the copy control.
+ * on contact the copy control, and on the blog index the filter.
  *
  * Blog posts get the same treatment with one difference: their text is
  * static, but their figures are interactive, so the post pages keep every
@@ -38,6 +39,7 @@ const PAGES = [
 	"projects/index.html",
 	"contact/index.html",
 	"disclosure/index.html",
+	"blog/index.html",
 	"404/index.html",
 ];
 
@@ -337,6 +339,267 @@ const copyScript = `
 	})();
 </script>`;
 
+// Mirrors use_blog_filters.ts on the blog index: URL params are the state,
+// the query matches titles plus tag substrings, the tag matches exactly, and
+// the sort toggle flips the date order. Typing replaces the URL entry while
+// every other action pushes one, same as the React version.
+const blogFilterScript = `
+<script>
+	(function () {
+		var search = document.querySelector("search");
+		if (!search) return;
+		var input = search.querySelector('input[type="search"]');
+		var clearBtn = search.querySelector('button[aria-label="Clear filter"]');
+		var sortBtn = search.querySelector(
+			'button[aria-label="Newest first"], button[aria-label="Oldest first"]',
+		);
+		var status = search.querySelector('[role="status"]');
+		var countEl = search.querySelector(".count-in");
+		var chips = Array.prototype.slice.call(
+			search.querySelectorAll("button[data-filter]"),
+		);
+		var row = chips.length ? chips[0].parentElement : null;
+		var empty = document.querySelector("[data-blog-empty]");
+		var resetBtn = empty ? empty.querySelector("[data-blog-reset]") : null;
+		if (!input || !empty || !row) return;
+		var cards = Array.prototype.slice.call(
+			document.querySelectorAll("li[data-order]"),
+		);
+		var results = cards.length ? cards[0].closest("ul") : null;
+		if (!results) return;
+		var total = cards.length;
+		var settleTimer = null;
+		var readState = function () {
+			var params = new URLSearchParams(location.search);
+			return {
+				q: params.get("q") || "",
+				tag: params.get("tag"),
+				oldest: params.get("sort") === "old",
+			};
+		};
+		var writeParams = function (changes, replace) {
+			var params = new URLSearchParams(location.search);
+			Object.keys(changes).forEach(function (key) {
+				var value = changes[key];
+				if (value) params.set(key, value);
+				else params.delete(key);
+			});
+			var query = params.toString();
+			var url = location.pathname + (query ? "?" + query : "");
+			if (replace) history.replaceState(null, "", url);
+			else history.pushState(null, "", url);
+		};
+		var syncDecorations = function () {
+			var style = document.documentElement.dataset.style;
+			var selected = null;
+			chips.forEach(function (chip) {
+				if (chip.getAttribute("aria-pressed") === "true") selected = chip;
+			});
+			var pill = row.querySelector(".filter-pill");
+			if (style === "material") {
+				if (!pill) {
+					pill = document.createElement("span");
+					pill.className = "filter-pill";
+					pill.setAttribute("aria-hidden", "true");
+					row.insertBefore(pill, row.firstChild);
+				}
+				if (selected) {
+					var rowBox = row.getBoundingClientRect();
+					var chipBox = selected.getBoundingClientRect();
+					pill.style.transform =
+						"translate(" +
+						(chipBox.left - rowBox.left) +
+						"px, " +
+						(chipBox.top - rowBox.top) +
+						"px)";
+					pill.style.width = chipBox.width + "px";
+					pill.style.height = chipBox.height + "px";
+					pill.style.opacity = "1";
+				} else {
+					pill.style.opacity = "0";
+				}
+			} else if (pill) {
+				pill.remove();
+			}
+			var marker = row.querySelector(".glass-marker");
+			var clearMarker = function () {
+				[
+					"--marker-left",
+					"--marker-top",
+					"--marker-width",
+					"--marker-height",
+					"--marker-opacity",
+				].forEach(function (name) {
+					row.style.removeProperty(name);
+				});
+			};
+			if (style === "glassmorphism") {
+				row.classList.add("glass-marker-scope");
+				if (!marker) {
+					marker = document.createElement("span");
+					marker.className = "glass-marker";
+					marker.setAttribute("aria-hidden", "true");
+					row.insertBefore(marker, row.firstChild);
+				}
+				if (selected) {
+					var scopeBox = row.getBoundingClientRect();
+					var activeBox = selected.getBoundingClientRect();
+					row.style.setProperty(
+						"--marker-left",
+						activeBox.left - scopeBox.left + "px",
+					);
+					row.style.setProperty(
+						"--marker-top",
+						activeBox.top - scopeBox.top + "px",
+					);
+					row.style.setProperty("--marker-width", activeBox.width + "px");
+					row.style.setProperty("--marker-height", activeBox.height + "px");
+					row.style.setProperty("--marker-opacity", "1");
+				} else {
+					clearMarker();
+				}
+			} else {
+				row.classList.remove("glass-marker-scope");
+				if (marker) marker.remove();
+				clearMarker();
+			}
+		};
+		var apply = function () {
+			var state = readState();
+			var needle = state.q.trim().toLowerCase();
+			var sorted = cards.slice().sort(function (a, b) {
+				return Number(b.dataset.order) - Number(a.dataset.order);
+			});
+			if (state.oldest) sorted.reverse();
+			var orderChanged = sorted.some(function (card, index) {
+				return results.children[index] !== card;
+			});
+			if (orderChanged) {
+				sorted.forEach(function (card) {
+					results.appendChild(card);
+				});
+			}
+			var shown = 0;
+			cards.forEach(function (card) {
+				var tags = (card.dataset.tags || "").split(" ").filter(Boolean);
+				var matchesTag = !state.tag || tags.indexOf(state.tag) > -1;
+				var matchesQuery =
+					!needle ||
+					(card.dataset.title || "").toLowerCase().indexOf(needle) > -1 ||
+					tags.some(function (value) {
+						return value.indexOf(needle) > -1;
+					});
+				var show = matchesTag && matchesQuery;
+				card.style.display = show ? "" : "none";
+				card.hidden = !show;
+				if (show) shown++;
+			});
+			var isEmpty = shown === 0;
+			results.style.display = isEmpty ? "none" : "";
+			results.hidden = isEmpty;
+			empty.style.display = isEmpty ? "" : "none";
+			empty.hidden = !isEmpty;
+			if (input.value !== state.q) input.value = state.q;
+			if (clearBtn) {
+				clearBtn.disabled = !state.q;
+				clearBtn.tabIndex = state.q ? 0 : -1;
+				clearBtn.classList.toggle("pointer-events-none", !state.q);
+				clearBtn.classList.toggle("opacity-0", !state.q);
+			}
+			if (countEl && countEl.textContent !== String(shown)) {
+				countEl.textContent = String(shown);
+				countEl.classList.remove("count-in");
+				void countEl.offsetWidth;
+				countEl.classList.add("count-in");
+			}
+			if (status) {
+				var message = "Showing " + shown + " of " + total + " posts";
+				if (settleTimer) clearTimeout(settleTimer);
+				settleTimer = setTimeout(function () {
+					if (status.textContent !== message) status.textContent = message;
+				}, 500);
+			}
+			chips.forEach(function (chip) {
+				var label = chip.getAttribute("data-filter");
+				var selected =
+					label === "All" ? state.tag === null : state.tag === label;
+				chip.setAttribute("aria-pressed", String(selected));
+				chip.classList.toggle("nb-accent", selected);
+				chip.classList.toggle("text-subtext0", !selected);
+				chip.classList.toggle("hover:bg-surface0", !selected);
+				chip.classList.toggle("hover:text-text", !selected);
+			});
+			if (sortBtn) {
+				sortBtn.setAttribute(
+					"aria-label",
+					state.oldest ? "Oldest first" : "Newest first",
+				);
+				var icon = sortBtn.querySelector("svg");
+				if (icon) icon.classList.toggle("rotate-180", state.oldest);
+				for (var i = 0; i < sortBtn.childNodes.length; i++) {
+					if (sortBtn.childNodes[i].nodeType === 3) {
+						sortBtn.childNodes[i].textContent = state.oldest
+							? "Oldest"
+							: "Newest";
+					}
+				}
+			}
+			syncDecorations();
+		};
+		input.addEventListener("input", function () {
+			writeParams({ q: input.value }, true);
+			apply();
+		});
+		if (clearBtn) {
+			clearBtn.addEventListener("click", function () {
+				writeParams({ q: null });
+				apply();
+			});
+		}
+		if (sortBtn) {
+			sortBtn.addEventListener("click", function () {
+				var current = new URLSearchParams(location.search);
+				writeParams({ sort: current.get("sort") === "old" ? null : "old" });
+				apply();
+			});
+		}
+		chips.forEach(function (chip) {
+			chip.addEventListener("click", function () {
+				var label = chip.getAttribute("data-filter");
+				if (label === "All") {
+					writeParams({ tag: null });
+				} else {
+					var current = new URLSearchParams(location.search);
+					writeParams({ tag: current.get("tag") === label ? null : label });
+				}
+				apply();
+			});
+		});
+		if (resetBtn) {
+			resetBtn.addEventListener("click", function () {
+				history.pushState(null, "", location.pathname);
+				apply();
+			});
+		}
+		window.addEventListener("popstate", apply);
+		if (typeof ResizeObserver !== "undefined") {
+			var decorationObserver = new ResizeObserver(syncDecorations);
+			decorationObserver.observe(row);
+			chips.forEach(function (chip) {
+				decorationObserver.observe(chip);
+			});
+		}
+		var observer = new MutationObserver(function () {
+			syncDecorations();
+		});
+		observer.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ["data-style"],
+		});
+		apply();
+	})();
+</script>`;
+
 // Deferred hydration for post pages. Replays the page's own module entry
 // script (route registration plus the entry import) on first engagement.
 // The vanilla copy handler mirrors CopyControl in the code block (1500ms
@@ -624,6 +887,8 @@ for (const { page, post } of ALL_PAGES) {
 		extras = lazyHydrationScriptFor(moduleCode) + toggleScriptFor(schemeUrls);
 	} else if (page === "contact/index.html") {
 		extras = toggleScriptFor(schemeUrls) + copyScript;
+	} else if (page === "blog/index.html") {
+		extras = toggleScriptFor(schemeUrls) + blogFilterScript;
 	} else {
 		extras = toggleScriptFor(schemeUrls);
 	}

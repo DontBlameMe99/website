@@ -60,6 +60,24 @@ export default function BlogIndexPage() {
 			</search>
 
 			<PostResults posts={filtered} onReset={reset} />
+
+			{/* Static companion to the empty result panel in PostResults: the
+			    stripped blog page shows this one from its vanilla filter. */}
+			<div
+				className="mt-12 nb-panel p-8"
+				data-blog-empty
+				hidden
+				style={{ display: "none" }}
+			>
+				<p className="text-sm text-subtext0">Nothing matches that filter.</p>
+				<button
+					type="button"
+					data-blog-reset
+					className="nb-button nb-accent mt-4"
+				>
+					Reset it
+				</button>
+			</div>
 		</div>
 	);
 }

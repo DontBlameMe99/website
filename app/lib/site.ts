@@ -52,7 +52,7 @@ export const PROJECTS = [
 		name: "Typo",
 		blurb:
 			"Typst notes in a plain folder on Android. Search, edit, read the PDF.",
-		href: "https://github.com/DontBlameMeDev/typo",
+		href: "https://github.com/DontBlameMe99/typo",
 		icon: "/images/projects/typo.webp",
 		accent: "lavender",
 		kind: "android",
@@ -68,7 +68,7 @@ export const PROJECTS = [
 	{
 		name: "Timed",
 		blurb: "Countdown timers you start from the Noctalia bar or launcher.",
-		href: "https://github.com/DontBlameMeDev/timed",
+		href: "https://github.com/DontBlameMe99/timed",
 		icon: "/images/projects/timed.webp",
 		accent: "mauve",
 		kind: "noctalia",
@@ -79,6 +79,7 @@ export const PAGES = [
 	"/",
 	"/blog",
 	"/projects",
+	"/about",
 	"/contact",
 	"/disclosure",
 	"/theme",
@@ -88,6 +89,7 @@ export const NAV = [
 	{ label: "Home", to: "/" },
 	{ label: "Blog", to: "/blog" },
 	{ label: "Projects", to: "/projects" },
+	{ label: "About", to: "/about" },
 	{ label: "Contact", to: "/contact" },
 	{ label: "Theme", to: "/theme" },
 ] as const;

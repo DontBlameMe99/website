@@ -1,7 +1,7 @@
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { seo } from "~/lib/seo";
-import { CONTACT, SITE } from "~/lib/site";
+import { SITE } from "~/lib/site";
 import { ProjectsRail } from "./projects_rail";
 import { WritingList } from "./writing_list";
 
@@ -33,10 +33,9 @@ export default function HomePage() {
 						<Link to="/projects" prefetch="intent" className="nb-button">
 							Projects
 						</Link>
-						<a href={`mailto:${CONTACT.email}`} className="nb-button">
-							<Mail aria-hidden="true" className="icon-tilt size-4" />
-							Email
-						</a>
+						<Link to="/about" prefetch="intent" className="nb-button">
+							About
+						</Link>
 					</div>
 				</div>
 			</header>

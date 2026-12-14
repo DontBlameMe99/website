@@ -12,6 +12,7 @@ export default [
 	route("contact", "routes/contact/index.tsx"),
 	route("disclosure", "routes/disclosure/index.tsx"),
 	route("theme", "routes/theme/index.tsx"),
+	route("about", "routes/about/index.tsx"),
 	route("rss.xml", "routes/feeds.ts", { id: "rss" }),
 	route("atom.xml", "routes/feeds.ts", { id: "atom" }),
 	route("sitemap.xml", "routes/feeds.ts", { id: "sitemap" }),

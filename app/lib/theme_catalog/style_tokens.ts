@@ -510,12 +510,9 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--fut-scan": "color-mix(in srgb, var(--accent-surface) 12%, transparent)",
 		"--fut-mesh":
 			"conic-gradient( from 90deg, var(--fut-dot) 0 25%, transparent 0 50%, var(--fut-dot) 0 75%, transparent 0 )",
-		"--fut-grid":
-			"linear-gradient(90deg, var(--fut-line) 1px, transparent 1px)",
 		"--fut-ticks":
 			"repeating-linear-gradient( 90deg, var(--fut-line) 0 1px, transparent 1px 6px )",
-		"--panel-image":
-			"linear-gradient(180deg, var(--fut-strip), transparent), var(--fut-grid)",
+		"--panel-image": "linear-gradient(180deg, var(--fut-strip), transparent)",
 		"--well-image": "linear-gradient(transparent, transparent)",
 		"--plain-image": "linear-gradient(transparent, transparent)",
 		"--button-image":

@@ -37,9 +37,7 @@
 	:is(.nb-panel, .nb-well, .nb-fill, .nb-button, .nb-chip, .nb-input):not(
 		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
 	) {
-	background-size:
-		100% 6px,
-		24px 24px;
+	background-size: 100% 6px;
 }
 
 [data-style="futuristic"]
@@ -59,7 +57,7 @@
 	.nb-well:not(
 		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
 	) {
-	background-repeat: no-repeat, repeat;
+	background-repeat: no-repeat;
 }
 
 [data-style="futuristic"]
@@ -135,8 +133,10 @@
 
 [data-style="futuristic"] header.nb-chrome nav a[aria-current="page"] {
 	color: var(--text);
+	/* The active link already carries the shared text underline. This inset
+	   edge is the one marker, so the text decoration comes off. */
+	text-decoration: none;
 	box-shadow: inset 0 -2px 0 var(--accent-surface);
-	text-decoration-color: var(--accent-surface);
 }
 
 [data-style="futuristic"] .nav-link::after {
@@ -168,46 +168,13 @@
 }
 
 /* --- masthead ------------------------------------------------------------ */
-/* The masthead is a framed readout with a calibrated rule under its index. */
+/* The masthead keeps only the shared top rule. No frame, no rule under the
+   index row: both read as stray lines across the section. */
+
 [data-style="futuristic"]
-.page-window:not(
+:is(.text-label, .text-meta, .prose-dbm figcaption):not(
 	[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
 ) {
-	position: relative;
-	isolation: isolate;
-	box-shadow:
-		inset 0 0 0 1px color-mix(in srgb, var(--accent-surface) 16%, transparent),
-		var(--shadow-hard);
-}
-
-[data-style="futuristic"]
-	.page-window
-	> div:first-child:not(
-		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	) {
-	position: relative;
-	padding-bottom: 0.85rem;
-	border-bottom: var(--bw) solid var(--fut-line);
-}
-
-[data-style="futuristic"]
-	.page-window
-	> div:first-child:not(
-		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	)::after {
-	content: "";
-	position: absolute;
-	left: 0;
-	bottom: -1px;
-	width: 5rem;
-	height: 1px;
-	background: var(--accent-surface);
-}
-
-[data-style="futuristic"]
-	:is(.text-label, .text-meta, .prose-dbm figcaption):not(
-		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	) {
 	font-family: var(--font-mono);
 	font-variant-numeric: tabular-nums lining-nums;
 }
@@ -268,13 +235,16 @@
 }
 
 /* --- cards --------------------------------------------------------------- */
-/* Data cards are squared panels with corner brackets and one sweep on hover. */
+/* Data cards are squared panels with one sweep on hover. The panel border is
+   the only edge: no offset shadow and no corner brackets drawn over it, since
+   both read as a second colored border against the real one. */
 [data-style="futuristic"]
 .nb-panel:not(
 	[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
 ) {
 	position: relative;
 	isolation: isolate;
+	box-shadow: none;
 }
 
 [data-style="futuristic"]
@@ -282,35 +252,6 @@
 		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
 	) {
 	overflow: hidden;
-}
-
-[data-style="futuristic"]
-	.nb-panel:not(
-		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	)::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background:
-		linear-gradient(var(--fut-frame), var(--fut-frame)) left top / 12px 1px
-		no-repeat,
-		linear-gradient(var(--fut-frame), var(--fut-frame)) left top / 1px 12px
-		no-repeat,
-		linear-gradient(var(--fut-frame), var(--fut-frame)) right top / 12px 1px
-		no-repeat,
-		linear-gradient(var(--fut-frame), var(--fut-frame)) right top / 1px 12px
-		no-repeat,
-		linear-gradient(var(--fut-frame), var(--fut-frame)) left bottom / 12px 1px
-		no-repeat,
-		linear-gradient(var(--fut-frame), var(--fut-frame)) left bottom / 1px 12px
-		no-repeat,
-		linear-gradient(var(--fut-frame), var(--fut-frame)) right bottom / 12px 1px
-		no-repeat,
-		linear-gradient(var(--fut-frame), var(--fut-frame)) right bottom / 1px 12px
-		no-repeat;
-	opacity: 0.85;
-	pointer-events: none;
 }
 
 [data-style="futuristic"]
@@ -431,7 +372,7 @@
 	background: currentColor;
 }
 
-/* A choice card's pseudos already carry its brackets and sweep, so its lamp
+/* A choice card's sweep rides its ::after, so its lamp
    rides the panel image in the padding gutter instead. */
 [data-style="futuristic"]
 button.nb-panel[aria-pressed="true"]:not(
@@ -441,13 +382,11 @@ button.nb-panel[aria-pressed="true"]:not(
 		linear-gradient(currentColor, currentColor), var(--panel-image);
 	background-size:
 		6px 6px,
-		100% 6px,
-		24px 24px;
+		100% 6px;
 	background-position:
 		0.75rem 0.75rem,
-		left top,
 		left top;
-	background-repeat: no-repeat, no-repeat, repeat;
+	background-repeat: no-repeat;
 }
 
 [data-style="futuristic"]

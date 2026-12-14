@@ -9,6 +9,7 @@ const KIND = {
 	plugin: "Minecraft plugin",
 	tool: "CLI tool",
 	noctalia: "Noctalia plugin",
+	config: "Dotfiles",
 } as const;
 
 type Project = (typeof PROJECTS)[number];
@@ -29,7 +30,7 @@ export function ProjectCard({ project }: { project: Project }) {
 			>
 				<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
 					<div className="flex min-w-0 items-center gap-3">
-						<span className="block size-10 shrink-0 overflow-hidden nb-line nb-fill">
+						<span className="block size-10 shrink-0 overflow-hidden nb-line nb-fill nb-tile">
 							<img
 								src={project.icon}
 								alt=""

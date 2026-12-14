@@ -188,7 +188,7 @@ export const LIGHT_SCHEME_TOKENS = schemeTokens("light", {
 		lavender: "#444a6b",
 		text: "#3d484e",
 		"subtext1-base": "#3d484e",
-		"subtext0-base": "#3f494f",
+		"subtext0-base": "#343c41",
 		"overlay2-base": "#3d474d",
 		"overlay1-base": "#40494f",
 		overlay0: "#414a4e",

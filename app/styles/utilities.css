@@ -174,6 +174,21 @@ html.light .portrait-flashlight {
 	background-image: var(--plain-image);
 }
 
+/* A small inset tile takes the well radius, so a style's roundness reaches
+   small boxes and not just panels. Its fill sits one step from the panel
+   base: surface0 is darker than base in light schemes and lighter in dark
+   ones, so the tile reads as its own background either way. */
+@utility nb-tile {
+	border-radius: var(--well-radius);
+}
+
+/* Unlayered and doubled like nb-accent below, so this fill beats the plain
+   fill it sits on. A style sheet that paints its own tile, Glass and Material
+   included, outranks it on specificity and keeps its fill and radius. */
+.nb-tile.nb-tile {
+	background-color: var(--surface0);
+}
+
 /* A panel that sits on the recessed tone instead of the page base. */
 @utility nb-well {
 	border: var(--well-edge);

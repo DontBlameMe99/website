@@ -122,8 +122,10 @@ export async function prepareJob(
 			if (Object.keys(main).some((key) => key.startsWith("__reactFiber$"))) return true;
 			// Static pages ship no module entry (scripts/strip-static-js.ts), so
 			// there is nothing to hydrate: main present with no module script
-			// means the boot script alone painted the theme.
-			return !document.querySelector('script[type="module"]');
+			// means the boot script alone painted the theme. Lazy post pages
+			// keep inert lazy-modulepreload links until their loader replays
+			// the entry, so their presence means hydration is still pending.
+			return !document.querySelector('script[type="module"],link[rel="lazy-modulepreload"]');
 		};
 		for (let i = 0; i < ${HYDRATION_POLLS}; i++) {
 			if (applied() && sheetsReady() && hydrated()) return true;

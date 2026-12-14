@@ -1,15 +1,27 @@
 /**
- * Post-build pass for the pages that need no client framework: home, projects,
- * contact, disclosure, and the 404 page are fully prerendered HTML whose only
- * interactive controls are the header theme toggle and, on contact, the email
- * copy button. Serving them the React entry means downloading ~138kB gzipped
- * of framework code to hydrate a static page. This script removes the
- * modulepreload links and every script except ld+json blocks from those five
- * HTML files, reinserts
- * the generated font preload and theme boot scripts exactly as Vite emitted
- * them (their stylesheet URL maps only exist after Vite's define replacement,
- * so regenerating them here would lose the maps), and appends small vanilla
- * scripts for the toggle and, on contact, the copy control.
+ * Post-build pass for the pages that need no client framework on first load:
+ * home, projects, contact, disclosure, and the 404 page are fully prerendered
+ * HTML whose only interactive controls are the header theme toggle and, on
+ * contact, the email copy button. Serving them the React entry means
+ * downloading ~138kB gzipped of framework code to hydrate a static page. This
+ * script removes the modulepreload links and every script except ld+json
+ * blocks from those five HTML files, reinserts the generated font preload
+ * and boot scripts exactly as Vite emitted them (their stylesheet URL maps
+ * only exist after Vite's define replacement, so regenerating them here
+ * would lose the maps), and appends small vanilla scripts for the toggle
+ * and, on contact, the copy control.
+ *
+ * Blog posts get the same treatment with one difference: their text is
+ * static, but their figures are interactive, so the post pages keep every
+ * script in its original position and defer only the module entry script.
+ * The modulepreload links and the entry script element stay in the file in
+ * inert form (a rel the browser ignores, a script type it will not run),
+ * because React expects that Scripts output to be in the DOM when it
+ * hydrates. A small loader restores the links and replays the entry module
+ * on the first of: an interactive host approaching the viewport, browser
+ * idle after load, or the first pointer or keyboard interaction. Vanilla
+ * handlers cover the theme toggle and the code copy buttons until hydration
+ * attaches the React ones.
  *
  * Client-side navigation from a React page to one of these routes still
  * loads the route module through React Router as before. The dev server is
@@ -17,6 +29,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { postSlugs } from "../app/content/posts";
 import { CONTACT } from "../app/lib/site";
 import { SCHEMES, STORAGE_KEYS } from "../app/lib/themes";
 
@@ -28,11 +41,21 @@ const PAGES = [
 	"404/index.html",
 ];
 
+const POST_PAGES = postSlugs.map((slug) => `blog/${slug}/index.html`);
+const ALL_PAGES = [
+	...PAGES.map((page) => ({ page, post: false })),
+	...POST_PAGES.map((page) => ({ page, post: true })),
+];
+
 const toggleScriptFor = (schemeUrls: Record<string, string>) => `
 <script>
 	(function () {
 		var btn = document.querySelector('button[aria-label^="Switch to"]');
 		if (!btn || !window.__dbmBoot) return;
+		var hydrated = function () {
+			var main = document.querySelector("#main-content");
+			return !!main && Object.keys(main).some(function (k) { return k.indexOf("__reactFiber$") === 0; });
+		};
 		var root = document.documentElement;
 		var themeKeys = ${JSON.stringify(Object.values(STORAGE_KEYS))};
 		var schemeUrls = ${JSON.stringify(schemeUrls)};
@@ -69,7 +92,7 @@ const toggleScriptFor = (schemeUrls: Record<string, string>) => `
 		var pill = null;
 		var marker = null;
 		var syncMarkers = function () {
-			if (!nav) return;
+			if (!nav || hydrated()) return;
 			var style = root.dataset.style;
 			var active = nav.querySelector('a[aria-current="page"]');
 			if (style === "material") {
@@ -181,10 +204,12 @@ const toggleScriptFor = (schemeUrls: Record<string, string>) => `
 		}
 		btn.addEventListener("click", function () {
 			var next = root.classList.contains("dark") ? "light" : "dark";
+			if (hydrated()) return;
 			// Wait for the target scheme sheet before flipping anything: a
 			// failed request leaves mode, label, and storage unchanged.
 			whenSchemeReady(targetSchemeFor(next), function (ok) {
 				if (!ok) return;
+				if (hydrated()) return;
 				window.__dbmModeOverride = next;
 				try { localStorage.setItem(${JSON.stringify(STORAGE_KEYS.mode)}, next); } catch (e) {}
 				applyBoot();
@@ -192,11 +217,13 @@ const toggleScriptFor = (schemeUrls: Record<string, string>) => `
 		});
 		window.addEventListener("storage", function (event) {
 			if (event.key !== null && themeKeys.indexOf(event.key) === -1) return;
+			if (hydrated()) return;
 			window.__dbmModeOverride = null;
 			applyBoot();
 		});
 		var preference = window.matchMedia("(prefers-color-scheme: light)");
 		preference.addEventListener("change", function (event) {
+			if (hydrated()) return;
 			var stored = null;
 			try { stored = localStorage.getItem(${JSON.stringify(STORAGE_KEYS.mode)}); } catch (e) {}
 			if (stored === "light" || stored === "dark") return;
@@ -214,6 +241,7 @@ const toggleScriptFor = (schemeUrls: Record<string, string>) => `
 			var ticking = false;
 			var updateBar = function () {
 				ticking = false;
+				if (hydrated()) return;
 				var range = root.scrollHeight - root.clientHeight;
 				var progress =
 					range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
@@ -309,16 +337,207 @@ const copyScript = `
 	})();
 </script>`;
 
-for (const page of PAGES) {
+// Deferred hydration for post pages. Replays the page's own module entry
+// script (route registration plus the entry import) on first engagement.
+// The vanilla copy handler mirrors CopyControl in the code block (1500ms
+// reset, same messages) and defers the replay until its Copied state resets,
+// so React hydrates against the server DOM. It stays inert after hydration
+// by checking for React's fiber key instead of trusting a flag.
+const lazyHydrationScriptFor = (moduleCode: string) => `
+<script>
+	(function () {
+		if (document.currentScript) document.currentScript.remove();
+		var CODE = ${JSON.stringify(moduleCode).replace(/<\/script/gi, "<\\/script")};
+		var started = false;
+		var wantStart = false;
+		var copyPending = 0;
+		var observer = null;
+		var idleHandle = 0;
+		var idleIsRic = false;
+		var pollId = 0;
+		var lastAnnouncement = "";
+		var themeBtn = document.querySelector('button[aria-label^="Switch to"]');
+		var themeLabel = themeBtn ? themeBtn.getAttribute("aria-label") : null;
+		var themeTitle = themeBtn ? themeBtn.getAttribute("title") : null;
+		var metas = document.querySelectorAll('meta[name="theme-color"]');
+		var metaContents = [];
+		metas.forEach(function (m) { metaContents.push(m.content); });
+		var bar = document.querySelector(".scroll-progress");
+		var barStyle = bar ? bar.getAttribute("style") : null;
+		var nav = document.querySelector('nav[aria-label="Primary"]');
+		var hydrated = function (el) {
+			var main = document.querySelector("#main-content");
+			if (main && Object.keys(main).some(function (k) { return k.indexOf("__reactFiber$") === 0; })) return true;
+			return !!(el && Object.keys(el).some(function (k) { return k.indexOf("__reactFiber$") === 0; }));
+		};
+		var restoreChrome = function () {
+			if (themeBtn) {
+				if (themeLabel !== null) themeBtn.setAttribute("aria-label", themeLabel);
+				if (themeTitle !== null) themeBtn.setAttribute("title", themeTitle);
+			}
+			metas.forEach(function (m, i) { m.content = metaContents[i]; });
+			if (bar) {
+				if (barStyle === null) bar.removeAttribute("style");
+				else bar.setAttribute("style", barStyle);
+			}
+			if (nav) nav.querySelectorAll(".nav-pill,.glass-marker").forEach(function (el) { el.remove(); });
+		};
+		var detachTriggers = function () {
+			if (observer) observer.disconnect();
+			if (idleIsRic && typeof cancelIdleCallback !== "undefined") cancelIdleCallback(idleHandle);
+			else if (idleHandle) clearTimeout(idleHandle);
+			window.removeEventListener("load", scheduleIdle);
+			["pointerdown", "keydown", "touchstart", "wheel"].forEach(function (type) {
+				window.removeEventListener(type, onInteract);
+			});
+		};
+		var begin = function () {
+			if (!wantStart || started || copyPending > 0) return;
+			started = true;
+			detachTriggers();
+			restoreChrome();
+			document.querySelectorAll('link[rel="lazy-modulepreload"]').forEach(function (el) { el.rel = "modulepreload"; });
+			var s = document.createElement("script");
+			s.type = "module";
+			s.textContent = CODE;
+			document.body.appendChild(s);
+			pollId = setInterval(function () {
+				if (hydrated(null)) {
+					clearInterval(pollId);
+					document.removeEventListener("click", onCopy, true);
+				}
+			}, 100);
+			setTimeout(function () { clearInterval(pollId); }, 30000);
+		};
+		var requestStart = function () { wantStart = true; begin(); };
+		var scheduleIdle = function () {
+			if (started || idleHandle) return;
+			if (typeof requestIdleCallback !== "undefined") {
+				idleIsRic = true;
+				idleHandle = requestIdleCallback(function () { requestStart(); }, { timeout: 3000 });
+			} else {
+				idleHandle = setTimeout(function () { requestStart(); }, 3000);
+			}
+		};
+		var onInteract = function (event) {
+			var t = event.target;
+			if (t && t.closest && (t.closest(".code-block__copy") || t.closest('button[aria-label^="Switch to"]'))) return;
+			requestStart();
+		};
+		var copyStates = new Map();
+		var onCopy = function (event) {
+			if (hydrated(null)) return;
+			var t = event.target;
+			var btn = t && t.closest ? t.closest(".code-block__copy") : null;
+			if (!btn) return;
+			var block = btn.closest(".code-block");
+			var codeEl = block ? block.querySelector("pre code") : null;
+			var text = codeEl ? codeEl.textContent : "";
+			var st = copyStates.get(btn);
+			if (!st) {
+				var labelNode = null;
+				for (var i = 0; i < btn.childNodes.length; i++) {
+					if (btn.childNodes[i].nodeType === 3) labelNode = btn.childNodes[i];
+				}
+				st = {
+					attempt: 0,
+					timer: null,
+					pending: false,
+					labelNode: labelNode,
+					status: btn.nextElementSibling,
+					icon: btn.querySelector(".copy-state"),
+					aria0: btn.getAttribute("aria-label") || "",
+				};
+				copyStates.set(btn, st);
+			}
+			var mine = ++st.attempt;
+			if (st.timer) clearTimeout(st.timer);
+			if (!st.pending) { st.pending = true; copyPending++; }
+			wantStart = true;
+			var paint = function (state) {
+				var label = state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : "Copy";
+				if (st.labelNode) st.labelNode.textContent = label;
+				var suffix = st.aria0.replace(/^(Copy failed|Copied|Copy) /, "");
+				btn.setAttribute("aria-label", suffix ? label + " " + suffix : label);
+				if (state === "copied") btn.setAttribute("data-copied", "");
+				else btn.removeAttribute("data-copied");
+				if (st.icon) st.icon.setAttribute("data-copied", state === "copied" ? "true" : "false");
+				if (st.status) {
+					var message =
+						state === "copied"
+							? "Code copied to the clipboard"
+							: state === "failed"
+								? "Could not copy. Select the code instead."
+								: "";
+					if (!message) {
+						st.status.textContent = "";
+					} else {
+						var announce = message === lastAnnouncement ? message + "\\u00a0" : message;
+						lastAnnouncement = message;
+						requestAnimationFrame(function () { st.status.textContent = announce; });
+					}
+				}
+			};
+			var settle = function (state) {
+				if (mine !== st.attempt) return;
+				if (hydrated(btn) || started) {
+					st.pending = false;
+					copyPending--;
+					begin();
+					return;
+				}
+				paint(state);
+				st.timer = setTimeout(function () {
+					if (mine !== st.attempt) return;
+					if (!hydrated(btn)) paint("idle");
+					st.pending = false;
+					copyPending--;
+					begin();
+				}, 1500);
+			};
+			Promise.resolve()
+				.then(function () { return navigator.clipboard.writeText(text); })
+				.then(
+					function () { settle("copied"); },
+					function () { settle("failed"); },
+				);
+		};
+		if (typeof IntersectionObserver !== "undefined") {
+			var hosts = document.querySelectorAll('article figure, article input[type="range"], article button');
+			if (hosts.length) {
+				observer = new IntersectionObserver(
+					function (entries) {
+						if (entries.some(function (e) { return e.isIntersecting; })) requestStart();
+					},
+					{ rootMargin: "400px" },
+				);
+				hosts.forEach(function (h) { observer.observe(h); });
+			}
+		}
+		["pointerdown", "keydown", "touchstart", "wheel"].forEach(function (type) {
+			window.addEventListener(type, onInteract, { passive: true });
+		});
+		document.addEventListener("click", onCopy, true);
+		if (document.readyState === "complete") scheduleIdle();
+		else window.addEventListener("load", scheduleIdle);
+	})();
+</script>`;
+for (const { page, post } of ALL_PAGES) {
 	const path = resolve(process.cwd(), "build/client", page);
 	let html = readFileSync(path, "utf8");
 	const before = html.length;
-	html = html.replace(/<link\b[^>]*\brel="modulepreload"[^>]*\/?>/gi, "");
+	html = post
+		? html.replace(/\brel="modulepreload"/gi, 'rel="lazy-modulepreload"')
+		: html.replace(/<link\b[^>]*\brel="modulepreload"[^>]*\/?>/gi, "");
 	// Remove every script element by scanning tag boundaries on a lowercased
 	// copy, keeping the generated font preload and boot scripts verbatim.
+	// Post pages keep every script in place except the module entry, which
+	// the deferred loader replays (kept inert in the file, see header).
 	const keeperMark = JSON.stringify(STORAGE_KEYS.style);
 	const lower = html.toLowerCase();
 	const keepers: string[] = [];
+	let moduleCode = "";
+	let moduleCount = 0;
 	let stripped = "";
 	let cursor = 0;
 	for (;;) {
@@ -335,15 +554,29 @@ for (const page of PAGES) {
 			break;
 		}
 		const element = html.slice(start, closeEnd + 1);
-		if (element.includes(keeperMark)) keepers.push(element);
-		stripped += html.slice(cursor, start);
-		if (
-			html
-				.slice(start, openEnd + 1)
-				.toLowerCase()
-				.includes('type="application/ld+json"')
-		) {
-			stripped += element;
+		const openingTag = html.slice(start, openEnd + 1);
+		const isLdJson = openingTag
+			.toLowerCase()
+			.includes('type="application/ld+json"');
+		if (/type\s*=\s*"module"/i.test(openingTag)) {
+			moduleCount++;
+			moduleCode = html.slice(openEnd + 1, closeStart);
+			stripped += html.slice(cursor, start);
+			if (post)
+				stripped += element.replace(
+					/type\s*=\s*"module"/i,
+					'type="text/plain"',
+				);
+		} else if (element.includes(keeperMark)) {
+			keepers.push(element);
+			stripped += post
+				? html.slice(cursor, closeEnd + 1)
+				: html.slice(cursor, start);
+		} else if (post) {
+			stripped += html.slice(cursor, closeEnd + 1);
+		} else {
+			stripped += html.slice(cursor, start);
+			if (isLdJson) stripped += element;
 		}
 		cursor = closeEnd + 1;
 	}
@@ -352,10 +585,17 @@ for (const page of PAGES) {
 			`strip-static-js: expected font and boot scripts in ${page}, found ${keepers.length}`,
 		);
 	}
-	html = stripped.replace(
-		/(<link\b[^>]*rel="stylesheet"[^>]*\/?>)/i,
-		(match) => `${match}${keepers.join("")}`,
-	);
+	// Static pages get the keepers back after the core stylesheet. Post pages
+	// keep every script in its original position so the head order React
+	// hydrates against is unchanged.
+	if (!post) {
+		html = stripped.replace(
+			/(<link\b[^>]*rel="stylesheet"[^>]*\/?>)/i,
+			(match) => `${match}${keepers.join("")}`,
+		);
+	} else {
+		html = stripped;
+	}
 	if (!html.includes("</body>")) {
 		throw new Error(`strip-static-js: no </body> in ${page}`);
 	}
@@ -364,10 +604,29 @@ for (const page of PAGES) {
 	const schemeUrls: Record<string, string> = schemeMatch
 		? (JSON.parse(schemeMatch[1]) as Record<string, string>)
 		: {};
-	const extras =
-		page === "contact/index.html"
-			? toggleScriptFor(schemeUrls) + copyScript
-			: toggleScriptFor(schemeUrls);
+	let extras: string;
+	if (post) {
+		if (moduleCount !== 1) {
+			throw new Error(
+				`strip-static-js: expected one module entry script in ${page}, found ${moduleCount}`,
+			);
+		}
+		const entryMatch = moduleCode.match(
+			/import\("(\/assets\/entry\.client-[^"]+\.js)"\)/,
+		);
+		if (!entryMatch) {
+			throw new Error(
+				`strip-static-js: no entry import in module script of ${page}`,
+			);
+		}
+		// The loader runs before the toggle script so it captures the server
+		// label, theme metas, and progress bar before the toggle rewrites them.
+		extras = lazyHydrationScriptFor(moduleCode) + toggleScriptFor(schemeUrls);
+	} else if (page === "contact/index.html") {
+		extras = toggleScriptFor(schemeUrls) + copyScript;
+	} else {
+		extras = toggleScriptFor(schemeUrls);
+	}
 	html = html.replace("</body>", () => `${extras}</body>`);
 	writeFileSync(path, html);
 	console.log(`strip-static-js: ${page} ${before} -> ${html.length} bytes`);

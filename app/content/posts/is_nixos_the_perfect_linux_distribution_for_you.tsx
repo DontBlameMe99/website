@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { CodeBlock } from "~/components/post/code_block";
 import { Callout } from "~/components/post/kit";
 import { PostHeading, Prose } from "~/components/post/prose";
@@ -130,13 +131,9 @@ export default function Post() {
 					{
 						"I also own a laptop which I would love to have the same setup, but with different keybinds "
 					}
-					<a
-						href="https://dontblameme.codeberg.page/posts/learning-to-use-a-split-keyboard/"
-						target="_blank"
-						rel="noreferrer"
-					>
+					<Link to="/blog/learning_to_use_a_split_keyboard" prefetch="intent">
 						since I use a split keyboard on my desktop
-					</a>
+					</Link>
 				</li>
 			</ul>
 			<p>
@@ -285,13 +282,9 @@ export default function Post() {
 			</PostHeading>
 			<p>
 				{"But be warned, there might come a time where you are (similar to my "}
-				<a
-					href="https://dontblameme.codeberg.page/posts/the-perfect-productivity-system/"
-					target="_blank"
-					rel="noreferrer"
-				>
+				<Link to="/blog/the_perfect_productivity_system" prefetch="intent">
 					perfect productivity post
-				</a>
+				</Link>
 				) seeking perfection in your configuration. Maybe you can make X and Y
 				modular to keep Z cleaner?
 			</p>

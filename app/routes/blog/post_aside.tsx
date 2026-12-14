@@ -1,6 +1,8 @@
+import { Link } from "react-router";
 import { SectionLabel } from "~/components/layout/page_header";
 import type { Section } from "~/content/posts";
 import { formatDate, type Post } from "~/lib/posts";
+import { SITE } from "~/lib/site";
 import { Toc } from "./toc";
 
 /** The wide-screen rail: contents, then the counts the header repeats. */
@@ -41,6 +43,18 @@ export function PostAside({
 							<dd className="text-subtext1">{post.minutes} min</dd>
 						</div>
 					</dl>
+				</div>
+				<div className="mt-6">
+					<SectionLabel>Author</SectionLabel>
+					<p className="mt-3 text-meta">
+						<Link
+							to="/about"
+							prefetch="intent"
+							className="text-text hover:text-accent"
+						>
+							{SITE.name}
+						</Link>
+					</p>
 				</div>
 			</div>
 		</aside>

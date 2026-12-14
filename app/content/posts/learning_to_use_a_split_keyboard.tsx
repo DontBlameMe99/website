@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { PostHeading, Prose } from "~/components/post/prose";
 import {
 	LayersFigure,
@@ -139,13 +140,9 @@ export default function Post() {
 			<ul>
 				<li>
 					{"The pain I had, already discussed in my "}
-					<a
-						href="https://dontblameme.fun/posts/learning-colemak/"
-						target="_blank"
-						rel="noreferrer"
-					>
+					<Link to="/blog/learning_colemak_dh" prefetch="intent">
 						Learning Colemak DH Post
-					</a>
+					</Link>
 				</li>
 				<li>Simply the interest of Learning something</li>
 				<li>Learning to type with ten fingers</li>

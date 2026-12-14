@@ -47,7 +47,7 @@ export default function Post() {
 				<strong>Mount Stupid</strong>
 				{": "}
 				<img
-					src="/posts/backups_you_only_want_them_once_you_need_them/Dunning-Kruger%20Effect.svg"
+					src="/posts/backups_you_only_want_them_once_you_need_them/dunning-kruger-effect.svg"
 					alt={
 						"Dunning-Kruger curve: confidence peaks on Mount Stupid, falls into the Valley of Despair, then climbs the Slope of Enlightenment"
 					}

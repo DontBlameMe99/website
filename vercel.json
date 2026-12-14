@@ -61,6 +61,33 @@
 			]
 		}
 	],
+	"redirects": [
+		{
+			"source": "/posts/i_found_a_better_alternative_to_logseq/Pasted%20image%2020251017031703.webp",
+			"destination": "/posts/i_found_a_better_alternative_to_logseq/logseq-graph.webp",
+			"statusCode": 301
+		},
+		{
+			"source": "/posts/i_found_a_better_alternative_to_logseq/Pasted%20image%2020251017031703-500.avif",
+			"destination": "/posts/i_found_a_better_alternative_to_logseq/logseq-graph-500.avif",
+			"statusCode": 301
+		},
+		{
+			"source": "/posts/i_found_a_better_alternative_to_logseq/Pasted%20image%2020251017031716.webp",
+			"destination": "/posts/i_found_a_better_alternative_to_logseq/obsidian-graph.webp",
+			"statusCode": 301
+		},
+		{
+			"source": "/posts/i_found_a_better_alternative_to_logseq/Pasted%20image%2020251017031716-500.avif",
+			"destination": "/posts/i_found_a_better_alternative_to_logseq/obsidian-graph-500.avif",
+			"statusCode": 301
+		},
+		{
+			"source": "/posts/backups_you_only_want_them_once_you_need_them/Dunning-Kruger%20Effect.svg",
+			"destination": "/posts/backups_you_only_want_them_once_you_need_them/dunning-kruger-effect.svg",
+			"statusCode": 301
+		}
+	],
 	"rewrites": [
 		{ "source": "/(.*)", "destination": "/404/index.html", "statusCode": 404 }
 	]

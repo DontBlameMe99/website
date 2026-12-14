@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { Callout } from "~/components/post/kit";
 import { PostHeading, Prose } from "~/components/post/prose";
 import { HourAccumulator } from "~/content/experiences/learning_to_learn";
@@ -407,13 +408,12 @@ export default function Post() {
 					deeply focus
 				</a>
 				{" again, "}
-				<a
-					href="https://dontblameme.codeberg.page/posts/psychology-of-social-media-addiction/"
-					target="_blank"
-					rel="noreferrer"
+				<Link
+					to="/blog/the_psychology_of_social_media_addiction"
+					prefetch="intent"
 				>
 					after having spent years on social media apps
-				</a>
+				</Link>
 				, is a challenging task.
 			</p>
 			<p>

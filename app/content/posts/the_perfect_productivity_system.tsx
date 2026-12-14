@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { PostHeading, Prose } from "~/components/post/prose";
 import { SystemFlow } from "~/content/experiences/the_perfect_productivity_system";
 import type { Section } from "~/content/posts";
@@ -242,21 +243,16 @@ export default function Post() {
 			</ul>
 			<p>
 				{"If you want a more in-depth look, check out the blog "}
-				<a
-					href="https://dontblameme.codeberg.page/posts/i-found-a-better-alternative-to-logseq/"
-					target="_blank"
-					rel="noreferrer"
+				<Link
+					to="/blog/i_found_a_better_alternative_to_logseq"
+					prefetch="intent"
 				>
 					why I switched to Obsidian instead of Logseq
-				</a>
+				</Link>
 				{" or "}
-				<a
-					href="https://dontblameme.codeberg.page/posts/learning-to-learn/"
-					target="_blank"
-					rel="noreferrer"
-				>
+				<Link to="/blog/learning_to_learn" prefetch="intent">
 					how I learnt to learn
-				</a>
+				</Link>
 				.
 			</p>
 			<p>
@@ -344,13 +340,9 @@ export default function Post() {
 					{
 						"What could you simplify today? If you'd like to discuss or share your thoughts, feel free to contact me via Matrix or any method listed on my "
 					}
-					<a
-						href="https://dontblameme.codeberg.page/"
-						target="_blank"
-						rel="noreferrer"
-					>
+					<Link to="/" prefetch="intent">
 						homepage
-					</a>
+					</Link>
 					. I look forward to hearing from you!
 				</li>
 			</ul>

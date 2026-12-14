@@ -51,6 +51,19 @@ describe("post registry", () => {
 			expect(route).toContain(`slug="${slug}"`);
 		}
 	});
+
+	// image is a plain string path and public/ is copied blindly, so a typo
+	// or a missing card ships silently. The generator writes one PNG per
+	// slug, so the registry path and the file must agree.
+	test("every post has a generated og image on disk", () => {
+		for (const { slug, meta } of loaded) {
+			expect(meta.image).toBe(`/og/${slug}.png`);
+			const file = Bun.file(
+				join(import.meta.dir, "../..", "public", "og", `${slug}.png`),
+			);
+			expect(file.size).toBeGreaterThan(0);
+		}
+	});
 });
 
 describe("post sources", () => {

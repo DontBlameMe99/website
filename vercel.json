@@ -61,14 +61,6 @@
 			]
 		}
 	],
-	"redirects": [
-		{
-			"source": "/:path*",
-			"has": [{ "type": "host", "value": "www\\.dontblameme\\.dev" }],
-			"destination": "https://dontblameme.dev/:path*",
-			"permanent": true
-		}
-	],
 	"rewrites": [
 		{ "source": "/(.*)", "destination": "/404/index.html", "statusCode": 404 }
 	]

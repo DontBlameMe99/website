@@ -1,5 +1,5 @@
 import type { Config } from "@react-router/dev/config";
-import { postSlugs } from "./app/content/posts";
+import { posts } from "./app/lib/posts";
 import { PAGES } from "./app/lib/site";
 
 export default {
@@ -12,7 +12,7 @@ export default {
 				"/rss.xml",
 				"/atom.xml",
 				"/sitemap.xml",
-				...postSlugs.map((slug) => `/blog/${slug}`),
+				...posts.map((post) => `/blog/${post.slug}`),
 			];
 		},
 		concurrency: 4,

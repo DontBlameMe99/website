@@ -75,7 +75,7 @@ type SocialChipProps = {
 /** The link attributes an off-site href needs: new tab, no opener handle. */
 function externalLinkAttrs(href: string) {
 	return href.startsWith("http")
-		? { target: "_blank", rel: "noopener noreferrer" }
+		? { target: "_blank", rel: "noopener noreferrer me" }
 		: {};
 }
 

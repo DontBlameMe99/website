@@ -24,6 +24,7 @@ describe("feeds", () => {
 		expect(sitemapXml.match(/<url>/g)?.length).toBe(
 			PAGES.length + posts.length,
 		);
+		expect(sitemapXml).toContain("<loc>https://dontblameme.dev/about</loc>");
 	});
 
 	// One loader serves all three paths, so a swapped mapping would ship

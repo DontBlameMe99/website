@@ -82,6 +82,86 @@
 	backdrop-filter: var(--backdrop);
 }
 
+/* About portrait: the accent fills the white dither through a luminance
+   mask. In light mode the two layers swap jobs: accent becomes the solid
+   ground and the panel surface covers the highlights, so the portrait
+   reads inverted on a light page. */
+.portrait {
+	background-color: var(--accent-surface);
+	-webkit-mask-image: url("/images/profile_picture.svg");
+	mask-image: url("/images/profile_picture.svg");
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	mask-mode: luminance;
+}
+
+.portrait-invert {
+	display: none;
+	background-color: var(--panel-surface);
+	background-image: var(--panel-image);
+	-webkit-mask-image: url("/images/profile_picture.svg");
+	mask-image: url("/images/profile_picture.svg");
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	mask-mode: luminance;
+}
+
+html.light .portrait {
+	-webkit-mask-image: none;
+	mask-image: none;
+}
+
+html.light .portrait-invert {
+	display: block;
+}
+
+/* Flashlight layer: a brighter accent variant pooled around the cursor.
+   Dark schemes cut it with the portrait mask, so only the accent dots
+   brighten. Light schemes drop the mask and let the bright pool fade into
+   the accent ground. The highlight layer paints above this one, so the
+   pale areas stay untouched in light schemes. */
+.portrait-flashlight {
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity var(--motion-quick) ease;
+	background: radial-gradient(
+		130px circle at var(--mx, 50%) var(--my, 50%),
+		color-mix(in srgb, var(--accent-surface) 70%, #fff),
+		transparent 70%
+	);
+	-webkit-mask-image: url("/images/profile_picture.svg");
+	mask-image: url("/images/profile_picture.svg");
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	mask-mode: luminance;
+}
+
+html.light .portrait-flashlight {
+	-webkit-mask-image: none;
+	mask-image: none;
+	background: radial-gradient(
+		130px circle at var(--mx, 50%) var(--my, 50%),
+		color-mix(in srgb, var(--accent-surface) 70%, #fff),
+		var(--accent-surface) 70%
+	);
+}
+
+.group:hover .portrait-flashlight {
+	opacity: 1;
+}
+
 /* The page fill, for the body and anything that has to match it. */
 @utility nb-page {
 	background-color: var(--page-surface);

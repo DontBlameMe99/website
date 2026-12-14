@@ -20,7 +20,7 @@ export default function ContactPage() {
 	return (
 		<div>
 			<PageHeader
-				index="04"
+				index="05"
 				label="Contact"
 				title="Contact"
 				lead="Want to get in touch? Matrix is preferred, Email can be slow."

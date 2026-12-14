@@ -86,7 +86,12 @@ describe("post sources", () => {
 		);
 		for (const src of metaImages) {
 			const file = Bun.file(
-				join(import.meta.dir, "../..", "public", decodeURIComponent(src)),
+				join(
+					import.meta.dir,
+					"../..",
+					"public",
+					decodeURIComponent(src.split(/[?#]/)[0] ?? src),
+				),
 			);
 			expect(file.size).toBeGreaterThan(0);
 		}

@@ -194,29 +194,15 @@ export default function Post() {
 			<ul>
 				<li>
 					{"If you wish to subscribe to the "}
-					<code>{"index.xml"}</code>
+					<code>{"rss.xml"}</code>
 					{", you may use "}
-					<a
-						href="https://dontblameme.codeberg.page/index.xml"
-						target="_blank"
-						rel="noreferrer"
-					>
-						this URL
-					</a>
-					.
+					<a href="/rss.xml">this URL</a>.
 				</li>
 				<li>
 					{"And if you wish to subscribe to the "}
 					<code>{"sitemap.xml"}</code>
 					{" you may use "}
-					<a
-						href="https://dontblameme.codeberg.page/sitemap.xml"
-						target="_blank"
-						rel="noreferrer"
-					>
-						this URL
-					</a>
-					.
+					<a href="/sitemap.xml">this URL</a>.
 				</li>
 			</ul>
 			<PostHeading level={4} id="old-blogposts-2">
@@ -534,7 +520,11 @@ export default function Post() {
 				{
 					"Also, I modified the 404 page to be more my style. You can take a look at it e.g. "
 				}
-				<a href="https://dontblameme" target="_blank" rel="noreferrer">
+				<a
+					href="https://dontblameme.dev/this-page-does-not-exist"
+					target="_blank"
+					rel="noreferrer"
+				>
 					here
 				</a>
 			</p>

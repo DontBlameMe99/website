@@ -124,9 +124,9 @@ export const SCHEME_CSS_URLS: Partial<Record<SchemeId, string>> =
 	import.meta.env?.DB_SCHEME_CSS_URLS ?? {};
 
 /**
- * Cascade slots from app.css: these five sheets sit before shared_controls.css
- * and lose ties to it, so their links go before the core sheet. The other four
- * sit after it and win ties, so their links append to the head instead.
+ * Cascade slot from app.css: these five sheets sit before shared_controls.css
+ * and lose ties to it, so their links go before the core sheet. The other
+ * style sheets sit after it and win ties, so their links append instead.
  */
 export const STYLES_BEFORE_SHARED: StyleId[] = [
 	"futuristic",
@@ -134,16 +134,6 @@ export const STYLES_BEFORE_SHARED: StyleId[] = [
 	"glassmorphism",
 	"xp",
 	"skeuomorphic",
-];
-export const STYLES_AFTER_SHARED: StyleId[] = [
-	"material",
-	"msdos",
-	"minecraft",
-	"paper",
-];
-export const LAZY_STYLES: StyleId[] = [
-	...STYLES_BEFORE_SHARED,
-	...STYLES_AFTER_SHARED,
 ];
 
 const isMode = (value: unknown): value is Mode =>
@@ -468,12 +458,12 @@ export const themeBootScript = `
 		if (window.location.pathname === '/theme' || window.location.pathname === '/theme/') {
 			var allSchemes = Object.keys(schemeUrls);
 			for (var s = 0; s < allSchemes.length; s++) loadSchemeSheet(allSchemes[s]);
-			var allStyles = ${JSON.stringify(LAZY_STYLES)};
-			for (var i = 0; i < allStyles.length; i++) loadStyleSheet(allStyles[i]);
 		} else {
 			loadSchemeSheet(scheme, true);
-			loadStyleSheet(style, true);
 		}
+		/* Only the saved style loads up front. The other style sheets
+		   warm on intent from the theme page cards. */
+		loadStyleSheet(style, true);
 		};
 		window.__dbmBoot = boot;
 		boot();

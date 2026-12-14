@@ -4,21 +4,48 @@ import { Link } from "react-router";
 import type { PostSlug, Section } from "~/content/posts";
 import { useActiveHeading } from "~/hooks/use_active_heading";
 import { getPost, neighbours } from "~/lib/posts";
-import { seo } from "~/lib/seo";
+import { absoluteUrl, seo } from "~/lib/seo";
+import { SITE } from "~/lib/site";
 import { NotFound } from "~/routes/__404/not_found";
 import { PostAside } from "./post_aside";
 import { PostHeader } from "./post_header";
 import { PostNav } from "./post_nav";
 import { Toc } from "./toc";
 
+const instant = (date: string) => `${date}T12:00:00Z`;
+
 /** Route meta for one post. Called by the post's own route module. */
 export function postMeta(slug: PostSlug) {
 	const post = getPost(slug);
 	const tags = seo({
 		title: post?.title ?? "Not found",
+		description: post?.description,
+		image: post?.image,
+		url: post ? `/blog/${slug}` : undefined,
 		type: post ? "article" : "website",
+		publishedTime: post ? instant(post.date) : undefined,
+		modifiedTime: post?.updated ? instant(post.updated) : undefined,
 	});
-	return () => tags;
+	if (!post) return () => tags;
+	const blogPosting = {
+		"@context": "https://schema.org",
+		"@type": "BlogPosting",
+		headline: post.title,
+		description: post.description ?? SITE.description,
+		datePublished: instant(post.date),
+		...(post.updated ? { dateModified: instant(post.updated) } : {}),
+		...(post.image ? { image: absoluteUrl(post.image) } : {}),
+		author: {
+			"@type": "Person",
+			name: SITE.name,
+			url: SITE.url,
+		},
+		mainEntityOfPage: {
+			"@type": "WebPage",
+			"@id": `${SITE.url}/blog/${post.slug}`,
+		},
+	};
+	return () => [...tags, { "script:ld+json": blogPosting }];
 }
 
 /** One post: its header, its body, the rail, and the way to its neighbours. */

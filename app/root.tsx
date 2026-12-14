@@ -28,6 +28,19 @@ import { NotFound } from "~/routes/__404/not_found";
 
 export const meta = () => seo({ title: SITE.name });
 
+// Escaped like React Router's own ld+json rendering, so a stray `<` in the
+// site text can never close the script element early.
+const websiteJsonLd = JSON.stringify({
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	name: SITE.name,
+	url: SITE.url,
+	description: SITE.description,
+})
+	.replace(/&/g, "\\u0026")
+	.replace(/</g, "\\u003c")
+	.replace(/>/g, "\\u003e");
+
 export const links = () => [
 	{ rel: "icon", href: "/images/logo.svg", type: "image/svg+xml" },
 	{ rel: "apple-touch-icon", href: "/images/apple-touch-icon.png" },
@@ -122,6 +135,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<script dangerouslySetInnerHTML={{ __html: fontPreloadScript }} />
 				<Meta />
 				<Links />
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{ __html: websiteJsonLd }}
+				/>
 				{/* After the stylesheet link, so the browser starts the CSS request
 				    before it parses this script. It still runs before first paint. */}
 				<script dangerouslySetInnerHTML={{ __html: themeBootScript }} />

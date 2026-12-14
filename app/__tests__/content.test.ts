@@ -22,9 +22,13 @@ describe("post registry", () => {
 		for (const { meta } of loaded) {
 			expect(meta.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 			expect(Number.isNaN(Date.parse(meta.date))).toBe(false);
+			expect(new Date(meta.date).toISOString().slice(0, 10)).toBe(meta.date);
 			if (meta.updated !== undefined) {
 				expect(meta.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 				expect(Number.isNaN(Date.parse(meta.updated))).toBe(false);
+				expect(new Date(meta.updated).toISOString().slice(0, 10)).toBe(
+					meta.updated,
+				);
 			}
 		}
 	});

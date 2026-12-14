@@ -23,14 +23,19 @@ export function PostResults({
 				</button>
 			</div>
 		);
-
 	return (
 		// The grid display drops the list semantics Safari keeps for a plain
 		// list, so the role puts the item count back.
 		// biome-ignore lint/a11y/noRedundantRoles: Safari drops the list role on a grid
 		<ul role="list" className="relative mt-10 grid gap-6 sm:grid-cols-2">
 			{posts.map((post) => (
-				<li key={post.slug} className="list-in flex">
+				<li
+					key={post.slug}
+					className="list-in flex"
+					data-title={post.title}
+					data-tags={post.tags.join(" ")}
+					data-order={post.order}
+				>
 					{/* The article is the card; every style hangs its chrome on the
 					    link's first row, so the link keeps its own children. */}
 					<article className="flex h-full w-full">

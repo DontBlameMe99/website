@@ -3,7 +3,7 @@ import { PageHeader } from "~/components/layout/page_header";
 import { ThemeShare } from "~/components/theme/custom_editors/theme_share";
 import { seo } from "~/lib/seo";
 import { useTheme } from "~/lib/theme_context";
-import { ensureAllSchemeCss, ensureAllStyleCss } from "~/lib/style_css";
+import { ensureAllSchemeCss } from "~/lib/style_css";
 import { DARK_SCHEMES, LIGHT_SCHEMES } from "~/lib/themes";
 import { AccentSection } from "./accent_section";
 import { PaletteGroup } from "./palette_section";
@@ -18,10 +18,11 @@ export const meta = () =>
 
 export default function ThemePage() {
 	const { darkScheme, lightScheme } = useTheme();
-	// Previews paint in every style and scheme. On a first load the boot script
-	// already inserted all of them. This covers arriving here by client router.
+	// Palette previews paint in every scheme, and all 15 scheme sheets
+	// together are about 10KB, so they stay eager. Style sheets load on
+	// intent or selection from the style cards instead: pulling all
+	// nine here cost 207KB for previews nobody asked for.
 	useLayoutEffect(() => {
-		void ensureAllStyleCss();
 		void ensureAllSchemeCss();
 	}, []);
 

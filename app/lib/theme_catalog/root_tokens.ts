@@ -3,7 +3,8 @@ import type { TokenDeclarations } from "./types";
 
 /** Root shape defaults that a built-in style can override. */
 export const ROOT_STYLE_TOKENS: TokenDeclarations = {
-	"--font-sans": '"Montserrat", ui-sans-serif, system-ui, sans-serif',
+	"--font-sans":
+		'"Montserrat", "Montserrat Fallback", ui-sans-serif, system-ui, sans-serif',
 	"--bw": "2px",
 	"--bw-heavy": "10px",
 	"--line-style": "solid",

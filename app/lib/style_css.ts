@@ -1,6 +1,5 @@
 import type { ThemeState } from "~/lib/custom_theme_state";
 import {
-	LAZY_STYLES,
 	SCHEME_CSS_URLS,
 	STYLES_BEFORE_SHARED,
 	STYLE_CSS_URLS,
@@ -154,13 +153,6 @@ export function ensureThemeCss(state: ThemeState): Promise<boolean> {
 		ensureStyleCss(state.prefs.style),
 		ensureSchemeCss(schemeOf(state)),
 	]).then((results) => results.every(Boolean));
-}
-
-/** Every lazy style sheet, for the theme page previews. Insertion keeps order. */
-export function ensureAllStyleCss(): Promise<boolean> {
-	return Promise.all(LAZY_STYLES.map((style) => ensureStyleCss(style))).then(
-		(results) => results.every(Boolean),
-	);
 }
 
 /** Every lazy scheme sheet, for the theme page palette previews. */

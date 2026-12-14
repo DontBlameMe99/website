@@ -20,6 +20,22 @@
 	font-display: swap;
 }
 
+/* Metric-matched local stand-in for Montserrat while the variable font
+   swaps in. Measured from Montserrat against Arial: size-adjust matches
+   the frequency-weighted average advance, and the overrides give the
+   fallback Montserrat's ascent, descent, and line gap at that scale. */
+@font-face {
+	font-family: "Montserrat Fallback";
+	src: local("Arial"), local("Liberation Sans"), local("Helvetica Neue");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+	size-adjust: 110.99%;
+	ascent-override: 87.21%;
+	descent-override: 22.61%;
+	line-gap-override: 0%;
+}
+
 /* The Minecraft style brings its own pixel face: regular and the game's bold,
    loaded only when that style is on. */
 @font-face {
@@ -80,7 +96,8 @@
  * which scopes its own data-scheme — a preview card on /theme — repaint a
  * utility from its own tokens instead of the page's. */
 @theme inline {
-	--font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+	--font-sans:
+		"Montserrat", "Montserrat Fallback", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "JetBrains Mono NF", ui-monospace, monospace;
 
 	--color-crust: var(--crust);

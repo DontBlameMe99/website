@@ -148,6 +148,14 @@ function Shell({ children }: { children: React.ReactNode }) {
 	const location = useLocation();
 	const mainRef = useRef<HTMLElement>(null);
 	const firstRender = useRef(true);
+	// The entrance fade belongs to client-side navigations. On the first
+	// load it would hold the page invisible while LCP candidates paint.
+	const [enteredPath, setEnteredPath] = useState(location.pathname);
+	const [animatePageIn, setAnimatePageIn] = useState(false);
+	if (location.pathname !== enteredPath) {
+		setEnteredPath(location.pathname);
+		setAnimatePageIn(true);
+	}
 
 	useEffect(() => {
 		if (firstRender.current) {
@@ -167,7 +175,9 @@ function Shell({ children }: { children: React.ReactNode }) {
 			>
 				<div
 					key={location.pathname}
-					className="animate-[page-in_180ms_ease-out]"
+					className={
+						animatePageIn ? "animate-[page-in_180ms_ease-out]" : undefined
+					}
 				>
 					{children}
 				</div>

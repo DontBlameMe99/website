@@ -1,25 +1,30 @@
-import {
-	type PostMeta,
-	type PostSlug,
-	postEntries,
-	postSlugs,
-} from "~/content/posts";
+// Relative import: react-router.config.ts loads this file without the ~ alias.
+import { type PostMeta, type PostSlug, postEntries } from "../content/posts";
 
 export type Post = PostMeta & {
 	slug: PostSlug;
 	order: number;
 };
 
-export const posts: Post[] = postSlugs
-	.map((slug) => {
-		const meta = postEntries[slug];
-		return {
-			...meta,
-			slug,
-			order: Date.parse(meta.date) || 0,
-		};
-	})
-	.sort((a, b) => b.order - a.order);
+export function getPublishedPosts(
+	now: Date = new Date(),
+	entries: Record<string, PostMeta> = postEntries,
+): Post[] {
+	const today = now.toISOString().slice(0, 10);
+	return Object.keys(entries)
+		.map((slug) => {
+			const meta = entries[slug];
+			return {
+				...meta,
+				slug: slug as PostSlug,
+				order: Date.parse(meta.date) || 0,
+			};
+		})
+		.filter((post) => post.date <= today)
+		.sort((a, b) => b.order - a.order);
+}
+
+export const posts: Post[] = getPublishedPosts();
 
 const bySlug = new Map(posts.map((post) => [post.slug, post]));
 

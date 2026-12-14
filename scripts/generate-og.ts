@@ -65,7 +65,7 @@ function titleSize(title: string): number {
 
 function cardHtml(slug: PostSlug): string {
 	const post = postEntries[slug];
-	const meta = `${formatDate(post.date)} · ${post.tags.join(", ")}`;
+	const meta = `${formatDate(post.date)}   ${post.tags.join(", ")}`;
 	return `<!doctype html>
 <html lang="en">
 <head>
@@ -123,6 +123,7 @@ footer {
 	color: ${SUBTEXT};
 	font-weight: 500;
 	font-size: 27px;
+	white-space: pre;
 }
 </style>
 </head>

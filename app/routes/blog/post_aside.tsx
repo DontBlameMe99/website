@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { SectionLabel } from "~/components/layout/page_header";
 import type { Section } from "~/content/posts";
 import { formatDate, type Post } from "~/lib/posts";
-import { SITE, SOCIALS } from "~/lib/site";
+import { SITE } from "~/lib/site";
 import { Toc } from "./toc";
 
 /** The wide-screen rail: contents, then the counts the header repeats. */
@@ -15,7 +15,6 @@ export function PostAside({
 	sections: Section[];
 	active: string | null;
 }) {
-	const codebergHref = SOCIALS.find((s) => s.label === "Codeberg")?.href;
 	return (
 		<aside className="hidden min-w-0 lg:sticky lg:top-24 lg:block lg:self-start">
 			<div className="nb-panel flex max-h-[calc(100dvh-8rem)] flex-col p-5">
@@ -47,23 +46,14 @@ export function PostAside({
 				</div>
 				<div className="mt-6">
 					<SectionLabel>Author</SectionLabel>
-					<p className="mt-3 text-meta text-text">{SITE.name}</p>
-					<p className="mt-1 text-meta text-subtext0">
-						Self-taught developer. I write about privacy, Linux, note taking and
-						the tools I keep rebuilding.
-					</p>
-					<p className="mt-2 flex gap-3 text-meta">
-						<Link to="/contact" prefetch="intent" className="hover:text-accent">
-							Contact
-						</Link>
-						<a
-							href={codebergHref}
-							target="_blank"
-							rel="noreferrer"
-							className="hover:text-accent"
+					<p className="mt-3 text-meta">
+						<Link
+							to="/about"
+							prefetch="intent"
+							className="text-text hover:text-accent"
 						>
-							Codeberg
-						</a>
+							{SITE.name}
+						</Link>
 					</p>
 				</div>
 			</div>

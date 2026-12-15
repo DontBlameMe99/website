@@ -95,6 +95,10 @@ function ProjectRow({
 		}
 		wasOpenRef.current = open;
 	}, [open, regionId]);
+	// The expanded image mounts only after the row has been opened once, so
+	// collapsed panels carry no hidden image load.
+	const [seenOpen, setSeenOpen] = useState(open);
+	if (open && !seenOpen) setSeenOpen(true);
 	const animatedGif = isAnimatedImage(detail.image ?? "");
 	const thumbSrc =
 		reducedMotion && animatedGif
@@ -207,11 +211,13 @@ function ProjectRow({
 				<div className="nb-line-t p-4 sm:p-6">
 					<ProjectLinks project={project} detail={detail} />
 					<div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-8">
-						<ExpandedImage
-							project={project}
-							detail={detail}
-							reduceMotion={reducedMotion}
-						/>
+						{seenOpen ? (
+							<ExpandedImage
+								project={project}
+								detail={detail}
+								reduceMotion={reducedMotion}
+							/>
+						) : null}
 						<div className="min-w-0 max-w-[68ch]">
 							<ProjectDetailBody project={project} detail={detail} />
 						</div>

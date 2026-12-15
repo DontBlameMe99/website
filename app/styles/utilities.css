@@ -212,7 +212,10 @@ html.light .portrait-flashlight {
 		background-color: var(--card-hover-fill);
 	}
 
-	&:active {
+	/* Press travel belongs to lift cards that are themselves the control. A
+	   container card holds links and buttons, and ancestors match :active,
+	   so its press would compound with theirs and shove them off the pointer. */
+	&:is(a, button):active {
 		transform: translate(var(--press), var(--press));
 		box-shadow: var(--shadow-hard-sm);
 	}

@@ -651,7 +651,7 @@ html[data-style="minecraft"] .nb-lift:hover {
 	box-shadow: var(--shadow-hard-lg);
 }
 
-html[data-style="minecraft"] .nb-lift:active {
+html[data-style="minecraft"] .nb-lift:is(a, button):active {
 	transform: translate(2px, 2px);
 	box-shadow: var(--shadow-hard-sm);
 }

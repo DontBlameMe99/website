@@ -93,7 +93,6 @@ export function ProjectLinks({
 					href={link.href}
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label={`${link.label} for ${project.name}, opens in a new tab`}
 					className={linkClass}
 				>
 					{link.label === "Documentation" ? (
@@ -104,6 +103,9 @@ export function ProjectLinks({
 					) : (
 						<span className="truncate">{link.label}</span>
 					)}
+					<span className="sr-only">
+						for {project.name}, opens in a new tab
+					</span>
 					<ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
 				</a>
 			))}

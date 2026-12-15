@@ -618,7 +618,7 @@ header.nb-chrome:not(
 		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
 	):active,
 [data-style="skeuomorphic"]
-	.nb-lift:not(
+	.nb-lift:is(a, button):not(
 		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
 	):active {
 	transform: translateY(var(--press));

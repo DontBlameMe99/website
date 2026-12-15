@@ -190,7 +190,7 @@ function ProjectRow({
 								<span className="min-h-0 overflow-hidden">
 									<span
 										aria-hidden="true"
-										className="mt-1 block min-h-9 line-clamp-2 font-normal text-[13px] leading-snug text-subtext0 sm:min-h-0 sm:text-sm"
+										className="mt-1 block min-h-9 line-clamp-2 font-normal text-[13px] leading-snug text-text sm:min-h-0 sm:text-sm"
 									>
 										{project.blurb}
 									</span>

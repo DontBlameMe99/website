@@ -61,14 +61,17 @@ export function ProjectLinks({
 	project: Project;
 	detail: ProjectDetail;
 }) {
+	const onModrinth = (() => {
+		try {
+			const host = new URL(project.href).hostname;
+			return host === "modrinth.com" || host.endsWith(".modrinth.com");
+		} catch {
+			return false;
+		}
+	})();
 	const primary =
-		detail.primaryLabel ??
-		(project.href.includes("modrinth.com")
-			? "View on Modrinth"
-			: "Open project");
-	const primaryShort = project.href.includes("modrinth.com")
-		? "Modrinth"
-		: "Open";
+		detail.primaryLabel ?? (onModrinth ? "View on Modrinth" : "Open project");
+	const primaryShort = onModrinth ? "Modrinth" : "Open";
 	const linkClass =
 		"nb-button min-h-11 min-w-0 justify-center whitespace-nowrap px-3 max-sm:px-2.5 max-sm:text-xs";
 	return (

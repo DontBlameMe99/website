@@ -1,8 +1,7 @@
 import { PageHeader } from "~/components/layout/page_header";
 import { seo } from "~/lib/seo";
-import { PROJECTS } from "~/lib/site";
-import { ProjectCard } from "./project_card";
-
+import { ProjectsList } from "./projects_list";
+import { useOpenProjects } from "./use_project_params";
 export const meta = () =>
 	seo({
 		title: "Projects",
@@ -11,15 +10,12 @@ export const meta = () =>
 	});
 
 export default function ProjectsPage() {
+	const { openSlugs, toggle } = useOpenProjects();
 	return (
 		<div>
 			<PageHeader title="Projects" />
 
-			<ul className="mt-14 grid gap-6 sm:grid-cols-2">
-				{PROJECTS.map((project) => (
-					<ProjectCard key={project.name} project={project} />
-				))}
-			</ul>
+			<ProjectsList openSlugs={openSlugs} onToggle={toggle} />
 		</div>
 	);
 }

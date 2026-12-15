@@ -90,12 +90,6 @@
 	letter-spacing: -0.05em;
 }
 
-[data-style="flat"] .text-lead {
-	max-width: 58ch;
-	font-size: clamp(1.0625rem, 1.4vw + 0.55rem, 1.375rem);
-	line-height: 1.5;
-}
-
 /* --- navigation ---------------------------------------------------------- */
 /* Navigation reads as a set of tabs cut into the same sheet as the page. */
 [data-style="flat"] header.site-header {

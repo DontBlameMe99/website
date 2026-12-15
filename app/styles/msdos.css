@@ -231,18 +231,6 @@
 		dos-cursor-out 1ms 3.2s forwards;
 }
 
-[data-style="msdos"] .page-window > p.text-lead {
-	margin-top: 1.5rem;
-	padding-left: 1.5ch;
-	border-left: 2px solid var(--accent-surface);
-	color: var(--subtext1);
-}
-
-[data-style="msdos"] .page-window > p.text-lead::before {
-	content: "> " / "";
-	color: var(--accent-surface);
-}
-
 [data-style="msdos"] .text-display,
 [data-style="msdos"] .text-page-title {
 	font-weight: 700;

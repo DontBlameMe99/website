@@ -300,6 +300,12 @@ html.light .portrait-flashlight {
 	}
 }
 
+/* The grid display on an expandable panel would defeat the hidden attribute
+   the accessibility tree relies on, so hidden wins outright. */
+.expand-region[hidden] {
+	display: none;
+}
+
 .nb-chip.nb-accent {
 	color: var(--chip-accent-ink);
 }

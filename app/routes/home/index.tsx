@@ -2,14 +2,12 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { seo } from "~/lib/seo";
 import { SITE } from "~/lib/site";
-import { ProjectsRail } from "./projects_rail";
-import { WritingList } from "./writing_list";
 
 export const meta = () => seo({ title: SITE.name });
 
 export default function HomePage() {
 	return (
-		<div>
+		<div className="pb-6">
 			<header className="nb-line-t pt-4 page-window">
 				<div className="flex items-baseline justify-between gap-6">
 					<span className="nb-chip nb-accent hero-step hero-step-1 uppercase tracking-[0.1em]">
@@ -39,13 +37,6 @@ export default function HomePage() {
 					</div>
 				</div>
 			</header>
-
-			<div className="mt-20 grid gap-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-14">
-				<WritingList />
-				<div className="flex flex-col gap-6">
-					<ProjectsRail />
-				</div>
-			</div>
 		</div>
 	);
 }

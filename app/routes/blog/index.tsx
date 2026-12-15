@@ -32,7 +32,7 @@ export default function BlogIndexPage() {
 
 	return (
 		<div>
-			<PageHeader index="02" label="Writing" title="Writing" />
+			<PageHeader title="Writing" />
 
 			<search className="mt-12 flex flex-col gap-6">
 				<BlogToolbar

@@ -13,7 +13,7 @@ export const meta = () =>
 export default function ProjectsPage() {
 	return (
 		<div>
-			<PageHeader index="03" label="Projects" title="Projects" />
+			<PageHeader title="Projects" />
 
 			<ul className="mt-14 grid gap-6 sm:grid-cols-2">
 				{PROJECTS.map((project) => (

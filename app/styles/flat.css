@@ -33,7 +33,7 @@
 }
 
 /* --- masthead ------------------------------------------------------------ */
-/* The masthead is a running head: a numbered eyebrow, one heavy rule, and a
+/* The masthead is a running head: one heavy rule, and a
    title that owns the page instead of sitting inside a card. */
 [data-style="flat"] .page-window {
 	border-top: 4px double var(--ink);

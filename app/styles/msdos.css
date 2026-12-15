@@ -196,7 +196,6 @@
 	text-shadow: none;
 }
 
-[data-style="msdos"] .page-window > h1,
 [data-style="msdos"] .page-window > p,
 [data-style="msdos"] .page-window > div:not(:first-child) {
 	margin-inline: 2ch;
@@ -207,7 +206,8 @@
 }
 
 [data-style="msdos"] .page-window > h1 {
-	margin-top: 2ch;
+	margin-inline: 1.5rem;
+	margin-top: 1.5rem;
 }
 
 /* Titles type in once, then the caret stops. */

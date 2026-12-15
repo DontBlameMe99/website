@@ -41,7 +41,7 @@ export default function AboutPage() {
 	return (
 		<div>
 			<script type="application/ld+json">{PERSON_LD}</script>
-			<PageHeader index="04" label="About" title="About" />
+			<PageHeader title="About" />
 
 			<div className="h-card mt-14 flex flex-col gap-10 sm:flex-row sm:gap-12">
 				<a className="u-url" href={SITE.url} hidden>

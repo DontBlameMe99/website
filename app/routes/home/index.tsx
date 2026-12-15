@@ -27,7 +27,7 @@ export default function HomePage() {
 					</p>
 					<div className="mt-9 flex hero-step hero-step-4 flex-wrap items-center gap-3">
 						<Link to="/blog" prefetch="intent" className="nb-button nb-accent">
-							Read the writing
+							Read the blog
 							<ArrowRight className="icon-nudge size-4" />
 						</Link>
 						<Link to="/projects" prefetch="intent" className="nb-button">

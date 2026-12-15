@@ -329,7 +329,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--mc-grain":
 			"repeating-linear-gradient( 0deg, transparent 0 3px, color-mix(in srgb, var(--text) 8%, transparent) 3px 4px )",
 		"--mc-dirt": "#1e150f",
-		"--page-surface": "var(--mc-dirt)",
+		"--page-surface": "light-dark(#caa26d, var(--mc-dirt))",
 		"--page-image":
 			'image-set( url("/images/minecraft/dirt.png") 1x, url("/images/minecraft/dirt@2x.png") 2x, url("/images/minecraft/dirt@3x.png") 3x )',
 		"--control-edge": "var(--mc-deep)",

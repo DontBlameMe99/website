@@ -998,3 +998,7 @@ html[data-style="minecraft"] .search-field:has(input:focus-visible) {
 	outline: 3px solid var(--mc-deep);
 	outline-offset: 3px;
 }
+/* Light schemes keep the light dirt surface without the dark texture. */
+html[data-style="minecraft"].light body {
+	background-image: none;
+}

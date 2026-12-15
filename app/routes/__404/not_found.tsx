@@ -21,12 +21,6 @@ export function NotFound({ status = 404 }: { status?: number }) {
 					: "The page failed to render."}
 			</h1>
 
-			<p className="mt-6 max-w-[52ch] text-lead">
-				{status === 404
-					? "The page you asked for was moved, renamed, or never existed. The writing index is a good place to land."
-					: "Something broke while building this view. Start from the index."}
-			</p>
-
 			<div className="mt-10 flex flex-wrap gap-3">
 				<Link to="/" prefetch="intent" className="nb-button nb-accent">
 					<ArrowLeft className="icon-nudge-left size-4" />

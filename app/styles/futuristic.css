@@ -206,14 +206,6 @@
 }
 
 [data-style="futuristic"]
-	.text-lead:not(
-		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	) {
-	padding-left: 1rem;
-	border-left: var(--bw-heavy) solid var(--fut-frame);
-}
-
-[data-style="futuristic"]
 	.text-label.nb-line-b:not(
 		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
 	) {

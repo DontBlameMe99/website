@@ -32,12 +32,7 @@ export default function BlogIndexPage() {
 
 	return (
 		<div>
-			<PageHeader
-				index="02"
-				label="Writing"
-				title="Writing"
-				lead="Long-form notes on privacy, Linux, and the software I break on purpose. No schedule, no newsletter, no tracking."
-			/>
+			<PageHeader index="02" label="Writing" title="Writing" />
 
 			<search className="mt-12 flex flex-col gap-6">
 				<BlogToolbar

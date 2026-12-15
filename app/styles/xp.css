@@ -681,12 +681,6 @@ a[href="#main-content"]:focus:not(
 }
 
 [data-style="xp"]
-	.text-lead:not([data-style="xp"] [data-style]:not([data-style="xp"]) *) {
-	font-size: 1rem;
-	line-height: 1.55;
-}
-
-[data-style="xp"]
 	:is(.text-label, .text-meta, .nb-chip):not(
 		[data-style="xp"] [data-style]:not([data-style="xp"]) *
 	) {

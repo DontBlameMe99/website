@@ -28,12 +28,7 @@ export default function ThemePage() {
 
 	return (
 		<div>
-			<PageHeader
-				index="06"
-				label="Theme"
-				title="Make it yours."
-				lead="Pick your preferred design. You decide what you enjoy."
-			/>
+			<PageHeader index="06" label="Theme" title="Make it yours." />
 
 			<div className="mt-14 flex flex-col gap-12">
 				<AccentSection />

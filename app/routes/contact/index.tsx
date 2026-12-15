@@ -19,12 +19,7 @@ const ELSEWHERE = SOCIALS.filter(
 export default function ContactPage() {
 	return (
 		<div>
-			<PageHeader
-				index="05"
-				label="Contact"
-				title="Contact"
-				lead="Want to get in touch? Matrix is preferred, Email can be slow."
-			/>
+			<PageHeader index="05" label="Contact" title="Contact" />
 
 			<div className="mt-14 grid gap-6 lg:grid-cols-2">
 				<section className="nb-panel nb-lift p-6">

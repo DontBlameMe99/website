@@ -42,15 +42,6 @@
 }
 
 [data-style="paper"]
-	.text-lead:not(
-		[data-style="paper"] [data-style]:not([data-style="paper"]) *
-	) {
-	max-width: 60ch;
-	font-size: 1.125rem;
-	line-height: 1.7;
-}
-
-[data-style="paper"]
 	:is(.text-label, .text-meta):not(
 		[data-style="paper"] [data-style]:not([data-style="paper"]) *
 	) {

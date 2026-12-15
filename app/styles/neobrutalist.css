@@ -40,15 +40,6 @@ html[data-style="neobrutalist"] main {
 	letter-spacing: 0.18em;
 }
 
-[data-style="neobrutalist"]
-	.text-lead:not(
-		[data-style="neobrutalist"] [data-style]:not([data-style="neobrutalist"]) *
-	) {
-	padding-left: 1rem;
-	border-left: var(--bw-heavy) solid var(--accent-surface);
-	font-weight: 600;
-}
-
 /* --- chrome -------------------------------------------------------------- */
 /* The masthead and footer are inverted print blocks. */
 html[data-style="neobrutalist"] header.site-header,

@@ -306,14 +306,6 @@ header.nb-chrome:not(
 }
 
 [data-style="skeuomorphic"]
-	.page-window:not(
-		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
-	)
-	.text-lead {
-	margin-top: 1.35rem;
-}
-
-[data-style="skeuomorphic"]
 	.text-display:not(
 		[data-style="skeuomorphic"] [data-style]:not([data-style="skeuomorphic"]) *
 	) {

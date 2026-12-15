@@ -22,12 +22,6 @@
 	letter-spacing: -0.04em;
 }
 
-@utility text-lead {
-	font-size: clamp(1.0625rem, 1.3vw + 0.6rem, 1.25rem);
-	line-height: 1.55;
-	color: var(--subtext0);
-}
-
 @utility text-meta {
 	font-size: 0.75rem;
 	line-height: 1.5;

@@ -5,20 +5,17 @@ type PageHeaderProps = {
 	label: string;
 	meta?: React.ReactNode;
 	title: React.ReactNode;
-	lead?: React.ReactNode;
 	className?: string;
 };
 
 /**
- * The masthead every page shares: a numbered label block, the title, and one
- * lead paragraph.
+ * The masthead every page shares: a numbered label block and the title.
  */
 export function PageHeader({
 	index,
 	label,
 	meta,
 	title,
-	lead,
 	className,
 }: PageHeaderProps) {
 	return (
@@ -39,8 +36,6 @@ export function PageHeader({
 			</div>
 
 			<h1 className="mt-12 text-page-title text-text">{title}</h1>
-
-			{lead ? <p className="mt-6 max-w-[54ch] text-lead">{lead}</p> : null}
 		</header>
 	);
 }

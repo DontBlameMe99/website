@@ -19,11 +19,7 @@ export default function HomePage() {
 					<h1 className="text-display hero-step hero-step-2 text-text">
 						{SITE.name}
 					</h1>
-					<p className="mt-7 max-w-[52ch] hero-step hero-step-3 text-lead">
-						Self-taught developer. I write about privacy, Linux, note taking and
-						the tools I keep rebuilding.
-					</p>
-					<div className="mt-9 flex hero-step hero-step-4 flex-wrap items-center gap-3">
+					<div className="mt-9 flex hero-step hero-step-3 flex-wrap items-center gap-3">
 						<Link to="/blog" prefetch="intent" className="nb-button nb-accent">
 							Read the blog
 							<ArrowRight className="icon-nudge size-4" />

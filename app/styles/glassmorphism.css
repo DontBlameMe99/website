@@ -433,7 +433,7 @@ nav[aria-label="Primary"]:not(
 }
 
 [data-style="glassmorphism"]
-	.hero-step-3
+	.hero-step-2
 	.nb-button.nb-accent:not(
 		[data-style="glassmorphism"]
 			[data-style]:not([data-style="glassmorphism"])
@@ -443,7 +443,7 @@ nav[aria-label="Primary"]:not(
 }
 
 [data-style="glassmorphism"]
-	.hero-step-3
+	.hero-step-2
 	.nb-button:not(.nb-accent):not(
 		[data-style="glassmorphism"]
 			[data-style]:not([data-style="glassmorphism"])

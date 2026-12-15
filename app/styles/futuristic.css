@@ -168,8 +168,8 @@
 }
 
 /* --- masthead ------------------------------------------------------------ */
-/* The masthead keeps only the shared top rule. No frame, no rule under the
-   index row: both read as stray lines across the section. */
+/* The masthead keeps only the shared top rule, with no frame
+   reading as a stray line across the section. */
 
 [data-style="futuristic"]
 :is(.text-label, .text-meta, .prose-dbm figcaption):not(

@@ -46,7 +46,7 @@ function PointList({ label, items }: { label: string; items: string[] }) {
 export default function DisclosurePage() {
 	return (
 		<div>
-			<PageHeader index="07" label="Disclosure" title="How this site is made" />
+			<PageHeader title="How this site is made" />
 
 			<div className="mt-14 grid gap-6 lg:grid-cols-2">
 				<PointList label="The words" items={MINE} />

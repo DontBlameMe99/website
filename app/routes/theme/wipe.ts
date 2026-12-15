@@ -26,6 +26,7 @@ export function pickPalette(
 	apply: () => void,
 	scheme?: SchemeChoice,
 	slot: Mode = "dark",
+	origin?: HTMLElement | null,
 ) {
 	const seq = ++palettePickSeqs[slot];
 	if (selected) return;
@@ -34,7 +35,7 @@ export function pickPalette(
 		return;
 	}
 	// Capture now: currentTarget is cleared once the handler returns.
-	const card = event.currentTarget;
+	const card = origin ?? event.currentTarget;
 	const go = () => wipeFrom(card, apply);
 	if (!scheme || schemeCssReady(scheme)) go();
 	else

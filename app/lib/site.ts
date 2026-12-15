@@ -26,6 +26,7 @@ export const CONTACT = {
 export const PROJECTS = [
 	{
 		name: "Nix Dotfiles",
+		slug: "nix-dotfiles",
 		blurb: "My personal NixOS configuration.",
 		href: "https://codeberg.org/DontBlameMe/nix_dotfiles",
 		icon: "/images/projects/nixdotfiles.webp",
@@ -33,6 +34,7 @@ export const PROJECTS = [
 	},
 	{
 		name: "Typo",
+		slug: "typo",
 		blurb: "Typst notes in a plain folder on Android.",
 		href: "https://github.com/DontBlameMe99/typo",
 		icon: "/images/projects/typo.webp",
@@ -40,13 +42,15 @@ export const PROJECTS = [
 	},
 	{
 		name: "Ranki",
-		blurb: "Flashcards in Rust that read and write standard Anki collections.",
+		slug: "ranki",
+		blurb: "Flashcards in Rust for standard Anki collections.",
 		href: "https://github.com/DontBlameMe99/ranki",
 		icon: "/images/projects/ranki.webp",
 		kind: "app",
 	},
 	{
 		name: "Selvage",
+		slug: "selvage",
 		blurb: "Multi-User programming across all editors.",
 		href: "https://selvage.dontblameme.dev",
 		icon: "/images/projects/selvage.webp",
@@ -54,6 +58,7 @@ export const PROJECTS = [
 	},
 	{
 		name: "Based Challenges",
+		slug: "based-challenges",
 		blurb: "Minecraft plugin that adds fun challenges.",
 		href: "https://modrinth.com/plugin/basedchallenges",
 		icon: "/images/projects/basedchallenges.webp",
@@ -61,13 +66,15 @@ export const PROJECTS = [
 	},
 	{
 		name: "Find Conflict",
-		blurb: "Finds Syncthing conflict files and settles each one in a TUI.",
+		slug: "find-conflict",
+		blurb: "Finds Syncthing conflicts and settles each in a TUI.",
 		href: "https://codeberg.org/DontBlameMe/find_conflict",
 		icon: "/images/projects/findconflict.webp",
 		kind: "tool",
 	},
 	{
 		name: "New Project",
+		slug: "new-project",
 		blurb: "Creates new projects from local, or Git-Host templates.",
 		href: "https://codeberg.org/DontBlameMe/new_project",
 		icon: "/images/projects/newproject.webp",
@@ -75,6 +82,7 @@ export const PROJECTS = [
 	},
 	{
 		name: "Banki",
+		slug: "banki",
 		blurb: "Due Ranki cards in your Noctalia bar.",
 		href: "https://github.com/DontBlameMe99/banki",
 		icon: "/images/projects/banki.webp",
@@ -82,6 +90,7 @@ export const PROJECTS = [
 	},
 	{
 		name: "Timed",
+		slug: "timed",
 		blurb: "Countdown timers in your Noctalia bar.",
 		href: "https://github.com/DontBlameMe99/timed",
 		icon: "/images/projects/timed.webp",
@@ -89,6 +98,7 @@ export const PROJECTS = [
 	},
 	{
 		name: "Inkbit",
+		slug: "inkbit",
 		blurb: "Noctalia bar indicator for when a note contains text.",
 		href: "https://github.com/DontBlameMe99/inkbit",
 		icon: "/images/projects/inkbit.webp",
@@ -96,6 +106,7 @@ export const PROJECTS = [
 	},
 	{
 		name: "Based Utils",
+		slug: "based-utils",
 		blurb: "The utility plugin for professional plugins.",
 		href: "https://modrinth.com/plugin/basedutils",
 		icon: "/images/projects/basedutils.webp",

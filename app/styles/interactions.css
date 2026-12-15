@@ -132,7 +132,7 @@
 	animation: enter var(--motion-base) ease-out both;
 }
 
-/* The home hero arrives in four steps instead of one flat fade. */
+/* The home hero arrives in two steps instead of one flat fade. */
 .hero-step {
 	--anim-from: translateY(8px);
 	animation: enter var(--motion-base) ease-out both;
@@ -144,14 +144,6 @@
 
 .hero-step-2 {
 	animation-delay: 30ms;
-}
-
-.hero-step-3 {
-	animation-delay: 60ms;
-}
-
-.hero-step-4 {
-	animation-delay: 90ms;
 }
 
 /* One-shot entrances for the small list and TOC changes. A class keeps the

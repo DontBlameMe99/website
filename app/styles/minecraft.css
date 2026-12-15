@@ -505,32 +505,12 @@ html[data-style="minecraft"] .text-label {
 	line-height: 1.4;
 }
 
-[data-style="minecraft"]
-	.text-lead:not(
-		[data-style="minecraft"] [data-style]:not([data-style="minecraft"]) *
-	) {
-	font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-	font-size: 1rem;
-	line-height: 1.75;
-}
-
 html[data-style="minecraft"] .nav-link::after {
 	content: none;
 }
 
 /* --- home ---------------------------------------------------------------- */
-/* Home: the intro sits in an info well and the writing list becomes a column
-   of flat inventory rows. */
-html[data-style="minecraft"] main:has(.hero-step) .hero-step-3 {
-	max-width: 68ch;
-	padding: 12px 16px;
-	border: 2px solid var(--mc-deep);
-	background-color: var(--mantle);
-	box-shadow:
-		inset 2px 2px 0 var(--mc-dark),
-		inset -2px -2px 0 var(--mc-light);
-	color: var(--text);
-}
+/* Home: the writing list becomes a column of flat inventory rows. */
 
 html[data-style="minecraft"] main ul > li.nb-line-b {
 	border-bottom: 2px solid var(--mc-deep);
@@ -651,7 +631,7 @@ html[data-style="minecraft"] .nb-lift:hover {
 	box-shadow: var(--shadow-hard-lg);
 }
 
-html[data-style="minecraft"] .nb-lift:active {
+html[data-style="minecraft"] .nb-lift:is(a, button):active {
 	transform: translate(2px, 2px);
 	box-shadow: var(--shadow-hard-sm);
 }
@@ -1017,4 +997,8 @@ html[data-style="minecraft"]
 html[data-style="minecraft"] .search-field:has(input:focus-visible) {
 	outline: 3px solid var(--mc-deep);
 	outline-offset: 3px;
+}
+/* Light schemes keep the light dirt surface without the dark texture. */
+html[data-style="minecraft"].light body {
+	background-image: none;
 }

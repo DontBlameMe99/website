@@ -9,32 +9,20 @@ export default function HomePage() {
 	return (
 		<div className="pb-6">
 			<header className="nb-line-t pt-4 page-window">
-				<div className="flex items-baseline justify-between gap-6">
-					<span className="nb-chip nb-accent hero-step hero-step-1 uppercase tracking-[0.1em]">
-						01<span className="mx-1">/</span>Index
-					</span>
-				</div>
-
-				<div className="mt-12">
-					<h1 className="text-display hero-step hero-step-2 text-text">
-						{SITE.name}
-					</h1>
-					<p className="mt-7 max-w-[52ch] hero-step hero-step-3 text-lead">
-						Self-taught developer. I write about privacy, Linux, note taking and
-						the tools I keep rebuilding.
-					</p>
-					<div className="mt-9 flex hero-step hero-step-4 flex-wrap items-center gap-3">
-						<Link to="/blog" prefetch="intent" className="nb-button nb-accent">
-							Read the blog
-							<ArrowRight className="icon-nudge size-4" />
-						</Link>
-						<Link to="/projects" prefetch="intent" className="nb-button">
-							Projects
-						</Link>
-						<Link to="/about" prefetch="intent" className="nb-button">
-							About
-						</Link>
-					</div>
+				<h1 className="mt-12 text-display hero-step hero-step-1 text-text">
+					{SITE.name}
+				</h1>
+				<div className="mt-9 flex hero-step hero-step-2 flex-wrap items-center gap-3">
+					<Link to="/blog" prefetch="intent" className="nb-button nb-accent">
+						Read the blog
+						<ArrowRight className="icon-nudge size-4" />
+					</Link>
+					<Link to="/projects" prefetch="intent" className="nb-button">
+						Projects
+					</Link>
+					<Link to="/about" prefetch="intent" className="nb-button">
+						About
+					</Link>
 				</div>
 			</header>
 		</div>

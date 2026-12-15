@@ -64,18 +64,8 @@
 	.nb-button:not(
 		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
 	) {
-	background-size:
-		100% 3px,
-		12px 12px;
-	background-repeat: no-repeat, repeat;
-}
-
-[data-style="futuristic"]
-	.nb-button.nb-accent:not(
-		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	) {
-	background-size: auto;
-	background-repeat: repeat;
+	background-size: 100% 3px;
+	background-repeat: no-repeat;
 }
 
 [data-style="futuristic"]
@@ -86,8 +76,7 @@
 }
 
 /* --- top rail ------------------------------------------------------------ */
-/* The header is the instrument's top rail: dither, a calibrated edge, and a
-   row of major and minor ticks. */
+/* The header is the instrument's top rail: dither and a calibrated edge. */
 [data-style="futuristic"] header.nb-chrome {
 	background-color: var(--page-surface);
 	background-image: var(--fut-mesh);
@@ -147,29 +136,22 @@
 	bottom: 0.3rem;
 }
 
-/* Reading progress is a segmented ruler with a bright leading mark. */
+/* Reading progress is a plain bar on the page surface. The fill keeps the
+   clip reveal, so it paints at full width instead of scaling. */
 [data-style="futuristic"] header.nb-chrome > .relative {
 	height: 4px;
-	background: var(--fut-ticks), var(--page-surface);
+	background-color: var(--page-surface);
 }
 
 [data-style="futuristic"] header.nb-chrome > .relative .bg-accent {
-	/* The shared bar scales this element to reveal progress. A scaled background
-	   would stretch the tick pitch, so clip a full-width fixed pattern instead. */
 	transform: none !important;
 	clip-path: inset(0 calc((1 - var(--progress, 0)) * 100%) 0 0);
 	background-color: var(--accent-surface);
-	background-image: repeating-linear-gradient(
-		90deg,
-		transparent 0 4px,
-		color-mix(in srgb, var(--on-accent) 45%, var(--accent-surface)) 4px 5px,
-		transparent 5px 10px
-	);
 }
 
 /* --- masthead ------------------------------------------------------------ */
-/* The masthead keeps only the shared top rule. No frame, no rule under the
-   index row: both read as stray lines across the section. */
+/* The masthead keeps only the shared top rule, with no frame
+   reading as a stray line across the section. */
 
 [data-style="futuristic"]
 :is(.text-label, .text-meta, .prose-dbm figcaption):not(
@@ -203,14 +185,6 @@
 	font-size: clamp(2rem, 8vw, 5.5rem);
 	text-transform: uppercase;
 	letter-spacing: -0.055em;
-}
-
-[data-style="futuristic"]
-	.text-lead:not(
-		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	) {
-	padding-left: 1rem;
-	border-left: var(--bw-heavy) solid var(--fut-frame);
 }
 
 [data-style="futuristic"]
@@ -390,20 +364,6 @@ button.nb-panel[aria-pressed="true"]:not(
 }
 
 [data-style="futuristic"]
-	.search-field.nb-input:not(
-		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	) {
-	background-image: var(--fut-ticks), var(--plain-image);
-	background-size:
-		100% 3px,
-		auto;
-	background-position:
-		left top,
-		left top;
-	background-repeat: no-repeat, repeat;
-}
-
-[data-style="futuristic"]
 	.search-field
 	input:not(
 		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
@@ -493,20 +453,4 @@ button.nb-panel[aria-pressed="true"]:not(
 	width: 6rem;
 	height: 1px;
 	background: var(--accent-surface);
-}
-
-/* --- coverage ticks -------------------------------------------------------- */
-[data-style="futuristic"]
-	.prose-dbm
-	th:not(
-		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	),
-[data-style="futuristic"]
-	.nb-callout:not(
-		[data-style="futuristic"] [data-style]:not([data-style="futuristic"]) *
-	) {
-	background-image: var(--fut-ticks);
-	background-size: 100% 3px;
-	background-position: left top;
-	background-repeat: no-repeat;
 }

@@ -21,16 +21,9 @@
 	/* --- page ----------------------------------------------------------- */
 
 	html {
-		scroll-padding-top: 6.75rem;
+		/* The header publishes its measured height as --site-header-h. */
+		scroll-padding-top: var(--site-header-h, 6.75rem);
 		text-size-adjust: 100%;
-	}
-
-	/* Below this width the masthead wraps onto two rows, so an anchor needs a
-	   deeper offset: the two values only make sense as a pair. */
-	@media (min-width: 40rem) {
-		html {
-			scroll-padding-top: 5.25rem;
-		}
 	}
 
 	body {

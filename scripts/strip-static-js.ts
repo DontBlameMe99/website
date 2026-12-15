@@ -1,6 +1,6 @@
 /**
  * Post-build pass for the pages that need no client framework on first load:
- * home, projects, contact, disclosure, the blog index, and the 404 page are
+ * home, contact, disclosure, the blog index, and the 404 page are
  * fully prerendered HTML whose interactive controls are the header theme
  * toggle, the email copy button on contact, and the post filter on the blog
  * index. Serving them the React entry means
@@ -12,6 +12,8 @@
  * would lose the maps), and appends small vanilla scripts for the toggle
  * on contact the copy control, and on the blog index the filter.
  *
+ * Projects is deliberately not stripped: its expanding rows need React
+ * state on a direct load, so the page hydrates like a normal page.
  * Blog posts get the same treatment with one difference: their text is
  * static, but their figures are interactive, so the post pages keep every
  * script in its original position and defer only the module entry script.
@@ -36,7 +38,6 @@ import { SCHEMES, STORAGE_KEYS } from "../app/lib/themes";
 
 const PAGES = [
 	"index.html",
-	"projects/index.html",
 	"contact/index.html",
 	"disclosure/index.html",
 	"blog/index.html",

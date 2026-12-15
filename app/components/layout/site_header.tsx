@@ -12,7 +12,7 @@ const NAV_ITEMS = NAV.filter((item) => item.to !== "/");
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 	cn(
-		"nav-link inline-flex items-center px-1 py-2 text-[11px] uppercase tracking-[0.06em] transition-colors hover:text-accent sm:px-1.5 sm:text-meta sm:tracking-[0.12em]",
+		"nav-link inline-flex items-center px-0.5 py-2 text-[10px] uppercase tracking-[0.04em] transition-colors hover:text-accent sm:px-1.5 sm:text-meta sm:tracking-[0.12em]",
 		isActive
 			? "text-text underline decoration-2 underline-offset-[6px]"
 			: "text-subtext0",
@@ -45,6 +45,23 @@ export function SiteHeader() {
 	const activeNav = useRef<HTMLAnchorElement>(null);
 	const [pill, setPill] = useState<PillBox>({ x: 0, width: 0 });
 	const scopeRef = useGlassMarker<HTMLElement>(activeNav, glass, pathname);
+	const headerRef = useRef<HTMLElement>(null);
+
+	// Sticky content below the header reads this instead of hardcoding heights.
+	useLayoutEffect(() => {
+		const header = headerRef.current;
+		if (!header) return;
+		const measure = () => {
+			document.documentElement.style.setProperty(
+				"--site-header-h",
+				`${header.offsetHeight + (parseFloat(getComputedStyle(header).marginTop) || 0)}px`,
+			);
+		};
+		measure();
+		const observer = new ResizeObserver(measure);
+		observer.observe(header);
+		return () => observer.disconnect();
+	}, []);
 
 	const activeHref =
 		NAV_ITEMS.find((item) => isActiveNav(pathname, item.to))?.to ?? null;
@@ -81,7 +98,10 @@ export function SiteHeader() {
 	};
 
 	return (
-		<header className="site-header sticky top-0 z-40 nb-page nb-chrome">
+		<header
+			ref={headerRef}
+			className="site-header sticky top-0 z-40 nb-page nb-chrome"
+		>
 			<div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 sm:h-16 sm:flex-nowrap sm:gap-10 sm:px-5 sm:py-0">
 				<NavLink
 					to="/"
@@ -109,7 +129,7 @@ export function SiteHeader() {
 						scopeRef.current = node;
 					}}
 					aria-label="Primary"
-					className="order-3 flex w-full items-center gap-1 sm:order-3 sm:ml-auto sm:w-auto sm:gap-7"
+					className="order-3 flex w-full items-center gap-0.5 sm:order-3 sm:ml-auto sm:w-auto sm:gap-7"
 				>
 					{material ? (
 						<span

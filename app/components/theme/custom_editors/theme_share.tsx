@@ -59,9 +59,7 @@ export function ThemeShare() {
 			<h2 className="text-lg font-extrabold tracking-[-0.02em] text-text">
 				Share or import
 			</h2>
-			<p className="mt-1 max-w-[56ch] text-[13px] leading-relaxed text-subtext0">
-				One JSON with style, accent and brightness.
-			</p>
+
 			<textarea
 				value={text}
 				onChange={(event) => {

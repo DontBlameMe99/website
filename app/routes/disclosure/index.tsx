@@ -23,7 +23,7 @@ const BUILD = [
 
 function PointList({ label, items }: { label: string; items: string[] }) {
 	return (
-		<section className="nb-panel p-6">
+		<section className="nb-panel nb-lift p-6">
 			<SectionLabel as="h2">{label}</SectionLabel>
 			<ul className="mt-5 flex flex-col gap-3">
 				{items.map((item) => (
@@ -46,12 +46,7 @@ function PointList({ label, items }: { label: string; items: string[] }) {
 export default function DisclosurePage() {
 	return (
 		<div>
-			<PageHeader
-				index="07"
-				label="Disclosure"
-				title="How this site is made"
-				lead="I write every post on this site. AI helps with the code and interactive visualizations."
-			/>
+			<PageHeader title="How this site is made" />
 
 			<div className="mt-14 grid gap-6 lg:grid-cols-2">
 				<PointList label="The words" items={MINE} />

@@ -329,7 +329,7 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--mc-grain":
 			"repeating-linear-gradient( 0deg, transparent 0 3px, color-mix(in srgb, var(--text) 8%, transparent) 3px 4px )",
 		"--mc-dirt": "#1e150f",
-		"--page-surface": "var(--mc-dirt)",
+		"--page-surface": "light-dark(#caa26d, var(--mc-dirt))",
 		"--page-image":
 			'image-set( url("/images/minecraft/dirt.png") 1x, url("/images/minecraft/dirt@2x.png") 2x, url("/images/minecraft/dirt@3x.png") 3x )',
 		"--control-edge": "var(--mc-deep)",
@@ -510,13 +510,10 @@ export const STYLE_TOKENS_BY_ID: Record<StyleId, TokenDeclarations> = {
 		"--fut-scan": "color-mix(in srgb, var(--accent-surface) 12%, transparent)",
 		"--fut-mesh":
 			"conic-gradient( from 90deg, var(--fut-dot) 0 25%, transparent 0 50%, var(--fut-dot) 0 75%, transparent 0 )",
-		"--fut-ticks":
-			"repeating-linear-gradient( 90deg, var(--fut-line) 0 1px, transparent 1px 6px )",
 		"--panel-image": "linear-gradient(180deg, var(--fut-strip), transparent)",
 		"--well-image": "linear-gradient(transparent, transparent)",
 		"--plain-image": "linear-gradient(transparent, transparent)",
-		"--button-image":
-			"linear-gradient(180deg, var(--fut-strip), transparent), var(--fut-ticks)",
+		"--button-image": "linear-gradient(180deg, var(--fut-strip), transparent)",
 		"--edge": "color-mix(in srgb, var(--ink) 58%, var(--accent-surface))",
 		"--control-edge": "var(--fut-frame)",
 		"--panel-edge": "var(--bw) solid var(--fut-frame)",

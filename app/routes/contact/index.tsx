@@ -19,15 +19,10 @@ const ELSEWHERE = SOCIALS.filter(
 export default function ContactPage() {
 	return (
 		<div>
-			<PageHeader
-				index="05"
-				label="Contact"
-				title="Contact"
-				lead="Want to get in touch? Matrix is preferred, Email can be slow."
-			/>
+			<PageHeader title="Contact" />
 
 			<div className="mt-14 grid gap-6 lg:grid-cols-2">
-				<section className="nb-panel p-6">
+				<section className="nb-panel nb-lift p-6">
 					<div className="flex items-baseline justify-between">
 						<p className="flex items-center gap-1.5 text-label text-subtext0">
 							<Mail aria-hidden="true" className="size-3.5" />
@@ -53,7 +48,7 @@ export default function ContactPage() {
 					</p>
 				</section>
 
-				<section className="nb-panel p-6">
+				<section className="nb-panel nb-lift p-6">
 					<p className="flex items-center gap-1.5 text-label text-subtext0">
 						<MatrixIcon className="size-3.5" />
 						Matrix
@@ -75,7 +70,7 @@ export default function ContactPage() {
 					</p>
 				</section>
 
-				<section className="nb-panel p-6 lg:col-span-2">
+				<section className="nb-panel nb-lift p-6 lg:col-span-2">
 					<p className="text-label text-subtext0">Elsewhere</p>
 					<ul className="mt-4 flex flex-wrap gap-2">
 						{ELSEWHERE.map((social) => (

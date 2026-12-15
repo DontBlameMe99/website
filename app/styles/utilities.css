@@ -22,12 +22,6 @@
 	letter-spacing: -0.04em;
 }
 
-@utility text-lead {
-	font-size: clamp(1.0625rem, 1.3vw + 0.6rem, 1.25rem);
-	line-height: 1.55;
-	color: var(--subtext0);
-}
-
 @utility text-meta {
 	font-size: 0.75rem;
 	line-height: 1.5;
@@ -212,7 +206,10 @@ html.light .portrait-flashlight {
 		background-color: var(--card-hover-fill);
 	}
 
-	&:active {
+	/* Press travel belongs to lift cards that are themselves the control. A
+	   container card holds links and buttons, and ancestors match :active,
+	   so its press would compound with theirs and shove them off the pointer. */
+	&:is(a, button):active {
 		transform: translate(var(--press), var(--press));
 		box-shadow: var(--shadow-hard-sm);
 	}
@@ -301,6 +298,12 @@ html.light .portrait-flashlight {
 	&:active {
 		background-color: var(--accent-press-fill);
 	}
+}
+
+/* The grid display on an expandable panel would defeat the hidden attribute
+   the accessibility tree relies on, so hidden wins outright. */
+.expand-region[hidden] {
+	display: none;
 }
 
 .nb-chip.nb-accent {

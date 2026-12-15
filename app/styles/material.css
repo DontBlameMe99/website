@@ -298,14 +298,6 @@ nav[aria-label="Primary"]:not(
 }
 
 [data-style="material"]
-	.text-lead:not(
-		[data-style="material"] [data-style]:not([data-style="material"]) *
-	) {
-	font-size: clamp(1rem, 1.1vw + 0.7rem, 1.125rem);
-	line-height: 1.6;
-}
-
-[data-style="material"]
 	.text-label:not(
 		[data-style="material"] [data-style]:not([data-style="material"]) *
 	) {
@@ -327,7 +319,7 @@ nav[aria-label="Primary"]:not(
    tappable surfaces instead of underlined blog links. */
 [data-style="material"]
 	.page-window
-	.hero-step-4:not(
+	.hero-step-2:not(
 		[data-style="material"] [data-style]:not([data-style="material"]) *
 	) {
 	gap: 0.6rem;

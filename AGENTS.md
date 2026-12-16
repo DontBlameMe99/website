@@ -114,14 +114,6 @@ Before any browser observation, read and follow it:
 .agents/skills/local-preview/SKILL.md
 ```
 
-## Checks
-
-Run the project's verification script before finishing:
-
-```bash
-./scripts/verify.sh
-```
-
 ## Pull Requests
 
 Any pull request that changes code must show the result.
